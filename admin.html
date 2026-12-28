@@ -11,320 +11,233 @@
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  --ink: #0f172a;
-  --slate-700: #334155;
-  --slate-500: #64748b;
-  --slate-200: #e2e8f0;
-  --slate-100: #f1f5f9;
-  --slate-50: #f8fafc;
+  --ink: #1a1008;
+  --espresso: #2e1a0e;
+  --brown: #7c4a2a;
+  --caramel: #b87840;
+  --gold: #d4a853;
+  --sand: #f2e7d6;
+  --cream: #faf6f0;
   --white: #ffffff;
-  --forest: #0f3d2e;
-  --emerald-700: #0f766e;
-  --emerald-600: #059669;
-  --emerald-50: #ecfdf5;
-  --danger: #dc2626;
+  --body: #3d3128;
+  --muted: #6d5f53;
+  --border: #e6dac9;
+  --danger: #b91c1c;
   --font: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
-body {
-  font-family: var(--font);
-  background: var(--slate-50);
-  color: var(--ink);
-  line-height: 1.6;
-  min-height: 100vh;
-}
+body { font-family: var(--font); background: var(--cream); color: var(--ink); line-height: 1.6; min-height: 100vh; }
 button, input, select, textarea { font-family: inherit; }
 
-/* Lock Screen */
-.lock-screen {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem;
-}
-.lock-card {
-  background: var(--white);
-  border: 1px solid var(--slate-200);
-  border-radius: 18px;
-  padding: 2.25rem;
-  max-width: 400px;
-  width: 100%;
-  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
-  text-align: center;
-}
+.lock-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1.5rem; }
+.lock-card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 2.25rem; max-width: 400px; width: 100%; box-shadow: 0 20px 45px rgba(46, 26, 14, 0.08); text-align: center; }
 .lock-card h1 { font-size: 1.35rem; font-weight: 800; margin: 0.75rem 0 0.35rem; }
-.lock-card p { font-size: 0.88rem; color: var(--slate-500); margin-bottom: 1.25rem; }
+.lock-card p  { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.25rem; }
 
-/* Topbar */
-.topbar {
-  background: var(--white);
-  border-bottom: 1px solid var(--slate-200);
-  padding: 0.9rem 1.5rem;
-  position: sticky;
-  top: 0;
-  z-index: 50;
-}
-.topbar-inner {
-  max-width: 1120px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
+.topbar { background: var(--white); border-bottom: 1px solid var(--border); padding: 0.85rem 1.5rem; position: sticky; top: 0; z-index: 50; }
+.topbar-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .brand { display: inline-flex; align-items: center; gap: 0.65rem; font-weight: 800; text-decoration: none; color: var(--ink); }
-.brand svg { width: 32px; height: 32px; }
-.top-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.brand svg { width: 34px; height: 34px; }
+.top-actions { display: flex; gap: 0.55rem; flex-wrap: wrap; }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  padding: 0.62rem 1.1rem;
-  border-radius: 999px;
-  font-size: 0.84rem;
-  font-weight: 600;
-  border: 1px solid var(--slate-200);
-  background: var(--white);
-  color: var(--ink);
-  text-decoration: none;
-  cursor: pointer;
-}
-.btn:hover { background: var(--slate-100); }
-.btn.primary { background: var(--emerald-600); border-color: var(--emerald-600); color: var(--white); }
-.btn.primary:hover { background: var(--forest); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.6rem 1.05rem; border-radius: 8px; font-size: 0.83rem; font-weight: 700; border: 1px solid var(--border); background: var(--white); color: var(--ink); text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--sand); }
+.btn.primary { background: var(--espresso); border-color: var(--espresso); color: var(--white); }
+.btn.primary:hover { background: var(--brown); }
 .btn.danger { color: var(--danger); border-color: #fecaca; background: #fef2f2; }
 
-.wrap {
-  max-width: 1120px;
-  margin: 2rem auto 4rem;
-  padding: 0 1.5rem;
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 1.5rem;
-  align-items: start;
-}
+.tabs-bar { max-width: 1120px; margin: 1.5rem auto 0; padding: 0 1.5rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.tab-btn { padding: 0.65rem 1.15rem; border-radius: 8px; border: 1px solid var(--border); background: var(--white); color: var(--body); font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+.tab-btn.active { background: var(--espresso); border-color: var(--espresso); color: var(--gold); }
 
-.panel {
-  background: var(--white);
-  border: 1px solid var(--slate-200);
-  border-radius: 16px;
-  padding: 1.6rem;
-  margin-bottom: 1.5rem;
-}
+.wrap { max-width: 1120px; margin: 1.25rem auto 4rem; padding: 0 1.5rem; }
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
+
+.panel { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 1.6rem; margin-bottom: 1.5rem; }
 .panel h2 { font-size: 1.1rem; font-weight: 800; margin-bottom: 0.25rem; }
-.panel .sub { font-size: 0.84rem; color: var(--slate-500); margin-bottom: 1.25rem; }
+.panel .sub { font-size: 0.84rem; color: var(--muted); margin-bottom: 1.25rem; }
 
 .field { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.85rem; }
-.field label { font-size: 0.78rem; font-weight: 600; color: var(--slate-700); }
-.field input, .field select, .field textarea {
-  width: 100%;
-  padding: 0.68rem 0.85rem;
-  border: 1px solid var(--slate-200);
-  border-radius: 10px;
-  font-size: 0.9rem;
-  color: var(--ink);
-}
-.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--emerald-600); }
-.field textarea { min-height: 76px; resize: vertical; }
+.field label { font-size: 0.76rem; font-weight: 700; color: var(--body); }
+.field input, .field select, .field textarea { width: 100%; padding: 0.68rem 0.85rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem; color: var(--ink); }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--brown); }
+.field textarea { min-height: 78px; resize: vertical; }
 .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
 
 .list { display: flex; flex-direction: column; gap: 0.75rem; }
-.item {
-  border: 1px solid var(--slate-200);
-  border-radius: 12px;
-  padding: 1rem 1.1rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-  background: var(--slate-50);
-}
-.item-title { font-weight: 700; font-size: 0.96rem; }
-.item-meta { font-size: 0.8rem; color: var(--slate-500); }
-.pill {
-  display: inline-block;
-  font-size: 0.68rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  padding: 0.18rem 0.55rem;
-  border-radius: 999px;
-  background: var(--emerald-50);
-  color: var(--emerald-700);
-  margin-left: 0.4rem;
-}
+.item { border: 1px solid var(--border); border-radius: 10px; padding: 0.95rem 1.05rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; background: var(--cream); }
+.item-left { display: flex; align-items: center; gap: 0.85rem; }
+.thumb { width: 58px; height: 44px; border-radius: 6px; object-fit: cover; background: var(--espresso); flex-shrink: 0; }
+.item-title { font-weight: 700; font-size: 0.94rem; }
+.item-meta  { font-size: 0.78rem; color: var(--muted); }
+.pill { display: inline-block; font-size: 0.66rem; font-weight: 800; text-transform: uppercase; padding: 0.16rem 0.5rem; border-radius: 6px; background: var(--sand); color: var(--brown); margin-left: 0.4rem; }
 .item-actions { display: flex; gap: 0.4rem; flex-shrink: 0; }
 
-.toast {
-  position: fixed;
-  bottom: 1.5rem;
-  right: 1.5rem;
-  background: var(--forest);
-  color: var(--white);
-  padding: 0.8rem 1.25rem;
-  border-radius: 12px;
-  font-size: 0.86rem;
-  font-weight: 600;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s;
-}
+.toast { position: fixed; bottom: 1.5rem; right: 1.5rem; background: var(--espresso); color: var(--gold); padding: 0.8rem 1.25rem; border-radius: 10px; font-size: 0.86rem; font-weight: 700; box-shadow: 0 12px 30px rgba(0,0,0,0.22); opacity: 0; pointer-events: none; transition: opacity 0.25s; }
 .toast.show { opacity: 1; }
 
-@media (max-width: 860px) {
-  .wrap, .row-2 { grid-template-columns: 1fr; }
-}
+@media (max-width: 860px) { .grid-2, .row-2 { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 
-<!-- PASSCODE GATE -->
 <div class="lock-screen" id="lockScreen">
   <div class="lock-card">
     <svg width="46" height="46" viewBox="0 0 120 120" fill="none" style="margin:0 auto;">
-      <rect width="120" height="120" rx="26" fill="#0F3D2E"/>
-      <path d="M27 33H43C58 33 67 44.5 67 60C67 75.5 58 87 43 87H27V33Z" stroke="#FFFFFF" stroke-width="7.5" stroke-linejoin="round"/>
-      <path d="M55 34L74 86L93 34" stroke="#34D399" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M74 20C81.5 20 87.5 25.8 87.5 32.5C80 32.5 74 26.8 74 20Z" fill="#F59E0B"/>
+      <rect width="120" height="120" rx="22" fill="#2E1A0E"/>
+      <path d="M27 33H43C58 33 67 44.5 67 60C67 75.5 58 87 43 87H27V33Z" stroke="#FAF6F0" stroke-width="7.5" stroke-linejoin="round"/>
+      <path d="M55 34L74 86L93 34" stroke="#D4A853" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
     <h1>Development Venture Admin</h1>
-    <p>Enter your team passcode to manage mentors, leadership profiles, and booking settings.</p>
+    <p>Enter your team passcode to edit training photos, mentors, mission/vision copy, and booking settings.</p>
     <form id="lockForm">
-      <div class="field">
-        <input type="password" id="passInput" placeholder="Passcode (default: dv2026)" required>
-      </div>
+      <div class="field"><input type="password" id="passInput" placeholder="Passcode (default: dv2026)" required></div>
       <button type="submit" class="btn primary" style="width:100%;">Unlock Admin Portal</button>
     </form>
-    <p style="margin-top:1rem; font-size:0.8rem;"><a href="index.html" style="color:var(--emerald-700);">← Back to website</a></p>
+    <p style="margin-top:1rem; font-size:0.8rem;"><a href="index.html" style="color:var(--brown); font-weight:600;">← Back to website</a></p>
   </div>
 </div>
 
-<!-- ADMIN APP -->
 <div id="adminApp" style="display:none;">
   <header class="topbar">
     <div class="topbar-inner">
       <a href="index.html" class="brand">
         <svg viewBox="0 0 120 120" fill="none">
-          <rect width="120" height="120" rx="26" fill="#0F3D2E"/>
-          <path d="M27 33H43C58 33 67 44.5 67 60C67 75.5 58 87 43 87H27V33Z" stroke="#FFFFFF" stroke-width="7.5" stroke-linejoin="round"/>
-          <path d="M55 34L74 86L93 34" stroke="#34D399" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M74 20C81.5 20 87.5 25.8 87.5 32.5C80 32.5 74 26.8 74 20Z" fill="#F59E0B"/>
+          <rect width="120" height="120" rx="22" fill="#2E1A0E"/>
+          <path d="M27 33H43C58 33 67 44.5 67 60C67 75.5 58 87 43 87H27V33Z" stroke="#FAF6F0" stroke-width="7.5" stroke-linejoin="round"/>
+          <path d="M55 34L74 86L93 34" stroke="#D4A853" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <span>Development Venture · Admin</span>
       </a>
       <div class="top-actions">
-        <a href="index.html" target="_blank" class="btn">Preview Live Site ↗</a>
-        <button type="button" class="btn" id="downloadJsonBtn">Download site-data.json</button>
+        <a href="index.html" target="_blank" class="btn">Preview Site ↗</a>
+        <button type="button" class="btn" id="downloadJsonBtn">Download JSON</button>
         <button type="button" class="btn primary" id="publishGhBtn">Publish to GitHub</button>
       </div>
     </div>
   </header>
 
-  <main class="wrap">
-    <!-- Left Column: People List & Add/Edit Form -->
-    <div>
-      <section class="panel">
-        <h2 id="formTitle">Add Mentor, Advisor, or Team Member</h2>
-        <p class="sub">Changes appear immediately in your browser preview. Click "Publish to GitHub" or download JSON to make them live for everyone.</p>
-        <form id="personForm">
-          <input type="hidden" id="editId">
-          <div class="row-2">
-            <div class="field">
-              <label for="pName">Full Name</label>
-              <input type="text" id="pName" placeholder="e.g. Dr. Kwame Mensah" required>
-            </div>
-            <div class="field">
-              <label for="pCategory">Category</label>
-              <select id="pCategory">
-                <option value="mentor">Mentor</option>
-                <option value="advisor">Advisor</option>
-                <option value="founder">Founder / Leadership</option>
-              </select>
-            </div>
-          </div>
-          <div class="row-2">
-            <div class="field">
-              <label for="pRole">Role / Title</label>
-              <input type="text" id="pRole" placeholder="e.g. Clean Energy Mentor" required>
-            </div>
-            <div class="field">
-              <label for="pLocation">Location</label>
-              <input type="text" id="pLocation" placeholder="e.g. Accra, Ghana">
-            </div>
-          </div>
-          <div class="row-2">
-            <div class="field">
-              <label for="pPhoto">Photo URL or Path (Optional)</label>
-              <input type="text" id="pPhoto" placeholder="assets/images/name.jpg or https://...">
-            </div>
-            <div class="field">
-              <label for="pTags">Expertise Tags (comma-separated)</label>
-              <input type="text" id="pTags" placeholder="Solar PV, Civil Engineering, KNUST">
-            </div>
-          </div>
-          <div class="field">
-            <label for="pSummary">Short Card Summary (1–2 sentences)</label>
-            <textarea id="pSummary" placeholder="Brief overview shown on the main card..." required></textarea>
-          </div>
-          <div class="field">
-            <label for="pBio">Full Bio (shown when clicked)</label>
-            <textarea id="pBio" placeholder="Full background and experience..."></textarea>
-          </div>
-          <div style="display:flex; gap:0.6rem;">
-            <button type="submit" class="btn primary" id="savePersonBtn">Add Person</button>
-            <button type="button" class="btn" id="cancelEditBtn" style="display:none;">Cancel Edit</button>
-          </div>
-        </form>
-      </section>
+  <div class="tabs-bar">
+    <button type="button" class="tab-btn active" data-tab="gallery">Field Training Photos</button>
+    <button type="button" class="tab-btn" data-tab="people">Leadership &amp; Mentors</button>
+    <button type="button" class="tab-btn" data-tab="narrative">Mission &amp; Vision</button>
+    <button type="button" class="tab-btn" data-tab="settings">Settings &amp; GitHub</button>
+  </div>
 
-      <section class="panel">
-        <h2>Current People (<span id="peopleCount">0</span>)</h2>
-        <p class="sub">Founders appear under Founding Leadership; Mentors &amp; Advisors appear under Mentors &amp; Advisors.</p>
-        <div class="list" id="peopleList"></div>
+  <main class="wrap">
+    <!-- TAB 1: TRAINING PHOTOS -->
+    <div class="tab-pane active" id="tab-gallery">
+      <div class="grid-2">
+        <section class="panel">
+          <h2 id="gFormTitle">Add Training Photo</h2>
+          <p class="sub">Upload a real training photo from your device or paste an image URL.</p>
+          <form id="galleryForm">
+            <input type="hidden" id="gEditId">
+            <div class="field"><label for="gTitle">Program / Session Title</label><input type="text" id="gTitle" placeholder="e.g. Kumasi Solar Installation Cohort" required></div>
+            <div class="row-2">
+              <div class="field"><label for="gLoc">Location</label><input type="text" id="gLoc" placeholder="e.g. Kumasi, Ghana"></div>
+              <div class="field"><label for="gTag">Sector Tag</label><input type="text" id="gTag" placeholder="e.g. Clean Energy"></div>
+            </div>
+            <div class="field"><label for="gImage">Image URL (or upload below)</label><input type="text" id="gImage" placeholder="https://... or assets/images/training1.jpg"></div>
+            <div class="field"><label for="gFile">Or Upload Photo From Device</label><input type="file" id="gFile" accept="image/*"></div>
+            <div class="field"><label for="gCaption">Caption</label><textarea id="gCaption" placeholder="Describe what trainees are learning and which roles it prepares them for..." required></textarea></div>
+            <div style="display:flex; gap:0.5rem;">
+              <button type="submit" class="btn primary" id="gSaveBtn">Add Photo</button>
+              <button type="button" class="btn" id="gCancelBtn" style="display:none;">Cancel</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h2>Training Gallery (<span id="gCount">0</span>)</h2>
+          <p class="sub">Displayed in Section 04 (Training &amp; Field Programs) on the homepage.</p>
+          <div class="list" id="galleryList"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- TAB 2: LEADERSHIP & MENTORS -->
+    <div class="tab-pane" id="tab-people">
+      <div class="grid-2">
+        <section class="panel">
+          <h2 id="pFormTitle">Add Mentor, Advisor, or Team Member</h2>
+          <p class="sub">Founders show under Founding Leadership; Mentors &amp; Advisors show right below.</p>
+          <form id="personForm">
+            <input type="hidden" id="pEditId">
+            <div class="row-2">
+              <div class="field"><label for="pName">Full Name</label><input type="text" id="pName" required></div>
+              <div class="field"><label for="pCategory">Category</label>
+                <select id="pCategory">
+                  <option value="mentor">Mentor</option>
+                  <option value="advisor">Advisor</option>
+                  <option value="founder">Founder / Leadership</option>
+                </select>
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="field"><label for="pRole">Role / Title</label><input type="text" id="pRole" required></div>
+              <div class="field"><label for="pLocation">Location</label><input type="text" id="pLocation"></div>
+            </div>
+            <div class="row-2">
+              <div class="field"><label for="pPhoto">Photo URL / Path</label><input type="text" id="pPhoto" placeholder="assets/images/name.jpg"></div>
+              <div class="field"><label for="pTags">Tags (comma-separated)</label><input type="text" id="pTags" placeholder="Solar PV, KNUST, Mentorship"></div>
+            </div>
+            <div class="field"><label for="pSummary">Short Summary</label><textarea id="pSummary" required></textarea></div>
+            <div class="field"><label for="pBio">Full Bio</label><textarea id="pBio"></textarea></div>
+            <div style="display:flex; gap:0.5rem;">
+              <button type="submit" class="btn primary" id="pSaveBtn">Add Person</button>
+              <button type="button" class="btn" id="pCancelBtn" style="display:none;">Cancel</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h2>Team &amp; Mentors (<span id="pCount">0</span>)</h2>
+          <p class="sub">Click Edit to update a bio or photo path.</p>
+          <div class="list" id="peopleList"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- TAB 3: MISSION & VISION -->
+    <div class="tab-pane" id="tab-narrative">
+      <section class="panel" style="max-width:760px;">
+        <h2>Mission &amp; 2035 Vision</h2>
+        <p class="sub">Edit the core institutional statements displayed in Section 02.</p>
+        <form id="narrativeForm">
+          <div class="field"><label for="nMission">Mission Statement</label><textarea id="nMission" style="min-height:110px;" required></textarea></div>
+          <div class="field"><label for="nVision">2035 Vision Statement</label><textarea id="nVision" style="min-height:110px;" required></textarea></div>
+          <button type="submit" class="btn primary">Save Mission &amp; Vision</button>
+        </form>
       </section>
     </div>
 
-    <!-- Right Column: Site Settings & GitHub Publish -->
-    <div>
-      <section class="panel">
-        <h2>Contact &amp; Booking Settings</h2>
-        <p class="sub">Update your professional email or Calendly / Cal.com link anytime.</p>
-        <form id="settingsForm">
-          <div class="field">
-            <label for="sEmail">Professional Email</label>
-            <input type="email" id="sEmail" placeholder="hello@developmentventure.org" required>
-          </div>
-          <div class="field">
-            <label for="sBookingUrl">Calendly / Cal.com Link (Optional)</label>
-            <input type="url" id="sBookingUrl" placeholder="https://calendly.com/developmentventure/30min">
-          </div>
-          <div class="field">
-            <label for="sLocation">Locations Line</label>
-            <input type="text" id="sLocation" placeholder="Ghana · Liberia · United States">
-          </div>
-          <button type="submit" class="btn primary">Save Settings</button>
-        </form>
-      </section>
+    <!-- TAB 4: SETTINGS & GITHUB -->
+    <div class="tab-pane" id="tab-settings">
+      <div class="grid-2">
+        <section class="panel">
+          <h2>Contact &amp; Booking Settings</h2>
+          <p class="sub">Update your professional email and Calendly/Cal.com link once active.</p>
+          <form id="settingsForm">
+            <div class="field"><label for="sEmail">Professional Email</label><input type="email" id="sEmail" required></div>
+            <div class="field"><label for="sBookingUrl">Calendly / Cal.com URL (Optional)</label><input type="url" id="sBookingUrl" placeholder="https://calendly.com/developmentventure/30min"></div>
+            <div class="field"><label for="sLocation">Locations Line</label><input type="text" id="sLocation"></div>
+            <button type="submit" class="btn primary">Save Settings</button>
+          </form>
+        </section>
 
-      <section class="panel">
-        <h2>Direct GitHub Publishing</h2>
-        <p class="sub">Optional: connect your GitHub token (stored only in this browser) to publish changes straight to <code>data/site-data.json</code> on GitHub.</p>
-        <div class="field">
-          <label for="ghRepo">GitHub Repository (owner/repo)</label>
-          <input type="text" id="ghRepo" value="samueloseii/development-venture">
-        </div>
-        <div class="field">
-          <label for="ghToken">GitHub Personal Access Token (repo scope)</label>
-          <input type="password" id="ghToken" placeholder="ghp_...">
-        </div>
-        <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
-          <button type="button" class="btn" id="saveGhBtn">Remember in Browser</button>
-          <button type="button" class="btn danger" id="resetDraftBtn">Reset Local Draft</button>
-        </div>
-      </section>
+        <section class="panel">
+          <h2>Direct GitHub Publishing</h2>
+          <p class="sub">Stored only in this browser. Publishes straight to <code>data/site-data.json</code> so Vercel &amp; GitHub Pages auto-deploy.</p>
+          <div class="field"><label for="ghRepo">GitHub Repo (owner/repo)</label><input type="text" id="ghRepo" value="samueloseii/development-venture"></div>
+          <div class="field"><label for="ghToken">GitHub Personal Access Token (repo scope)</label><input type="password" id="ghToken" placeholder="ghp_..."></div>
+          <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+            <button type="button" class="btn" id="saveGhBtn">Remember in Browser</button>
+            <button type="button" class="btn danger" id="resetDraftBtn">Reset Local Draft</button>
+          </div>
+        </section>
+      </div>
     </div>
   </main>
 </div>
@@ -333,7 +246,7 @@ button, input, select, textarea { font-family: inherit; }
 
 <script>
 const ADMIN_PASSCODE = 'dv2026';
-let DATA = { settings: {}, people: [] };
+let DATA = { settings: {}, narrative: {}, gallery: [], people: [] };
 
 function showToast(msg) {
   const t = document.getElementById('toast');
@@ -342,55 +255,87 @@ function showToast(msg) {
   setTimeout(() => t.classList.remove('show'), 2800);
 }
 
-// Passcode gate
-const lockScreen = document.getElementById('lockScreen');
-const adminApp = document.getElementById('adminApp');
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// Lock screen
 function unlock() {
   sessionStorage.setItem('dv_admin_ok', '1');
-  lockScreen.style.display = 'none';
-  adminApp.style.display = 'block';
+  document.getElementById('lockScreen').style.display = 'none';
+  document.getElementById('adminApp').style.display = 'block';
   initAdmin();
 }
 if (sessionStorage.getItem('dv_admin_ok') === '1') unlock();
-
 document.getElementById('lockForm').addEventListener('submit', e => {
   e.preventDefault();
-  if (document.getElementById('passInput').value === ADMIN_PASSCODE) {
-    unlock();
-  } else {
-    showToast('Incorrect passcode');
-  }
+  if (document.getElementById('passInput').value === ADMIN_PASSCODE) unlock();
+  else showToast('Incorrect passcode');
 });
 
 async function initAdmin() {
   const saved = localStorage.getItem('dv_site_data');
-  if (saved) {
-    try { DATA = JSON.parse(saved); } catch (_) {}
-  }
+  if (saved) { try { DATA = JSON.parse(saved); } catch (_) {} }
   if (!DATA.people || DATA.people.length === 0) {
     try {
       const res = await fetch('data/site-data.json', { cache: 'no-store' });
       if (res.ok) DATA = await res.json();
     } catch (_) {}
   }
+  DATA.gallery = DATA.gallery || [];
+  DATA.narrative = DATA.narrative || {};
   document.getElementById('ghRepo').value = localStorage.getItem('dv_gh_repo') || 'samueloseii/development-venture';
   document.getElementById('ghToken').value = localStorage.getItem('dv_gh_token') || '';
   syncUI();
 }
 
-function saveLocal() {
-  localStorage.setItem('dv_site_data', JSON.stringify(DATA, null, 2));
-}
+function saveLocal() { localStorage.setItem('dv_site_data', JSON.stringify(DATA, null, 2)); }
 
 function syncUI() {
   document.getElementById('sEmail').value = DATA.settings?.contactEmail || '';
   document.getElementById('sBookingUrl').value = DATA.settings?.bookingUrl || '';
   document.getElementById('sLocation').value = DATA.settings?.locationLine || '';
+  document.getElementById('nMission').value = DATA.narrative?.mission || '';
+  document.getElementById('nVision').value = DATA.narrative?.vision || '';
 
-  const list = document.getElementById('peopleList');
-  list.innerHTML = '';
-  document.getElementById('peopleCount').textContent = DATA.people.length;
+  // Gallery list
+  const gList = document.getElementById('galleryList');
+  gList.innerHTML = '';
+  document.getElementById('gCount').textContent = DATA.gallery.length;
+  DATA.gallery.forEach(item => {
+    const el = document.createElement('div');
+    el.className = 'item';
+    el.innerHTML = `
+      <div class="item-left">
+        <img class="thumb" src="${item.image}" alt="">
+        <div>
+          <div class="item-title">${item.title}</div>
+          <div class="item-meta">${item.location || ''} ${item.tag ? '· ' + item.tag : ''}</div>
+        </div>
+      </div>
+      <div class="item-actions">
+        <button type="button" class="btn" data-gedit="${item.id}">Edit</button>
+        <button type="button" class="btn danger" data-gdel="${item.id}">Delete</button>
+      </div>
+    `;
+    gList.appendChild(el);
+  });
+  gList.querySelectorAll('[data-gedit]').forEach(b => b.addEventListener('click', () => editGallery(b.dataset.gedit)));
+  gList.querySelectorAll('[data-gdel]').forEach(b => b.addEventListener('click', () => {
+    DATA.gallery = DATA.gallery.filter(x => x.id !== b.dataset.gdel);
+    saveLocal(); syncUI(); showToast('Photo removed');
+  }));
 
+  // People list
+  const pList = document.getElementById('peopleList');
+  pList.innerHTML = '';
+  document.getElementById('pCount').textContent = DATA.people.length;
   DATA.people.forEach(p => {
     const el = document.createElement('div');
     el.className = 'item';
@@ -400,26 +345,84 @@ function syncUI() {
         <div class="item-meta">${p.role}${p.location ? ' · ' + p.location : ''}</div>
       </div>
       <div class="item-actions">
-        <button type="button" class="btn" data-edit="${p.id}">Edit</button>
-        <button type="button" class="btn danger" data-del="${p.id}">Delete</button>
+        <button type="button" class="btn" data-pedit="${p.id}">Edit</button>
+        <button type="button" class="btn danger" data-pdel="${p.id}">Delete</button>
       </div>
     `;
-    list.appendChild(el);
+    pList.appendChild(el);
   });
-
-  list.querySelectorAll('[data-edit]').forEach(btn => btn.addEventListener('click', () => startEdit(btn.dataset.edit)));
-  list.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', () => {
-    DATA.people = DATA.people.filter(p => p.id !== btn.dataset.del);
-    saveLocal();
-    syncUI();
-    showToast('Person removed from draft');
+  pList.querySelectorAll('[data-pedit]').forEach(b => b.addEventListener('click', () => editPerson(b.dataset.pedit)));
+  pList.querySelectorAll('[data-pdel]').forEach(b => b.addEventListener('click', () => {
+    DATA.people = DATA.people.filter(x => x.id !== b.dataset.pdel);
+    saveLocal(); syncUI(); showToast('Profile removed');
   }));
 }
 
-function startEdit(id) {
+// Photo file upload -> resized JPEG data URL so it stays fast & light
+document.getElementById('gFile').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const maxW = 1000;
+      const scale = Math.min(1, maxW / img.width);
+      const canvas = document.createElement('canvas');
+      canvas.width = img.width * scale;
+      canvas.height = img.height * scale;
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      document.getElementById('gImage').value = canvas.toDataURL('image/jpeg', 0.82);
+      showToast('Photo loaded & optimized');
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+function editGallery(id) {
+  const x = DATA.gallery.find(i => i.id === id);
+  if (!x) return;
+  document.getElementById('gEditId').value = x.id;
+  document.getElementById('gTitle').value = x.title;
+  document.getElementById('gLoc').value = x.location || '';
+  document.getElementById('gTag').value = x.tag || '';
+  document.getElementById('gImage').value = x.image || '';
+  document.getElementById('gCaption').value = x.caption || '';
+  document.getElementById('gFormTitle').textContent = 'Edit Training Photo';
+  document.getElementById('gSaveBtn').textContent = 'Save Photo';
+  document.getElementById('gCancelBtn').style.display = 'inline-flex';
+}
+function resetGalleryForm() {
+  document.getElementById('galleryForm').reset();
+  document.getElementById('gEditId').value = '';
+  document.getElementById('gFormTitle').textContent = 'Add Training Photo';
+  document.getElementById('gSaveBtn').textContent = 'Add Photo';
+  document.getElementById('gCancelBtn').style.display = 'none';
+}
+document.getElementById('gCancelBtn').addEventListener('click', resetGalleryForm);
+document.getElementById('galleryForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const id = document.getElementById('gEditId').value;
+  const imgVal = document.getElementById('gImage').value.trim();
+  if (!imgVal) { showToast('Add an image URL or upload a photo'); return; }
+  const item = {
+    id: id || 'photo-' + Date.now(),
+    title: document.getElementById('gTitle').value.trim(),
+    location: document.getElementById('gLoc').value.trim(),
+    tag: document.getElementById('gTag').value.trim(),
+    image: imgVal,
+    caption: document.getElementById('gCaption').value.trim()
+  };
+  DATA.gallery = id ? DATA.gallery.map(x => x.id === id ? item : x) : [...DATA.gallery, item];
+  saveLocal(); syncUI(); resetGalleryForm();
+  showToast(id ? 'Photo updated' : 'Photo added');
+});
+
+function editPerson(id) {
   const p = DATA.people.find(x => x.id === id);
   if (!p) return;
-  document.getElementById('editId').value = p.id;
+  document.getElementById('pEditId').value = p.id;
   document.getElementById('pName').value = p.name;
   document.getElementById('pCategory').value = p.category || 'mentor';
   document.getElementById('pRole').value = p.role || '';
@@ -428,48 +431,46 @@ function startEdit(id) {
   document.getElementById('pTags').value = (p.tags || []).join(', ');
   document.getElementById('pSummary').value = p.summary || '';
   document.getElementById('pBio').value = p.bio || '';
-  document.getElementById('formTitle').textContent = 'Edit Profile';
-  document.getElementById('savePersonBtn').textContent = 'Save Changes';
-  document.getElementById('cancelEditBtn').style.display = 'inline-flex';
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.getElementById('pFormTitle').textContent = 'Edit Profile';
+  document.getElementById('pSaveBtn').textContent = 'Save Profile';
+  document.getElementById('pCancelBtn').style.display = 'inline-flex';
 }
-
 function resetPersonForm() {
   document.getElementById('personForm').reset();
-  document.getElementById('editId').value = '';
-  document.getElementById('formTitle').textContent = 'Add Mentor, Advisor, or Team Member';
-  document.getElementById('savePersonBtn').textContent = 'Add Person';
-  document.getElementById('cancelEditBtn').style.display = 'none';
+  document.getElementById('pEditId').value = '';
+  document.getElementById('pFormTitle').textContent = 'Add Mentor, Advisor, or Team Member';
+  document.getElementById('pSaveBtn').textContent = 'Add Person';
+  document.getElementById('pCancelBtn').style.display = 'none';
 }
-document.getElementById('cancelEditBtn').addEventListener('click', resetPersonForm);
-
+document.getElementById('pCancelBtn').addEventListener('click', resetPersonForm);
 document.getElementById('personForm').addEventListener('submit', e => {
   e.preventDefault();
-  const editId = document.getElementById('editId').value;
+  const id = document.getElementById('pEditId').value;
   const name = document.getElementById('pName').value.trim();
-  const initials = name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
   const person = {
-    id: editId || name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString().slice(-4),
+    id: id || name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString().slice(-4),
     category: document.getElementById('pCategory').value,
     name,
     role: document.getElementById('pRole').value.trim(),
     location: document.getElementById('pLocation').value.trim(),
     photo: document.getElementById('pPhoto').value.trim(),
-    initials,
+    initials: name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase(),
     summary: document.getElementById('pSummary').value.trim(),
     bio: document.getElementById('pBio').value.trim() || document.getElementById('pSummary').value.trim(),
     tags: document.getElementById('pTags').value.split(',').map(s => s.trim()).filter(Boolean)
   };
-  if (editId) {
-    DATA.people = DATA.people.map(p => p.id === editId ? person : p);
-    showToast('Profile updated');
-  } else {
-    DATA.people.push(person);
-    showToast('Profile added');
-  }
-  saveLocal();
-  syncUI();
-  resetPersonForm();
+  DATA.people = id ? DATA.people.map(x => x.id === id ? person : x) : [...DATA.people, person];
+  saveLocal(); syncUI(); resetPersonForm();
+  showToast(id ? 'Profile updated' : 'Profile added');
+});
+
+document.getElementById('narrativeForm').addEventListener('submit', e => {
+  e.preventDefault();
+  DATA.narrative = {
+    mission: document.getElementById('nMission').value.trim(),
+    vision: document.getElementById('nVision').value.trim()
+  };
+  saveLocal(); showToast('Mission & Vision saved');
 });
 
 document.getElementById('settingsForm').addEventListener('submit', e => {
@@ -479,8 +480,7 @@ document.getElementById('settingsForm').addEventListener('submit', e => {
     bookingUrl: document.getElementById('sBookingUrl').value.trim(),
     locationLine: document.getElementById('sLocation').value.trim()
   };
-  saveLocal();
-  showToast('Settings saved to preview');
+  saveLocal(); showToast('Settings saved');
 });
 
 document.getElementById('downloadJsonBtn').addEventListener('click', () => {
@@ -491,13 +491,11 @@ document.getElementById('downloadJsonBtn').addEventListener('click', () => {
   a.click();
   URL.revokeObjectURL(a.href);
 });
-
 document.getElementById('saveGhBtn').addEventListener('click', () => {
   localStorage.setItem('dv_gh_repo', document.getElementById('ghRepo').value.trim());
   localStorage.setItem('dv_gh_token', document.getElementById('ghToken').value.trim());
   showToast('GitHub settings saved in browser');
 });
-
 document.getElementById('resetDraftBtn').addEventListener('click', () => {
   localStorage.removeItem('dv_site_data');
   location.reload();
@@ -506,33 +504,21 @@ document.getElementById('resetDraftBtn').addEventListener('click', () => {
 document.getElementById('publishGhBtn').addEventListener('click', async () => {
   const repo = document.getElementById('ghRepo').value.trim();
   const token = document.getElementById('ghToken').value.trim();
-  if (!repo || !token) {
-    showToast('Enter GitHub repo and token in the right panel first');
-    return;
-  }
+  if (!repo || !token) { showToast('Add your GitHub token in Settings & GitHub first'); return; }
   const apiUrl = `https://api.github.com/repos/${repo}/contents/data/site-data.json`;
   try {
-    let sha = undefined;
+    let sha;
     const getRes = await fetch(apiUrl, { headers: { Authorization: `token ${token}` } });
-    if (getRes.ok) {
-      const existing = await getRes.json();
-      sha = existing.sha;
-    }
+    if (getRes.ok) sha = (await getRes.json()).sha;
     const content = btoa(unescape(encodeURIComponent(JSON.stringify(DATA, null, 2) + '\n')));
     const putRes = await fetch(apiUrl, {
       method: 'PUT',
       headers: { Authorization: `token ${token}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: 'Update site data via Admin Portal', content, sha })
+      body: JSON.stringify({ message: 'Update site content via Admin Portal', content, sha })
     });
-    if (putRes.ok) {
-      showToast('Published live to GitHub!');
-    } else {
-      const err = await putRes.json();
-      showToast('GitHub error: ' + (err.message || putRes.status));
-    }
-  } catch (err) {
-    showToast('Publish failed: ' + err.message);
-  }
+    if (putRes.ok) showToast('Published live to GitHub!');
+    else showToast('GitHub error: ' + ((await putRes.json()).message || putRes.status));
+  } catch (err) { showToast('Publish failed: ' + err.message); }
 });
 </script>
 </body>

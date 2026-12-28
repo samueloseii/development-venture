@@ -2,8 +2,38 @@
   "settings": {
     "contactEmail": "hello@developmentventure.org",
     "bookingUrl": "",
-    "locationLine": "Ghana · Liberia · United States"
+    "locationLine": "Ghana (Lead Market) · Liberia (Growth Market) · United States"
   },
+  "narrative": {
+    "mission": "To turn energy and infrastructure investments in Ghana and Liberia into verified, paid employment for young people by aligning employer hiring needs with practical technical training and structured practitioner mentorship.",
+    "vision": "By 2035, a West African clean energy and infrastructure economy built, maintained, and led by mentored local youth—where every major development project leaves behind durable local careers."
+  },
+  "gallery": [
+    {
+      "id": "solar-field-training",
+      "title": "Clean Energy & Solar Technician Readiness",
+      "location": "Ghana & Liberia",
+      "tag": "Clean Energy",
+      "caption": "Hands-on training in distributed solar installation, system diagnostics, and preventative maintenance aligned with Regional DARES and Mission 300 operator requirements.",
+      "image": "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1000&q=80"
+    },
+    {
+      "id": "civil-materials-testing",
+      "title": "Infrastructure & Materials Testing Skills",
+      "location": "Kumasi & Accra, Ghana",
+      "tag": "Infrastructure",
+      "caption": "Preparing technical graduates and trainees for contractor-backed civil works maintenance, quality control, and materials testing roles on rural road corridors.",
+      "image": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=80"
+    },
+    {
+      "id": "youth-mentorship-cohort",
+      "title": "Young Professionals Mentorship & Career Labs",
+      "location": "Monrovia, Liberia & Accra, Ghana",
+      "tag": "Mentorship",
+      "caption": "Structured mentorship sessions connecting emerging graduates with experienced engineers, planners, and environmental practitioners for workplace readiness and retention.",
+      "image": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80"
+    }
+  ],
   "people": [
     {
       "id": "beverly-goll-yekeson",
@@ -13,7 +43,7 @@
       "location": "Liberia & United States",
       "photo": "assets/images/beverly.jpg",
       "initials": "BG",
-      "summary": "Environmental strategist, urban planner, and youth leadership mentor bridging policy, clean energy, and inclusive jobs across Liberia and West Africa.",
+      "summary": "Environmental strategist, urban planner, and youth leadership mentor bridging policy, clean energy, and inclusive workforce programs across Liberia and West Africa.",
       "bio": "Born and raised in Liberia and educated at KNUST in Ghana, Beverly holds a Master of Environmental Management (MEM) from Duke University, a Master of City & Regional Planning (MCRP) from Morgan State University, and a BSc from KNUST. Co-founder of Recover to Restore (R2R) Sustainable Development Solutions, she launched the Liberia Young Professionals Leadership Training program and has been recognized by the White House Council on Women & Girls, the U.S. EPA, and the Maryland Department of the Environment.",
       "tags": ["Duke University (MEM)", "Morgan State (MCRP)", "KNUST", "Liberia Youth Mentorship", "Environmental Policy"]
     },
@@ -21,11 +51,11 @@
       "id": "samuel-osei-amponsah",
       "category": "founder",
       "name": "Samuel Osei-Amponsah",
-      "role": "Co-Founder & Director, Clean Energy & Workforce",
+      "role": "Co-Founder & Director, Clean Energy & Workforce Systems",
       "location": "Ghana & United States",
       "photo": "assets/images/samuel.jpg",
       "initials": "SO",
-      "summary": "Climate and sustainability engineer building clean-energy monitoring systems, youth green entrepreneurship, and employer-backed workforce pipelines.",
+      "summary": "Climate and sustainability engineer building rural clean-energy monitoring systems, youth green entrepreneurship, and employer-backed workforce pipelines.",
       "bio": "Samuel is a Master of Engineering candidate in Climate & Sustainability (with Innovation & Entrepreneurship) at Duke University and a Materials Engineering graduate of KNUST in Kumasi, Ghana. Founder of Ecoclime Africa and an SDSN Youth Local Pathways Fellow, his work spans rural mini-grid monitoring with Green Empowerment, international infrastructure supervision with Duke Engineers for International Development, and climate systems research at Duke.",
       "tags": ["Duke University (MEng + I&E)", "KNUST (BEng)", "Ecoclime Africa", "Clean Energy & Mini-Grids", "Workforce Systems"]
     }
