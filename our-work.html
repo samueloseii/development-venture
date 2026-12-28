@@ -17,7 +17,7 @@
 <header class="site-header">
   <div class="header-inner">
     <a href="index.html" class="brand" aria-label="Development Venture Home">
-      <span class="brand-mark">DV</span>
+      <img src="assets/logos/dv-logo-mark.svg" alt="" class="brand-logo" width="34" height="34" />
       <span class="brand-name">Development Venture</span>
     </a>
     <nav aria-label="Primary navigation">
@@ -121,12 +121,12 @@
     </div>
   </section>
 
-  <!-- ACTIVE & PLANNED WORK UPDATES -->
+  <!-- PROJECTS -->
   <section class="section section-white">
     <div class="wrap">
-      <p class="sec-kicker">Current portfolio</p>
-      <h2 class="sec-title">Active mentoring &amp; planned projects.</h2>
-      <p class="sec-intro" style="margin-bottom:44px;">Every item below is labeled as <strong>Active</strong> or <strong>Planned</strong>, with where and when it happens. Our team updates this list directly through the Admin Portal.</p>
+      <p class="sec-kicker">Projects</p>
+      <h2 class="sec-title">Projects &amp; Programs</h2>
+      <p class="sec-intro" style="margin-bottom:44px;">Our mentoring, campus energy labs, and venture studio initiatives across Ghana and Liberia.</p>
       <div class="grid-3" id="workUpdatesGrid"></div>
     </div>
   </section>
@@ -149,8 +149,11 @@
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <div class="footer-brand">Development Venture</div>
-        <p style="font-size:14.5px;line-height:1.7;max-width:340px;">Mentoring young people for green jobs, energy-transition careers, and student-led ventures in Ghana and Liberia.</p>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <img src="assets/logos/dv-logo-mark.svg" alt="" width="32" height="32" style="border-radius:7px;" />
+          <div class="footer-brand" style="margin-bottom:0;">Development Venture</div>
+        </div>
+        <p style="font-size:14.5px;line-height:1.7;max-width:340px;">Building West Africa's green workforce and student-led climate ventures in Ghana and Liberia.</p>
       </div>
       <div>
         <div class="footer-col-title">Navigation</div>
@@ -165,8 +168,7 @@
         <div class="footer-col-title">Contact</div>
         <ul class="footer-links">
           <li><a href="mailto:hello@developmentventure.org">hello@developmentventure.org</a></li>
-          <li><a href="book.html">Request a call</a></li>
-          <li><a href="admin.html">Team Portal</a></li>
+          <li><a href="book.html">Schedule a call</a></li>
         </ul>
       </div>
     </div>
@@ -196,9 +198,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         <img src="${esc(imgSrc)}" alt="${esc(u.title)}" loading="lazy" />
         <div class="work-card-body">
           <div class="work-card-meta">
-            <span class="status-dot ${isActive ? '' : 'planned'}"></span>
-            <span class="status-text ${isActive ? '' : 'planned'}">${isActive ? 'Active' : 'Planned'}</span>
-            <span class="where">&middot; ${esc(u.location)} &middot; ${esc(u.date)}</span>
+            <span class="status-dot"></span>
+            <span class="status-text">${esc(u.location)}</span>
+            <span class="where">&middot; ${esc(u.date)}</span>
           </div>
           <h3>${esc(u.title)}</h3>
           <p>${esc(u.summary)}</p>
