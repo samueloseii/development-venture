@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Portal | Development Venture</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink: #0f172a;
+  --slate-700: #334155;
+  --slate-500: #64748b;
+  --slate-200: #e2e8f0;
+  --slate-100: #f1f5f9;
+  --slate-50: #f8fafc;
+  --white: #ffffff;
+  --forest: #0f3d2e;
+  --emerald-700: #0f766e;
+  --emerald-600: #059669;
+  --emerald-50: #ecfdf5;
+  --danger: #dc2626;
+  --font: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+body {
+  font-family: var(--font);
+  background: var(--slate-50);
+  color: var(--ink);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+button, input, select, textarea { font-family: inherit; }
+
+/* Lock Screen */
+.lock-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+.lock-card {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: 18px;
+  padding: 2.25rem;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
+  text-align: center;
+}
+.lock-card h1 { font-size: 1.35rem; font-weight: 800; margin: 0.75rem 0 0.35rem; }
+.lock-card p { font-size: 0.88rem; color: var(--slate-500); margin-bottom: 1.25rem; }
+
+/* Topbar */
+.topbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--slate-200);
+  padding: 0.9rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.brand { display: inline-flex; align-items: center; gap: 0.65rem; font-weight: 800; text-decoration: none; color: var(--ink); }
+.brand svg { width: 32px; height: 32px; }
+.top-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.62rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border: 1px solid var(--slate-200);
+  background: var(--white);
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { background: var(--slate-100); }
+.btn.primary { background: var(--emerald-600); border-color: var(--emerald-600); color: var(--white); }
+.btn.primary:hover { background: var(--forest); }
+.btn.danger { color: var(--danger); border-color: #fecaca; background: #fef2f2; }
+
+.wrap {
+  max-width: 1120px;
+  margin: 2rem auto 4rem;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.panel {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: 16px;
+  padding: 1.6rem;
+  margin-bottom: 1.5rem;
+}
+.panel h2 { font-size: 1.1rem; font-weight: 800; margin-bottom: 0.25rem; }
+.panel .sub { font-size: 0.84rem; color: var(--slate-500); margin-bottom: 1.25rem; }
+
+.field { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.85rem; }
+.field label { font-size: 0.78rem; font-weight: 600; color: var(--slate-700); }
+.field input, .field select, .field textarea {
+  width: 100%;
+  padding: 0.68rem 0.85rem;
+  border: 1px solid var(--slate-200);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--emerald-600); }
+.field textarea { min-height: 76px; resize: vertical; }
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+.list { display: flex; flex-direction: column; gap: 0.75rem; }
+.item {
+  border: 1px solid var(--slate-200);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  background: var(--slate-50);
+}
+.item-title { font-weight: 700; font-size: 0.96rem; }
+.item-meta { font-size: 0.8rem; color: var(--slate-500); }
+.pill {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: var(--emerald-50);
+  color: var(--emerald-700);
+  margin-left: 0.4rem;
+}
+.item-actions { display: flex; gap: 0.4rem; flex-shrink: 0; }
+
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background: var(--forest);
+  color: var(--white);
+  padding: 0.8rem 1.25rem;
+  border-radius: 12px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.toast.show { opacity: 1; }
+
+@media (max-width: 860px) {
+  .wrap, .row-2 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- PASSCODE GATE -->
+<div class="lock-screen" id="lockScreen">
+  <div class="lock-card">
+    <svg width="46" height="46" viewBox="0 0 120 120" fill="none" style="margin:0 auto;">
+      <rect width="120" height="120" rx="26" fill="#0F3D2E"/>
+      <path d="M27 33H43C58 33 67 44.5 67 60C67 75.5 58 87 43 87H27V33Z" stroke="#FFFFFF" stroke-width="7.5" stroke-linejoin="round"/>
+      <path d="M55 34L74 86L93 34" stroke="#34D399" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M74 20C81.5 20 87.5 25.8 87.5 32.5C80 32.5 74 26.8 74 20Z" fill="#F59E0B"/>
+    </svg>
+    <h1>Development Venture Admin</h1>
+    <p>Enter your team passcode to manage mentors, leadership profiles, and booking settings.</p>
+    <form id="lockForm">
+      <div class="field">
+        <input type="password" id="passInput" placeholder="Passcode (default: dv2026)" required>
+      </div>
+      <button type="submit" class="btn primary" style="width:100%;">Unlock Admin Portal</button>
+    </form>
+    <p style="margin-top:1rem; font-size:0.8rem;"><a href="index.html" style="color:var(--emerald-700);">← Back to website</a></p>
+  </div>
+</div>
+
+<!-- ADMIN APP -->
+<div id="adminApp" style="display:none;">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <svg viewBox="0 0 120 120" fill="none">
+          <rect width="120" height="120" rx="26" fill="#0F3D2E"/>
+          <path d="M27 33H43C58 33 67 44.5 67 60C67 75.5 58 87 43 87H27V33Z" stroke="#FFFFFF" stroke-width="7.5" stroke-linejoin="round"/>
+          <path d="M55 34L74 86L93 34" stroke="#34D399" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M74 20C81.5 20 87.5 25.8 87.5 32.5C80 32.5 74 26.8 74 20Z" fill="#F59E0B"/>
+        </svg>
+        <span>Development Venture · Admin</span>
+      </a>
+      <div class="top-actions">
+        <a href="index.html" target="_blank" class="btn">Preview Live Site ↗</a>
+        <button type="button" class="btn" id="downloadJsonBtn">Download site-data.json</button>
+        <button type="button" class="btn primary" id="publishGhBtn">Publish to GitHub</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Left Column: People List & Add/Edit Form -->
+    <div>
+      <section class="panel">
+        <h2 id="formTitle">Add Mentor, Advisor, or Team Member</h2>
+        <p class="sub">Changes appear immediately in your browser preview. Click "Publish to GitHub" or download JSON to make them live for everyone.</p>
+        <form id="personForm">
+          <input type="hidden" id="editId">
+          <div class="row-2">
+            <div class="field">
+              <label for="pName">Full Name</label>
+              <input type="text" id="pName" placeholder="e.g. Dr. Kwame Mensah" required>
+            </div>
+            <div class="field">
+              <label for="pCategory">Category</label>
+              <select id="pCategory">
+                <option value="mentor">Mentor</option>
+                <option value="advisor">Advisor</option>
+                <option value="founder">Founder / Leadership</option>
+              </select>
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="pRole">Role / Title</label>
+              <input type="text" id="pRole" placeholder="e.g. Clean Energy Mentor" required>
+            </div>
+            <div class="field">
+              <label for="pLocation">Location</label>
+              <input type="text" id="pLocation" placeholder="e.g. Accra, Ghana">
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="pPhoto">Photo URL or Path (Optional)</label>
+              <input type="text" id="pPhoto" placeholder="assets/images/name.jpg or https://...">
+            </div>
+            <div class="field">
+              <label for="pTags">Expertise Tags (comma-separated)</label>
+              <input type="text" id="pTags" placeholder="Solar PV, Civil Engineering, KNUST">
+            </div>
+          </div>
+          <div class="field">
+            <label for="pSummary">Short Card Summary (1–2 sentences)</label>
+            <textarea id="pSummary" placeholder="Brief overview shown on the main card..." required></textarea>
+          </div>
+          <div class="field">
+            <label for="pBio">Full Bio (shown when clicked)</label>
+            <textarea id="pBio" placeholder="Full background and experience..."></textarea>
+          </div>
+          <div style="display:flex; gap:0.6rem;">
+            <button type="submit" class="btn primary" id="savePersonBtn">Add Person</button>
+            <button type="button" class="btn" id="cancelEditBtn" style="display:none;">Cancel Edit</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Current People (<span id="peopleCount">0</span>)</h2>
+        <p class="sub">Founders appear under Founding Leadership; Mentors &amp; Advisors appear under Mentors &amp; Advisors.</p>
+        <div class="list" id="peopleList"></div>
+      </section>
+    </div>
+
+    <!-- Right Column: Site Settings & GitHub Publish -->
+    <div>
+      <section class="panel">
+        <h2>Contact &amp; Booking Settings</h2>
+        <p class="sub">Update your professional email or Calendly / Cal.com link anytime.</p>
+        <form id="settingsForm">
+          <div class="field">
+            <label for="sEmail">Professional Email</label>
+            <input type="email" id="sEmail" placeholder="hello@developmentventure.org" required>
+          </div>
+          <div class="field">
+            <label for="sBookingUrl">Calendly / Cal.com Link (Optional)</label>
+            <input type="url" id="sBookingUrl" placeholder="https://calendly.com/developmentventure/30min">
+          </div>
+          <div class="field">
+            <label for="sLocation">Locations Line</label>
+            <input type="text" id="sLocation" placeholder="Ghana · Liberia · United States">
+          </div>
+          <button type="submit" class="btn primary">Save Settings</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Direct GitHub Publishing</h2>
+        <p class="sub">Optional: connect your GitHub token (stored only in this browser) to publish changes straight to <code>data/site-data.json</code> on GitHub.</p>
+        <div class="field">
+          <label for="ghRepo">GitHub Repository (owner/repo)</label>
+          <input type="text" id="ghRepo" value="samueloseii/development-venture">
+        </div>
+        <div class="field">
+          <label for="ghToken">GitHub Personal Access Token (repo scope)</label>
+          <input type="password" id="ghToken" placeholder="ghp_...">
+        </div>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+          <button type="button" class="btn" id="saveGhBtn">Remember in Browser</button>
+          <button type="button" class="btn danger" id="resetDraftBtn">Reset Local Draft</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const ADMIN_PASSCODE = 'dv2026';
+let DATA = { settings: {}, people: [] };
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// Passcode gate
+const lockScreen = document.getElementById('lockScreen');
+const adminApp = document.getElementById('adminApp');
+function unlock() {
+  sessionStorage.setItem('dv_admin_ok', '1');
+  lockScreen.style.display = 'none';
+  adminApp.style.display = 'block';
+  initAdmin();
+}
+if (sessionStorage.getItem('dv_admin_ok') === '1') unlock();
+
+document.getElementById('lockForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if (document.getElementById('passInput').value === ADMIN_PASSCODE) {
+    unlock();
+  } else {
+    showToast('Incorrect passcode');
+  }
+});
+
+async function initAdmin() {
+  const saved = localStorage.getItem('dv_site_data');
+  if (saved) {
+    try { DATA = JSON.parse(saved); } catch (_) {}
+  }
+  if (!DATA.people || DATA.people.length === 0) {
+    try {
+      const res = await fetch('data/site-data.json', { cache: 'no-store' });
+      if (res.ok) DATA = await res.json();
+    } catch (_) {}
+  }
+  document.getElementById('ghRepo').value = localStorage.getItem('dv_gh_repo') || 'samueloseii/development-venture';
+  document.getElementById('ghToken').value = localStorage.getItem('dv_gh_token') || '';
+  syncUI();
+}
+
+function saveLocal() {
+  localStorage.setItem('dv_site_data', JSON.stringify(DATA, null, 2));
+}
+
+function syncUI() {
+  document.getElementById('sEmail').value = DATA.settings?.contactEmail || '';
+  document.getElementById('sBookingUrl').value = DATA.settings?.bookingUrl || '';
+  document.getElementById('sLocation').value = DATA.settings?.locationLine || '';
+
+  const list = document.getElementById('peopleList');
+  list.innerHTML = '';
+  document.getElementById('peopleCount').textContent = DATA.people.length;
+
+  DATA.people.forEach(p => {
+    const el = document.createElement('div');
+    el.className = 'item';
+    el.innerHTML = `
+      <div>
+        <div class="item-title">${p.name}<span class="pill">${p.category}</span></div>
+        <div class="item-meta">${p.role}${p.location ? ' · ' + p.location : ''}</div>
+      </div>
+      <div class="item-actions">
+        <button type="button" class="btn" data-edit="${p.id}">Edit</button>
+        <button type="button" class="btn danger" data-del="${p.id}">Delete</button>
+      </div>
+    `;
+    list.appendChild(el);
+  });
+
+  list.querySelectorAll('[data-edit]').forEach(btn => btn.addEventListener('click', () => startEdit(btn.dataset.edit)));
+  list.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', () => {
+    DATA.people = DATA.people.filter(p => p.id !== btn.dataset.del);
+    saveLocal();
+    syncUI();
+    showToast('Person removed from draft');
+  }));
+}
+
+function startEdit(id) {
+  const p = DATA.people.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('editId').value = p.id;
+  document.getElementById('pName').value = p.name;
+  document.getElementById('pCategory').value = p.category || 'mentor';
+  document.getElementById('pRole').value = p.role || '';
+  document.getElementById('pLocation').value = p.location || '';
+  document.getElementById('pPhoto').value = p.photo || '';
+  document.getElementById('pTags').value = (p.tags || []).join(', ');
+  document.getElementById('pSummary').value = p.summary || '';
+  document.getElementById('pBio').value = p.bio || '';
+  document.getElementById('formTitle').textContent = 'Edit Profile';
+  document.getElementById('savePersonBtn').textContent = 'Save Changes';
+  document.getElementById('cancelEditBtn').style.display = 'inline-flex';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetPersonForm() {
+  document.getElementById('personForm').reset();
+  document.getElementById('editId').value = '';
+  document.getElementById('formTitle').textContent = 'Add Mentor, Advisor, or Team Member';
+  document.getElementById('savePersonBtn').textContent = 'Add Person';
+  document.getElementById('cancelEditBtn').style.display = 'none';
+}
+document.getElementById('cancelEditBtn').addEventListener('click', resetPersonForm);
+
+document.getElementById('personForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const editId = document.getElementById('editId').value;
+  const name = document.getElementById('pName').value.trim();
+  const initials = name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+  const person = {
+    id: editId || name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString().slice(-4),
+    category: document.getElementById('pCategory').value,
+    name,
+    role: document.getElementById('pRole').value.trim(),
+    location: document.getElementById('pLocation').value.trim(),
+    photo: document.getElementById('pPhoto').value.trim(),
+    initials,
+    summary: document.getElementById('pSummary').value.trim(),
+    bio: document.getElementById('pBio').value.trim() || document.getElementById('pSummary').value.trim(),
+    tags: document.getElementById('pTags').value.split(',').map(s => s.trim()).filter(Boolean)
+  };
+  if (editId) {
+    DATA.people = DATA.people.map(p => p.id === editId ? person : p);
+    showToast('Profile updated');
+  } else {
+    DATA.people.push(person);
+    showToast('Profile added');
+  }
+  saveLocal();
+  syncUI();
+  resetPersonForm();
+});
+
+document.getElementById('settingsForm').addEventListener('submit', e => {
+  e.preventDefault();
+  DATA.settings = {
+    contactEmail: document.getElementById('sEmail').value.trim(),
+    bookingUrl: document.getElementById('sBookingUrl').value.trim(),
+    locationLine: document.getElementById('sLocation').value.trim()
+  };
+  saveLocal();
+  showToast('Settings saved to preview');
+});
+
+document.getElementById('downloadJsonBtn').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(DATA, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'site-data.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+document.getElementById('saveGhBtn').addEventListener('click', () => {
+  localStorage.setItem('dv_gh_repo', document.getElementById('ghRepo').value.trim());
+  localStorage.setItem('dv_gh_token', document.getElementById('ghToken').value.trim());
+  showToast('GitHub settings saved in browser');
+});
+
+document.getElementById('resetDraftBtn').addEventListener('click', () => {
+  localStorage.removeItem('dv_site_data');
+  location.reload();
+});
+
+document.getElementById('publishGhBtn').addEventListener('click', async () => {
+  const repo = document.getElementById('ghRepo').value.trim();
+  const token = document.getElementById('ghToken').value.trim();
+  if (!repo || !token) {
+    showToast('Enter GitHub repo and token in the right panel first');
+    return;
+  }
+  const apiUrl = `https://api.github.com/repos/${repo}/contents/data/site-data.json`;
+  try {
+    let sha = undefined;
+    const getRes = await fetch(apiUrl, { headers: { Authorization: `token ${token}` } });
+    if (getRes.ok) {
+      const existing = await getRes.json();
+      sha = existing.sha;
+    }
+    const content = btoa(unescape(encodeURIComponent(JSON.stringify(DATA, null, 2) + '\n')));
+    const putRes = await fetch(apiUrl, {
+      method: 'PUT',
+      headers: { Authorization: `token ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: 'Update site data via Admin Portal', content, sha })
+    });
+    if (putRes.ok) {
+      showToast('Published live to GitHub!');
+    } else {
+      const err = await putRes.json();
+      showToast('GitHub error: ' + (err.message || putRes.status));
+    }
+  } catch (err) {
+    showToast('Publish failed: ' + err.message);
+  }
+});
+</script>
+</body>
+</html>

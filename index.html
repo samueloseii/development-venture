@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Development Venture | Paid Green Jobs for Youth in Ghana &amp; Liberia</title>
+<meta name="description" content="Development Venture helps energy and infrastructure projects in Ghana and Liberia turn local hiring needs into paid work for young people through employer-backed training and mentorship.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink:           #0f172a;
+  --slate-700:     #334155;
+  --slate-500:     #64748b;
+  --slate-200:     #e2e8f0;
+  --slate-100:     #f1f5f9;
+  --slate-50:      #f8fafc;
+  --white:         #ffffff;
+  --forest:        #0f3d2e;
+  --emerald-700:   #0f766e;
+  --emerald-600:   #059669;
+  --emerald-500:   #10b981;
+  --emerald-100:   #d1fae5;
+  --emerald-50:    #ecfdf5;
+  --amber:         #f59e0b;
+  --font:          'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --max-w:         1140px;
+  --radius:        16px;
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font);
+  background: var(--white);
+  color: var(--ink);
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+button, input, select, textarea { font-family: inherit; }
+a { color: inherit; }
+
+/* ── HEADER ─────────────────────────────────────────────── */
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  padding: 1rem 1.5rem;
+  transition: padding 0.25s ease;
+}
+.nav-pill {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 1.25rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: background 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+.site-header.scrolled .nav-pill {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: var(--slate-200);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: -0.02em;
+  transition: color 0.25s;
+}
+.site-header.scrolled .brand { color: var(--ink); }
+.brand svg { width: 34px; height: 34px; flex-shrink: 0; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+.nav-links a {
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+  transition: color 0.2s;
+}
+.site-header.scrolled .nav-links a { color: var(--slate-700); }
+.nav-links a:hover { color: var(--emerald-500); }
+
+.btn-nav {
+  background: var(--emerald-600) !important;
+  color: var(--white) !important;
+  padding: 0.6rem 1.25rem;
+  border-radius: 999px;
+  font-weight: 600 !important;
+  transition: background 0.2s, transform 0.2s !important;
+}
+.btn-nav:hover { background: var(--forest) !important; transform: translateY(-1px); }
+
+.menu-btn {
+  display: none;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--white);
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.site-header.scrolled .menu-btn {
+  border-color: var(--slate-200);
+  color: var(--ink);
+}
+
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  background: var(--white);
+  padding: 6rem 1.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition: opacity 0.25s, transform 0.25s;
+}
+.mobile-menu.open { opacity: 1; pointer-events: all; transform: translateY(0); }
+.mobile-menu a {
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+  padding: 0.9rem 0.25rem;
+  border-bottom: 1px solid var(--slate-100);
+}
+.mobile-menu .mobile-cta {
+  margin-top: 1.25rem;
+  background: var(--emerald-600);
+  color: var(--white);
+  text-align: center;
+  border-radius: 12px;
+  border: none;
+  padding: 1rem;
+}
+
+/* ── HERO ───────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 7.5rem 1.5rem 5rem;
+  color: var(--white);
+  background:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(15, 61, 46, 0.78) 100%),
+    url('https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+}
+.hero-inner { max-width: 780px; margin: 0 auto; }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(110, 231, 183, 0.35);
+  color: #a7f3d0;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+.hero-badge span {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--emerald-500);
+}
+
+.hero h1 {
+  font-size: clamp(2.25rem, 5.2vw, 3.9rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.25rem;
+}
+.hero h1 .hl { color: #6ee7b7; }
+
+.hero-sub {
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 640px;
+  margin: 0 auto 2.2rem;
+  line-height: 1.68;
+  font-weight: 400;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--emerald-600);
+  color: var(--white);
+  padding: 0.95rem 1.85rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.btn-primary:hover {
+  background: var(--emerald-500);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(5, 150, 105, 0.3);
+}
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 0.95rem 1.85rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.18); border-color: var(--white); }
+
+/* ── SHARED SECTION LAYOUT ──────────────────────────────── */
+section { padding: 5.5rem 1.5rem; scroll-margin-top: 84px; }
+.container { max-width: var(--max-w); margin: 0 auto; }
+
+.section-head {
+  max-width: 680px;
+  margin-bottom: 3rem;
+}
+.section-head.center { text-align: center; margin-left: auto; margin-right: auto; }
+.kicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--emerald-700);
+  background: var(--emerald-50);
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 0.9rem;
+}
+.section-head h2 {
+  font-size: clamp(1.75rem, 3.3vw, 2.55rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-bottom: 0.85rem;
+}
+.section-head p {
+  font-size: 1.02rem;
+  color: var(--slate-500);
+  line-height: 1.7;
+}
+
+/* ── STATS / MISSION ────────────────────────────────────── */
+.bg-white { background: var(--white); }
+.bg-slate { background: var(--slate-50); }
+.bg-mint  { background: linear-gradient(180deg, #f4fbf8 0%, #ffffff 100%); }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.stat-card {
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.stat-value {
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 800;
+  color: var(--forest);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 0.6rem;
+}
+.stat-desc {
+  font-size: 0.94rem;
+  color: var(--slate-700);
+  line-height: 1.6;
+}
+.stat-source {
+  margin-top: 1.1rem;
+  font-size: 0.76rem;
+  color: var(--slate-500);
+}
+.footnote {
+  margin-top: 1.25rem;
+  font-size: 0.82rem;
+  color: var(--slate-500);
+  text-align: center;
+}
+
+/* ── HOW WE WORK (3 CARDS) ──────────────────────────────── */
+.cards-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.feature-card {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius);
+  padding: 2rem;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.06);
+  border-color: var(--emerald-500);
+}
+.icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--emerald-50);
+  color: var(--emerald-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+  margin-bottom: 1.25rem;
+}
+.feature-card h3 {
+  font-size: 1.18rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  color: var(--ink);
+}
+.feature-card p {
+  font-size: 0.94rem;
+  color: var(--slate-500);
+  line-height: 1.68;
+}
+
+/* ── WHERE WE WORK (2 CARDS) ────────────────────────────── */
+.cards-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+.region-card {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius);
+  padding: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.region-pill {
+  align-self: flex-start;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--emerald-50);
+  color: var(--emerald-700);
+}
+.region-pill.phase2 {
+  background: #fef3c7;
+  color: #92400e;
+}
+.region-card h3 {
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.region-card p {
+  font-size: 0.95rem;
+  color: var(--slate-700);
+  line-height: 1.68;
+}
+.region-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--slate-100);
+}
+.region-list li {
+  font-size: 0.9rem;
+  color: var(--slate-700);
+  padding-left: 1.35rem;
+  position: relative;
+  line-height: 1.58;
+}
+.region-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--emerald-600);
+  font-weight: 700;
+}
+
+/* ── TEAM & MENTORS ─────────────────────────────────────── */
+.sub-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--slate-500);
+  margin-bottom: 1.25rem;
+}
+.people-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2.75rem;
+}
+.mentors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+.person-card {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.person-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.07);
+  border-color: var(--emerald-500);
+}
+.avatar {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--forest), var(--emerald-600));
+  color: var(--white);
+  font-weight: 800;
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+.avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.person-name { font-size: 1.15rem; font-weight: 700; color: var(--ink); margin-bottom: 0.15rem; }
+.person-role { font-size: 0.84rem; font-weight: 600; color: var(--emerald-700); margin-bottom: 0.3rem; }
+.person-loc  { font-size: 0.8rem; color: var(--slate-500); margin-bottom: 0.65rem; }
+.person-bio  { font-size: 0.88rem; color: var(--slate-700); line-height: 1.6; margin-bottom: 0.8rem; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--slate-100);
+  color: var(--slate-700);
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+}
+
+.mentor-invite {
+  background: var(--emerald-50);
+  border: 1px dashed rgba(5, 150, 105, 0.45);
+  border-radius: var(--radius);
+  padding: 1.75rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.mentor-invite h3 { font-size: 1.08rem; font-weight: 700; color: var(--forest); margin-bottom: 0.25rem; }
+.mentor-invite p  { font-size: 0.9rem; color: var(--slate-700); max-width: 620px; }
+
+/* ── BOOK A CALL ────────────────────────────────────────── */
+.contact-box {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: 20px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.06);
+}
+.contact-left {
+  background: var(--forest);
+  color: var(--white);
+  padding: 3rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.contact-left h2 {
+  font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.18;
+  margin-bottom: 0.85rem;
+}
+.contact-left p {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.68;
+}
+.partner-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.4rem;
+}
+.partner-tag {
+  font-size: 0.78rem;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+}
+.contact-info {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+}
+.contact-info a { color: #6ee7b7; font-weight: 600; text-decoration: none; }
+.contact-info a:hover { text-decoration: underline; }
+
+.contact-right { padding: 3rem 2.5rem; }
+.contact-right h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.3rem; }
+.contact-right .sub { font-size: 0.9rem; color: var(--slate-500); margin-bottom: 1.5rem; }
+
+.call-types {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin-bottom: 1.2rem;
+}
+.ctype {
+  border: 1px solid var(--slate-200);
+  background: var(--slate-50);
+  border-radius: 10px;
+  padding: 0.7rem 0.65rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.ctype.active {
+  background: var(--emerald-50);
+  border-color: var(--emerald-600);
+}
+.ctype small { display: block; font-size: 0.7rem; font-weight: 700; color: var(--emerald-700); margin-bottom: 0.15rem; }
+.ctype span  { display: block; font-size: 0.82rem; font-weight: 600; color: var(--ink); line-height: 1.25; }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+  margin-bottom: 0.85rem;
+}
+.field { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 0.85rem; }
+.form-grid .field { margin-bottom: 0; }
+.field label { font-size: 0.78rem; font-weight: 600; color: var(--slate-700); }
+.field input, .field select, .field textarea {
+  width: 100%;
+  padding: 0.72rem 0.85rem;
+  border: 1px solid var(--slate-200);
+  border-radius: 10px;
+  font-size: 0.92rem;
+  color: var(--ink);
+  background: var(--white);
+  transition: border-color 0.2s;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none;
+  border-color: var(--emerald-600);
+}
+.field textarea { min-height: 76px; resize: vertical; }
+
+.slots { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.slot {
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--slate-200);
+  background: var(--white);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--slate-700);
+  cursor: pointer;
+}
+.slot.active { background: var(--forest); border-color: var(--forest); color: var(--white); }
+
+.submit-btn {
+  width: 100%;
+  padding: 0.95rem 1.25rem;
+  border-radius: 999px;
+  border: none;
+  background: var(--emerald-600);
+  color: var(--white);
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 0.35rem;
+  transition: background 0.2s;
+}
+.submit-btn:hover { background: var(--forest); }
+.alt-line { margin-top: 0.9rem; font-size: 0.82rem; color: var(--slate-500); text-align: center; }
+.alt-line a { color: var(--emerald-700); font-weight: 600; }
+
+.confirm-box {
+  display: none;
+  background: var(--emerald-50);
+  border: 1px solid rgba(5, 150, 105, 0.3);
+  border-radius: 14px;
+  padding: 1.6rem;
+}
+.confirm-box.show { display: block; }
+.confirm-box h4 { font-size: 1.2rem; font-weight: 800; color: var(--forest); margin-bottom: 0.45rem; }
+.confirm-box p  { font-size: 0.9rem; color: var(--slate-700); margin-bottom: 1.15rem; }
+.confirm-btns { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+.cbtn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid var(--forest);
+  background: var(--forest);
+  color: var(--white);
+}
+.cbtn.outline { background: var(--white); color: var(--forest); }
+
+/* ── FOOTER ─────────────────────────────────────────────── */
+footer {
+  background: var(--ink);
+  color: rgba(255, 255, 255, 0.72);
+  padding: 2.5rem 1.5rem;
+}
+.footer-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+.footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.86rem; }
+.footer-links a { text-decoration: none; color: rgba(255, 255, 255, 0.75); }
+.footer-links a:hover { color: #6ee7b7; }
+
+/* ── MODAL ──────────────────────────────────────────────── */
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.modal-bg.open { opacity: 1; pointer-events: all; }
+.modal-card {
+  background: var(--white);
+  border-radius: 20px;
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 2rem;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+}
+.modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.modal-id { display: flex; align-items: center; gap: 1rem; }
+.modal-close {
+  border: 1px solid var(--slate-200);
+  background: var(--slate-50);
+  width: 36px; height: 36px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+.modal-bio { font-size: 0.94rem; color: var(--slate-700); line-height: 1.75; margin-bottom: 1.35rem; }
+
+/* ── RESPONSIVE ─────────────────────────────────────────── */
+@media (max-width: 960px) {
+  .nav-links { display: none; }
+  .menu-btn { display: inline-flex; }
+  .stats-grid, .cards-3, .cards-2, .people-grid, .mentors-grid, .contact-box {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header { padding: 0.75rem 1rem; }
+  .nav-pill { padding: 0.55rem 0.9rem; }
+  .hero { min-height: auto; padding: 7rem 1.25rem 4rem; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions a { width: 100%; }
+  section { padding: 3.75rem 1.25rem; }
+  .person-card { flex-direction: column; }
+  .contact-left, .contact-right { padding: 2rem 1.35rem; }
+  .call-types, .form-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<header class="site-header" id="siteHeader">
+  <div class="nav-pill">
+    <a href="#top" class="brand">
+      <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <rect width="120" height="120" rx="26" fill="#0F3D2E"/>
+        <path d="M27 33H43C58 33 67 44.5 67 60C67 75.5 58 87 43 87H27V33Z" stroke="#FFFFFF" stroke-width="7.5" stroke-linejoin="round"/>
+        <path d="M55 34L74 86L93 34" stroke="#34D399" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M74 20C81.5 20 87.5 25.8 87.5 32.5C80 32.5 74 26.8 74 20Z" fill="#F59E0B"/>
+      </svg>
+      <span>Development Venture</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#mission">Mission</a>
+      <a href="#how">How It Works</a>
+      <a href="#regions">Ghana &amp; Liberia</a>
+      <a href="#team">Team &amp; Mentors</a>
+      <a href="#contact" class="btn-nav">Book a Call</a>
+    </nav>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <a href="#mission">Mission</a>
+  <a href="#how">How It Works</a>
+  <a href="#regions">Ghana &amp; Liberia</a>
+  <a href="#team">Team &amp; Mentors</a>
+  <a href="#contact" class="mobile-cta">Book a Call →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-badge"><span></span> Ghana &amp; Liberia · Green Jobs &amp; Mentorship</div>
+    <h1>Paid green jobs for <span class="hl">young people in West Africa.</span></h1>
+    <p class="hero-sub">We help energy and infrastructure projects in Ghana and Liberia turn local hiring needs into paid work for young people—through employer-backed training and structured mentorship.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Book a Call →</a>
+      <a href="#how" class="btn-ghost">How It Works</a>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION & SOURCED CONTEXT -->
+<section id="mission" class="bg-white">
+  <div class="container">
+    <div class="section-head center">
+      <span class="kicker">Why It Matters</span>
+      <h2>Training alone doesn't create jobs. Employer-backed pathways do.</h2>
+      <p>Major investments are flowing into West African electricity, rural roads, and technical education. We bridge the gap between those projects and young people ready to build lasting green careers.</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div>
+          <div class="stat-value">620M+</div>
+          <p class="stat-desc">Projected growth in Sub-Saharan Africa's working-age population between 2025 and 2050.</p>
+        </div>
+        <div class="stat-source">Source: World Bank, Africa's Pulse</div>
+      </div>
+
+      <div class="stat-card">
+        <div>
+          <div class="stat-value">$845M</div>
+          <p class="stat-desc">Active 2026 World Bank commitments across Ghana rural roads ($500M), STARR-J skills ($300M), and Liberia solar ($45M).</p>
+        </div>
+        <div class="stat-source">Source: World Bank Project Approvals, 2026</div>
+      </div>
+
+      <div class="stat-card">
+        <div>
+          <div class="stat-value">90-Day</div>
+          <p class="stat-desc">Our accountability standard: we measure verified paid starts and 90-day job retention, not workshop headcount.</p>
+        </div>
+        <div class="stat-source">Development Venture Impact Standard</div>
+      </div>
+    </div>
+    <p class="footnote">World Bank IDA recorded $9.8B in FY2026 net commitments for Western &amp; Central Africa ($22.6B across SSA)—institutional project commitments, not direct grants.</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="bg-slate">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">How It Works</span>
+      <h2>A simple, three-step model built for real employment.</h2>
+      <p>We start with confirmed local hiring needs, prepare and mentor young talent, and track whether they stay employed.</p>
+    </div>
+
+    <div class="cards-3">
+      <div class="feature-card">
+        <div class="icon-box">01</div>
+        <h3>Employer Demand First</h3>
+        <p>Before recruiting trainees, we work with road contractors, solar operators, and local firms to confirm exact roles, start dates, and paid slots.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon-box">02</div>
+        <h3>Training &amp; Mentorship</h3>
+        <p>We align practical technical training with real job requirements and pair every cohort with experienced climate, energy, and engineering mentors.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon-box">03</div>
+        <h3>Paid Starts &amp; Retention</h3>
+        <p>We report transparent outcomes to partners and funders: verified paid starts, 90-day retention, and follow-on placements after contracts end.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHERE WE WORK -->
+<section id="regions" class="bg-white">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Where We Work</span>
+      <h2>Focused execution in Ghana and Liberia.</h2>
+      <p>Starting with a contractor-backed pilot in Ghana and expanding into distributed solar workforce pipelines in Liberia.</p>
+    </div>
+
+    <div class="cards-2">
+      <div class="region-card">
+        <span class="region-pill">Phase 1 · Lead Market</span>
+        <h3>Ghana</h3>
+        <p>Anchored by partnerships with <strong>KNUST</strong> and local technical ecosystems, launching our first contractor-backed training-to-work pilot.</p>
+        <ul class="region-list">
+          <li><strong>Rural Roads &amp; Market Access ($500M):</strong> Preparing youth for contractor roles in maintenance and materials testing (~25,000 projected short-term direct jobs).</li>
+          <li><strong>Technical Education Alignment (STARR-J, $300M):</strong> Checking employer skill fit with technical schools and tracking graduate job outcomes.</li>
+        </ul>
+      </div>
+
+      <div class="region-card">
+        <span class="region-pill phase2">Phase 2 · Growth Market</span>
+        <h3>Liberia</h3>
+        <p>Building clean-energy talent pipelines from the ground up, grounded in established youth leadership and mentorship networks.</p>
+        <ul class="region-list">
+          <li><strong>Distributed Solar (Regional DARES / Mission 300):</strong> Aligned with Liberia's $45M allocation within the $200M first phase expanding clean electricity.</li>
+          <li><strong>Operator-Led Roles:</strong> Training technicians with solar operators and productive-use businesses for installation, maintenance, and equipment servicing.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP & MENTORS -->
+<section id="team" class="bg-mint">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">People &amp; Mentorship</span>
+      <h2>Led by practitioners rooted in West Africa.</h2>
+      <p>Founded by alumni of KNUST and Duke University with lived experience across Liberia, Ghana, and international climate delivery. Click any profile to read more.</p>
+    </div>
+
+    <div class="sub-label">Founding Leadership</div>
+    <div class="people-grid" id="foundersGrid"></div>
+
+    <div id="mentorsWrap" style="display:none; margin-bottom: 2rem;">
+      <div class="sub-label">Mentors &amp; Advisors</div>
+      <div class="mentors-grid" id="mentorsGrid"></div>
+    </div>
+
+    <div class="mentor-invite">
+      <div>
+        <h3>Growing our Mentor &amp; Advisor Network</h3>
+        <p>We partner with engineers, clean-energy practitioners, and development leaders who want to mentor young professionals across Ghana and Liberia.</p>
+      </div>
+      <a href="#contact" class="btn-primary">Become a Mentor →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNER & BOOK A CALL -->
+<section id="contact" class="bg-slate">
+  <div class="container">
+    <div class="contact-box">
+      <div class="contact-left">
+        <div>
+          <h2>Partner with us or fund a pilot.</h2>
+          <p>We work with funders, contractors, clean-energy operators, and technical schools ready to turn infrastructure spending into lasting youth employment.</p>
+          <div class="partner-tags">
+            <span class="partner-tag">Foundations &amp; Donors</span>
+            <span class="partner-tag">Road &amp; Civil Contractors</span>
+            <span class="partner-tag">Solar Operators</span>
+            <span class="partner-tag">Technical Schools</span>
+            <span class="partner-tag">Mentors</span>
+          </div>
+        </div>
+        <div class="contact-info">
+          <div>Email: <a href="mailto:hello@developmentventure.org" id="contactEmailLink">hello@developmentventure.org</a></div>
+          <div id="contactLocLine">Ghana · Liberia · United States</div>
+        </div>
+      </div>
+
+      <div class="contact-right">
+        <h3>Book a Call</h3>
+        <p class="sub">Pick a topic and preferred time to get an instant calendar invite.</p>
+
+        <form id="bookingForm" name="call-booking" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="call-booking">
+          <input type="hidden" name="bot-field">
+          <input type="hidden" name="call_type" id="callTypeInput" value="Partnership & Funding (30 min)">
+          <input type="hidden" name="time_slot" id="timeSlotInput" value="10:00 AM">
+
+          <div class="call-types">
+            <button type="button" class="ctype active" data-type="Partnership & Funding (30 min)" data-mins="30">
+              <small>30 min</small>
+              <span>Partnership &amp; Funding</span>
+            </button>
+            <button type="button" class="ctype" data-type="Pilot Scoping (45 min)" data-mins="45">
+              <small>45 min</small>
+              <span>Pilot Scoping</span>
+            </button>
+            <button type="button" class="ctype" data-type="Mentor Inquiry (30 min)" data-mins="30">
+              <small>30 min</small>
+              <span>Join as Mentor</span>
+            </button>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="bookDate">Preferred Date</label>
+              <input type="date" id="bookDate" name="preferred_date" required>
+            </div>
+            <div class="field">
+              <label for="bookTz">Timezone</label>
+              <select id="bookTz" name="timezone">
+                <option value="GMT (Accra / Monrovia)">GMT (Accra / Monrovia)</option>
+                <option value="EST (US East)">EST (US East)</option>
+                <option value="UTC">UTC</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Preferred Time</label>
+            <div class="slots">
+              <button type="button" class="slot active" data-slot="10:00 AM">10:00 AM</button>
+              <button type="button" class="slot" data-slot="11:30 AM">11:30 AM</button>
+              <button type="button" class="slot" data-slot="2:00 PM">2:00 PM</button>
+              <button type="button" class="slot" data-slot="4:00 PM">4:00 PM</button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="bookName">Full Name</label>
+              <input type="text" id="bookName" name="name" placeholder="Your name" required>
+            </div>
+            <div class="field">
+              <label for="bookOrg">Organization</label>
+              <input type="text" id="bookOrg" name="organization" placeholder="Foundation, firm, or school">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="bookEmail">Work Email</label>
+            <input type="email" id="bookEmail" name="email" placeholder="you@organization.org" required>
+          </div>
+
+          <div class="field">
+            <label for="bookNotes">Short Note (Optional)</label>
+            <textarea id="bookNotes" name="notes" placeholder="Tell us about your project, funding interest, or mentorship background..."></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">Request Call &amp; Get Calendar Invite →</button>
+          <p class="alt-line" id="altLine">Or email us directly at <a href="mailto:hello@developmentventure.org">hello@developmentventure.org</a></p>
+        </form>
+
+        <div class="confirm-box" id="confirmBox" aria-live="polite">
+          <h4>Your call request is ready</h4>
+          <p id="confirmText"></p>
+          <div class="confirm-btns">
+            <button type="button" class="cbtn" id="icsBtn">Download .ics Invite</button>
+            <a href="#" target="_blank" rel="noopener" class="cbtn outline" id="gcalBtn">Google Calendar</a>
+            <a href="#" class="cbtn outline" id="mailBtn">Send Email</a>
+          </div>
+          <p style="margin-top:0.9rem; font-size:0.8rem;"><a href="#contact" id="resetBtn" style="color:var(--emerald-700); font-weight:600;">Book another time</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>© 2026 Development Venture · Ghana &amp; Liberia</div>
+    <div class="footer-links">
+      <a href="#mission">Mission</a>
+      <a href="#how">How It Works</a>
+      <a href="#regions">Locations</a>
+      <a href="#team">Team</a>
+      <a href="#contact">Book a Call</a>
+      <a href="admin.html">Admin</a>
+    </div>
+  </div>
+</footer>
+
+<!-- BIO MODAL -->
+<div class="modal-bg" id="bioModal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+  <div class="modal-card">
+    <div class="modal-top">
+      <div class="modal-id">
+        <div class="avatar" id="modalAvatar"></div>
+        <div>
+          <h3 id="modalName" style="font-size:1.3rem; font-weight:800;"></h3>
+          <div id="modalRole" style="font-size:0.86rem; font-weight:600; color:var(--emerald-700);"></div>
+          <div id="modalLoc" style="font-size:0.8rem; color:var(--slate-500);"></div>
+        </div>
+      </div>
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    </div>
+    <p class="modal-bio" id="modalBio"></p>
+    <div class="tag-row" id="modalTags" style="margin-bottom:1.5rem;"></div>
+    <a href="#contact" class="btn-primary" id="modalBookBtn" style="width:100%;">Book a Call →</a>
+  </div>
+</div>
+
+<script>
+const FALLBACK_DATA = {
+  settings: {
+    contactEmail: "hello@developmentventure.org",
+    bookingUrl: "",
+    locationLine: "Ghana · Liberia · United States"
+  },
+  people: [
+    {
+      id: "beverly-goll-yekeson",
+      category: "founder",
+      name: "Beverly Goll-Yekeson",
+      role: "Co-Founder & Principal Advisor",
+      location: "Liberia & United States",
+      photo: "assets/images/beverly.jpg",
+      initials: "BG",
+      summary: "Environmental strategist, urban planner, and youth leadership mentor bridging policy, clean energy, and inclusive jobs across Liberia and West Africa.",
+      bio: "Born and raised in Liberia and educated at KNUST in Ghana, Beverly holds a Master of Environmental Management (MEM) from Duke University, a Master of City & Regional Planning (MCRP) from Morgan State University, and a BSc from KNUST. Co-founder of Recover to Restore (R2R) Sustainable Development Solutions, she launched the Liberia Young Professionals Leadership Training program and has been recognized by the White House Council on Women & Girls, the U.S. EPA, and the Maryland Department of the Environment.",
+      tags: ["Duke University (MEM)", "Morgan State (MCRP)", "KNUST", "Liberia Youth Mentorship", "Environmental Policy"]
+    },
+    {
+      id: "samuel-osei-amponsah",
+      category: "founder",
+      name: "Samuel Osei-Amponsah",
+      role: "Co-Founder & Director, Clean Energy & Workforce",
+      location: "Ghana & United States",
+      photo: "assets/images/samuel.jpg",
+      initials: "SO",
+      summary: "Climate and sustainability engineer building clean-energy monitoring systems, youth green entrepreneurship, and employer-backed workforce pipelines.",
+      bio: "Samuel is a Master of Engineering candidate in Climate & Sustainability (with Innovation & Entrepreneurship) at Duke University and a Materials Engineering graduate of KNUST in Kumasi, Ghana. Founder of Ecoclime Africa and an SDSN Youth Local Pathways Fellow, his work spans rural mini-grid monitoring with Green Empowerment, international infrastructure supervision with Duke Engineers for International Development, and climate systems research at Duke.",
+      tags: ["Duke University (MEng + I&E)", "KNUST (BEng)", "Ecoclime Africa", "Clean Energy & Mini-Grids", "Workforce Systems"]
+    }
+  ]
+};
+
+let SITE_DATA = FALLBACK_DATA;
+
+// Sticky header
+const siteHeader = document.getElementById('siteHeader');
+window.addEventListener('scroll', () => {
+  siteHeader.classList.toggle('scrolled', window.scrollY > 30);
+}, { passive: true });
+
+// Mobile menu
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+function setMenu(open) {
+  mobileMenu.classList.toggle('open', open);
+  mobileMenu.setAttribute('aria-hidden', String(!open));
+  menuBtn.setAttribute('aria-expanded', String(open));
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+menuBtn.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('open')));
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+// Render People from data/site-data.json (plus optional localStorage preview from Admin)
+function createPersonCard(person) {
+  const card = document.createElement('article');
+  card.className = 'person-card';
+  card.tabIndex = 0;
+  card.setAttribute('role', 'button');
+  const initials = person.initials || person.name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+  const imgTag = person.photo ? `<img src="${person.photo}" alt="${person.name}" onerror="this.remove()">` : '';
+  const tagsHtml = (person.tags || []).slice(0, 4).map(t => `<span class="tag">${t}</span>`).join('');
+  card.innerHTML = `
+    <div class="avatar">${initials}${imgTag}</div>
+    <div>
+      <div class="person-name">${person.name}</div>
+      <div class="person-role">${person.role}</div>
+      <div class="person-loc">${person.location || ''}</div>
+      <p class="person-bio">${person.summary || ''}</p>
+      <div class="tag-row">${tagsHtml}</div>
+    </div>
+  `;
+  const open = () => openBioModal(person, initials);
+  card.addEventListener('click', open);
+  card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  return card;
+}
+
+function renderSite(data) {
+  SITE_DATA = data;
+  const email = data.settings?.contactEmail || 'hello@developmentventure.org';
+  const emailEl = document.getElementById('contactEmailLink');
+  emailEl.textContent = email;
+  emailEl.href = `mailto:${email}`;
+  if (data.settings?.locationLine) {
+    document.getElementById('contactLocLine').textContent = data.settings.locationLine;
+  }
+  const altLine = document.getElementById('altLine');
+  if (data.settings?.bookingUrl) {
+    altLine.innerHTML = `Or book directly on our <a href="${data.settings.bookingUrl}" target="_blank" rel="noopener">live calendar →</a>`;
+  } else {
+    altLine.innerHTML = `Or email us directly at <a href="mailto:${email}">${email}</a>`;
+  }
+
+  const foundersGrid = document.getElementById('foundersGrid');
+  const mentorsGrid = document.getElementById('mentorsGrid');
+  const mentorsWrap = document.getElementById('mentorsWrap');
+  foundersGrid.innerHTML = '';
+  mentorsGrid.innerHTML = '';
+
+  const people = data.people || [];
+  const founders = people.filter(p => p.category === 'founder');
+  const mentors = people.filter(p => p.category !== 'founder');
+
+  founders.forEach(p => foundersGrid.appendChild(createPersonCard(p)));
+  if (mentors.length > 0) {
+    mentorsWrap.style.display = 'block';
+    mentors.forEach(p => mentorsGrid.appendChild(createPersonCard(p)));
+  } else {
+    mentorsWrap.style.display = 'none';
+  }
+}
+
+async function loadSiteData() {
+  const localDraft = localStorage.getItem('dv_site_data');
+  if (localDraft) {
+    try { renderSite(JSON.parse(localDraft)); return; } catch (_) {}
+  }
+  try {
+    const res = await fetch('data/site-data.json', { cache: 'no-store' });
+    if (res.ok) { renderSite(await res.json()); return; }
+  } catch (_) {}
+  renderSite(FALLBACK_DATA);
+}
+loadSiteData();
+
+// Bio modal
+const bioModal = document.getElementById('bioModal');
+function openBioModal(person, initials) {
+  const av = document.getElementById('modalAvatar');
+  const imgTag = person.photo ? `<img src="${person.photo}" alt="${person.name}" onerror="this.remove()">` : '';
+  av.innerHTML = `${initials}${imgTag}`;
+  document.getElementById('modalName').textContent = person.name;
+  document.getElementById('modalRole').textContent = person.role;
+  document.getElementById('modalLoc').textContent = person.location || '';
+  document.getElementById('modalBio').textContent = person.bio || person.summary || '';
+  document.getElementById('modalTags').innerHTML = (person.tags || []).map(t => `<span class="tag">${t}</span>`).join('');
+  bioModal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeBioModal() {
+  bioModal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('modalClose').addEventListener('click', closeBioModal);
+document.getElementById('modalBookBtn').addEventListener('click', closeBioModal);
+bioModal.addEventListener('click', e => { if (e.target === bioModal) closeBioModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeBioModal(); setMenu(false); } });
+
+// Call booking widget
+const bookDate = document.getElementById('bookDate');
+const nextDay = new Date();
+nextDay.setDate(nextDay.getDate() + 1);
+if (nextDay.getDay() === 0) nextDay.setDate(nextDay.getDate() + 1);
+if (nextDay.getDay() === 6) nextDay.setDate(nextDay.getDate() + 2);
+bookDate.min = nextDay.toISOString().split('T')[0];
+bookDate.value = bookDate.min;
+
+let callMins = 30;
+document.querySelectorAll('.ctype').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.ctype').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('callTypeInput').value = btn.dataset.type;
+    callMins = Number(btn.dataset.mins || 30);
+  });
+});
+document.querySelectorAll('.slot').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.slot').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('timeSlotInput').value = btn.dataset.slot;
+  });
+});
+
+function toDateObj(dStr, sStr) {
+  const [t, ap] = sStr.split(' ');
+  let [h, m] = t.split(':').map(Number);
+  if (ap === 'PM' && h !== 12) h += 12;
+  if (ap === 'AM' && h === 12) h = 0;
+  const [y, mo, d] = dStr.split('-').map(Number);
+  return new Date(y, mo - 1, d, h, m, 0);
+}
+function fmtIcs(dt) {
+  const p = n => String(n).padStart(2, '0');
+  return `${dt.getFullYear()}${p(dt.getMonth()+1)}${p(dt.getDate())}T${p(dt.getHours())}${p(dt.getMinutes())}00`;
+}
+
+let icsData = '';
+const form = document.getElementById('bookingForm');
+const confirmBox = document.getElementById('confirmBox');
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const fd = new FormData(form);
+  const name = fd.get('name');
+  const org = fd.get('organization') || 'Independent';
+  const email = fd.get('email');
+  const ctype = fd.get('call_type');
+  const dateStr = fd.get('preferred_date');
+  const slotStr = fd.get('time_slot');
+  const tz = fd.get('timezone');
+  const notes = fd.get('notes') || 'General discussion';
+  const targetEmail = SITE_DATA.settings?.contactEmail || 'hello@developmentventure.org';
+
+  fetch('/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams(fd).toString()
+  }).catch(() => {});
+
+  const start = toDateObj(dateStr, slotStr);
+  const end = new Date(start.getTime() + callMins * 60000);
+  const title = `Development Venture — ${ctype}`;
+  const desc = `Attendee: ${name} (${org}, ${email})\nTimezone: ${tz}\nNotes: ${notes}`;
+
+  icsData = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Development Venture//Booking//EN',
+    'BEGIN:VEVENT', `DTSTART:${fmtIcs(start)}`, `DTEND:${fmtIcs(end)}`,
+    `SUMMARY:${title}`, `DESCRIPTION:${desc.replace(/\n/g, '\\n')}`,
+    `ORGANIZER;CN=Development Venture:mailto:${targetEmail}`,
+    'END:VEVENT', 'END:VCALENDAR'
+  ].join('\r\n');
+
+  document.getElementById('confirmText').innerHTML =
+    `Thanks, <strong>${name}</strong>. Your <strong>${ctype}</strong> request for <strong>${dateStr} at ${slotStr} (${tz})</strong> is ready.`;
+  document.getElementById('gcalBtn').href =
+    `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${fmtIcs(start)}/${fmtIcs(end)}&details=${encodeURIComponent(desc)}&add=${encodeURIComponent(targetEmail)}`;
+  document.getElementById('mailBtn').href =
+    `mailto:${targetEmail}?subject=${encodeURIComponent(`Call Request: ${ctype} — ${name}`)}&body=${encodeURIComponent(`Hi Beverly & Samuel,\n\nI'd like to schedule a ${ctype} on ${dateStr} at ${slotStr} (${tz}).\n\nName: ${name}\nOrganization: ${org}\nEmail: ${email}\nNotes: ${notes}`)}`;
+
+  form.style.display = 'none';
+  confirmBox.classList.add('show');
+});
+
+document.getElementById('icsBtn').addEventListener('click', () => {
+  const blob = new Blob([icsData], { type: 'text/calendar;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'development-venture-call.ics';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+document.getElementById('resetBtn').addEventListener('click', e => {
+  e.preventDefault();
+  confirmBox.classList.remove('show');
+  form.style.display = 'block';
+});
+</script>
+</body>
+</html>

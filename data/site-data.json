@@ -1,0 +1,33 @@
+{
+  "settings": {
+    "contactEmail": "hello@developmentventure.org",
+    "bookingUrl": "",
+    "locationLine": "Ghana · Liberia · United States"
+  },
+  "people": [
+    {
+      "id": "beverly-goll-yekeson",
+      "category": "founder",
+      "name": "Beverly Goll-Yekeson",
+      "role": "Co-Founder & Principal Advisor",
+      "location": "Liberia & United States",
+      "photo": "assets/images/beverly.jpg",
+      "initials": "BG",
+      "summary": "Environmental strategist, urban planner, and youth leadership mentor bridging policy, clean energy, and inclusive jobs across Liberia and West Africa.",
+      "bio": "Born and raised in Liberia and educated at KNUST in Ghana, Beverly holds a Master of Environmental Management (MEM) from Duke University, a Master of City & Regional Planning (MCRP) from Morgan State University, and a BSc from KNUST. Co-founder of Recover to Restore (R2R) Sustainable Development Solutions, she launched the Liberia Young Professionals Leadership Training program and has been recognized by the White House Council on Women & Girls, the U.S. EPA, and the Maryland Department of the Environment.",
+      "tags": ["Duke University (MEM)", "Morgan State (MCRP)", "KNUST", "Liberia Youth Mentorship", "Environmental Policy"]
+    },
+    {
+      "id": "samuel-osei-amponsah",
+      "category": "founder",
+      "name": "Samuel Osei-Amponsah",
+      "role": "Co-Founder & Director, Clean Energy & Workforce",
+      "location": "Ghana & United States",
+      "photo": "assets/images/samuel.jpg",
+      "initials": "SO",
+      "summary": "Climate and sustainability engineer building clean-energy monitoring systems, youth green entrepreneurship, and employer-backed workforce pipelines.",
+      "bio": "Samuel is a Master of Engineering candidate in Climate & Sustainability (with Innovation & Entrepreneurship) at Duke University and a Materials Engineering graduate of KNUST in Kumasi, Ghana. Founder of Ecoclime Africa and an SDSN Youth Local Pathways Fellow, his work spans rural mini-grid monitoring with Green Empowerment, international infrastructure supervision with Duke Engineers for International Development, and climate systems research at Duke.",
+      "tags": ["Duke University (MEng + I&E)", "KNUST (BEng)", "Ecoclime Africa", "Clean Energy & Mini-Grids", "Workforce Systems"]
+    }
+  ]
+}
