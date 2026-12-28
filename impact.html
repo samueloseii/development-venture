@@ -1,190 +1,186 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Impact &amp; Reports — Development Venture</title>
-<meta name="description" content="Transparent record of what Development Venture has done, what we are working toward with separated youth and venture targets, and verified updates and reports.">
-<meta property="og:title" content="Impact &amp; Reports — Development Venture">
-<meta property="og:description" content="Clear separation of completed work, planned youth and business targets, and published updates.">
-<meta property="og:image" content="assets/images/og-image.png">
-<meta property="og:type" content="website">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Impact &amp; Reports — Development Venture</title>
+  <meta name="description" content="Transparent tracking of what Development Venture has done, what we are working toward with clear definitions, and published reports." />
+  <meta property="og:title" content="Impact &amp; Reports — Development Venture" />
+  <meta property="og:description" content="What we've done vs. what we're working toward—clear definitions, timeframes, and verified reports." />
+  <meta property="og:image" content="https://samueloseii.github.io/development-venture/assets/images/og-image.png" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="assets/css/site.css" />
 </head>
-<body>
+<body class="page-light">
 <a href="#main" class="skip-link">Skip to main content</a>
 
 <header class="site-header">
-  <div class="nav-inner">
-    <a href="index.html" class="brand">
-      <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
-        <rect width="120" height="120" rx="22" fill="#132F20"/>
-        <rect x="7" y="7" width="106" height="106" rx="16" stroke="#F6CE50" stroke-opacity="0.4" stroke-width="1.5"/>
-        <path d="M27 33H43C58 33 67 44.5 67 60C67 75.5 58 87 43 87H27V33Z" stroke="#F8F8F3" stroke-width="7.5" stroke-linejoin="round"/>
-        <path d="M55 34L74 86L93 34" stroke="#F6CE50" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span>
-        <span class="brand-name">Development Venture</span>
-        <span class="brand-sub">Ghana · Liberia</span>
-      </span>
+  <div class="header-inner">
+    <a href="index.html" class="brand" aria-label="Development Venture Home">
+      <span class="brand-mark">DV</span>
+      <span class="brand-name">Development Venture</span>
     </a>
-
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="our-work.html">Our Work</a>
-      <a href="impact.html" class="active">Impact</a>
-      <a href="team.html">Team</a>
-      <a href="partners.html">Partners</a>
-      <a href="book.html" class="btn-nav">Book a Call</a>
+    <nav aria-label="Primary navigation">
+      <ul class="nav-links">
+        <li><a href="our-work.html">Our Work</a></li>
+        <li><a href="impact.html" aria-current="page">Impact</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="partners.html">Partners</a></li>
+        <li><a href="book.html" class="nav-cta">Book a Call</a></li>
+      </ul>
     </nav>
-
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <line x1="3" y1="6" x2="21" y2="6"></line>
-        <line x1="3" y1="12" x2="21" y2="12"></line>
-        <line x1="3" y1="18" x2="21" y2="18"></line>
-      </svg>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
     </button>
   </div>
 </header>
 
-<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-  <a href="index.html">Home</a>
+<nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
   <a href="our-work.html">Our Work</a>
   <a href="impact.html">Impact</a>
   <a href="team.html">Team</a>
   <a href="partners.html">Partners</a>
-  <a href="book.html" class="mobile-cta">Book a Call</a>
-</div>
+  <a href="book.html" class="btn-primary">Book a Call</a>
+</nav>
 
 <main id="main">
-  <section class="page-hero">
-    <div class="container">
-      <span class="kicker">Impact &amp; Reporting</span>
+  <section class="page-masthead">
+    <div class="wrap">
+      <p class="page-kicker">Impact &amp; Reporting</p>
       <h1>Honest accounting of our work—never mixing targets with completed results.</h1>
       <p class="lead">This permanent page is structured so our team can update verified milestones, approved targets, and downloadable reports directly through our data file without redesigning the site.</p>
     </div>
   </section>
 
   <!-- WHAT WE'VE DONE -->
-  <section class="bg-white">
-    <div class="container">
-      <span class="status-badge status-active" style="margin-bottom:0.85rem;">Verified to date</span>
-      <h2>What we've done</h2>
-      <p class="lead" style="margin-bottom:2rem;">Only completed, verified activities appear here. Figures that have not been formally verified or approved by the team are omitted.</p>
-
-      <div class="ledger" id="doneList"></div>
+  <section class="section section-white">
+    <div class="wrap">
+      <p class="sec-kicker">Verified to date</p>
+      <h2 class="sec-title">What we've done</h2>
+      <p class="sec-intro">Only completed, verified activities appear here. Figures that have not been formally verified or approved by the team are omitted.</p>
+      <div class="ledger-light" id="doneList"></div>
     </div>
   </section>
 
   <!-- WHAT WE'RE WORKING TOWARD -->
-  <section class="bg-paper">
-    <div class="container">
-      <span class="status-badge status-planned" style="margin-bottom:0.85rem;">Planned targets</span>
-      <h2>What we're working toward</h2>
-      <p class="lead" style="margin-bottom:2.5rem;">Every target carries a number (published only once approved), a timeframe, and a plain definition. We deliberately separate <strong>Youth Reached</strong> from <strong>Program Completions</strong>, and <strong>Prototypes Tested</strong> from <strong>Businesses Launched</strong>.</p>
+  <section class="section section-canvas">
+    <div class="wrap">
+      <p class="sec-kicker">Planned targets</p>
+      <h2 class="sec-title">What we're working toward</h2>
+      <p class="sec-intro" style="margin-bottom:44px;">We count youth reached separately from youth who complete a program, and prototypes tested separately from businesses actually launched. Every metric includes its timeframe and definition.</p>
 
       <div class="grid-2">
-        <div class="card">
-          <span class="kicker">Youth Targets</span>
-          <div id="youthTargetsList"></div>
+        <div>
+          <div class="target-group-title">Youth participation targets</div>
+          <div id="youthTargetsList" style="display:flex;flex-direction:column;gap:18px;"></div>
         </div>
-        <div class="card">
-          <span class="kicker">Prototype &amp; Business Targets</span>
-          <div id="ventureTargetsList"></div>
+        <div>
+          <div class="target-group-title">Prototypes &amp; businesses targets</div>
+          <div id="ventureTargetsList" style="display:flex;flex-direction:column;gap:18px;"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- REPORT LIBRARY OR VERIFIED UPDATES -->
-  <section class="bg-white">
-    <div class="container">
-      <span class="kicker">Report Library &amp; Verified Updates</span>
-      <h2 id="reportsHeading">Verified updates</h2>
-      <p class="lead" id="reportsSub" style="margin-bottom:2rem;"></p>
-
-      <div id="reportsContainer"></div>
+  <!-- REPORT LIBRARY (FALLS BACK TO VERIFIED UPDATES IF NO PUBLISHED REPORTS) -->
+  <section class="section section-white">
+    <div class="wrap">
+      <p class="sec-kicker">Report library</p>
+      <h2 class="sec-title" id="reportsHeading">Published reports</h2>
+      <p class="sec-intro" id="reportsIntro" style="margin-bottom:36px;">Each published report includes its date, a one-sentence summary, and working Read report and Download PDF links.</p>
+      <div class="grid-2" id="reportsGrid"></div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="footer-inner">
-    <div>© 2026 Development Venture · Ghana &amp; Liberia</div>
-    <div class="footer-links">
-      <a href="our-work.html">Our Work</a>
-      <a href="impact.html">Impact</a>
-      <a href="team.html">Team</a>
-      <a href="partners.html">Partners</a>
-      <a href="book.html">Book a Call</a>
-      <a href="admin.html">Admin</a>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Development Venture</div>
+        <p style="font-size:14.5px;line-height:1.7;max-width:340px;">Mentoring young people in green careers and developing practical community projects in Ghana and Liberia.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="our-work.html">Our Work</a></li>
+          <li><a href="impact.html">Impact</a></li>
+          <li><a href="team.html">Team</a></li>
+          <li><a href="partners.html">Partners</a></li>
+          <li><a href="book.html">Book a Call</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="mailto:hello@developmentventure.org">hello@developmentventure.org</a></li>
+          <li><a href="book.html">Request a call</a></li>
+          <li><a href="admin.html">Team Portal</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Development Venture. Ghana &amp; Liberia.</span>
+      <span>Active mentoring &amp; planning in Ghana and Liberia</span>
     </div>
   </div>
 </footer>
 
 <script src="assets/js/site.js"></script>
 <script>
-window.DV.loadData().then(data => {
-  const { esc } = window.DV;
+document.addEventListener('DOMContentLoaded', async () => {
+  const data = await window.DV.loadData();
+  const esc = window.DV.esc;
   const imp = data.impact || {};
 
-  document.getElementById('doneList').innerHTML = (imp.done || []).map((item, idx) => `
-    <div class="ledger-row">
-      <div class="ledger-num">${esc(item.date || ('0' + (idx + 1)))}</div>
-      <div class="ledger-title">${esc(item.label)}</div>
-      <div class="ledger-desc">${esc(item.detail)}</div>
-    </div>
-  `).join('');
+  document.getElementById('doneList').innerHTML = (imp.done || []).map(item => `
+    <div class="ledger-light-row">
+      <div class="ledger-light-date">${esc(item.date)}</div>
+      <div class="ledger-light-title">${esc(item.title)}</div>
+      <div class="ledger-light-desc">${esc(item.detail)}</div>
+    </div>`).join('');
 
-  const renderTarget = t => `
-    <div class="target-row">
-      <div class="target-metric">${esc(t.metric)}</div>
-      <div class="target-val">Target: ${esc(t.target)}</div>
-      <div class="target-time">Timeframe: ${esc(t.timeframe)}</div>
-      <p class="target-def"><strong>Definition:</strong> ${esc(t.definition)}</p>
-    </div>
-  `;
+  const renderTarget = (t) => `
+    <div class="target-item">
+      <div style="font-size:15.5px;font-weight:700;color:var(--ink);">${esc(t.label)}</div>
+      <div class="target-val">${esc(t.target)}</div>
+      <div class="target-time">${esc(t.timeframe)}</div>
+      <div class="target-def"><strong>Definition:</strong> ${esc(t.definition)}</div>
+    </div>`;
+
   document.getElementById('youthTargetsList').innerHTML = (imp.youthTargets || []).map(renderTarget).join('');
   document.getElementById('ventureTargetsList').innerHTML = (imp.ventureTargets || []).map(renderTarget).join('');
 
   const reports = (imp.reports || []).filter(r => r.title && (r.readUrl || r.pdfUrl));
-  const heading = document.getElementById('reportsHeading');
-  const sub = document.getElementById('reportsSub');
-  const container = document.getElementById('reportsContainer');
-
+  const rGrid = document.getElementById('reportsGrid');
   if (reports.length > 0) {
-    heading.textContent = 'Published reports';
-    sub.textContent = 'Download or read formal program reports published by Development Venture.';
-    container.innerHTML = `<div class="ledger">` + reports.map(r => `
-      <div class="ledger-row">
-        <div class="ledger-num">${esc(r.date || '')}</div>
-        <div class="ledger-title">${esc(r.title)}</div>
-        <div class="ledger-desc">
-          <p style="margin-bottom:0.85rem;">${esc(r.summary || '')}</p>
-          <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
-            ${r.readUrl ? `<a href="${esc(r.readUrl)}" target="_blank" rel="noopener" class="btn-outline" style="padding:0.5rem 0.95rem; font-size:0.82rem;">Read report</a>` : ''}
-            ${r.pdfUrl ? `<a href="${esc(r.pdfUrl)}" download class="btn-primary" style="padding:0.5rem 0.95rem; font-size:0.82rem;">Download PDF</a>` : ''}
-          </div>
+    rGrid.innerHTML = reports.map(r => `
+      <article class="report-card">
+        <div>
+          <div class="report-date">${esc(r.date)}</div>
+          <h3>${esc(r.title)}</h3>
+          <p style="font-size:15px;color:var(--body);">${esc(r.summary)}</p>
         </div>
-      </div>
-    `).join('') + `</div>`;
+        <div class="report-actions">
+          ${r.readUrl ? `<a href="${esc(r.readUrl)}" target="_blank" rel="noopener noreferrer" class="btn-dark" style="padding:10px 18px;font-size:13.5px;">Read report</a>` : ''}
+          ${r.pdfUrl ? `<a href="${esc(r.pdfUrl)}" download class="btn-outline-dark" style="padding:10px 18px;font-size:13.5px;">Download PDF</a>` : ''}
+        </div>
+      </article>`).join('');
   } else {
-    heading.textContent = 'Verified updates (No formal PDF reports published yet)';
-    sub.textContent = 'Rather than displaying placeholder report cards, we publish verified activity updates here until our first formal cohort report is released.';
-    container.innerHTML = `<div class="ledger">` + (data.workUpdates || []).map(u => `
-      <div class="ledger-row">
-        <div class="ledger-num"><span class="status-badge ${(u.status||'').toLowerCase()==='active' ? 'status-active' : 'status-planned'}">${esc(u.status)}</span></div>
-        <div class="ledger-title">${esc(u.title)}</div>
-        <div class="ledger-desc">
-          <div class="photo-meta" style="margin-bottom:0.35rem;">${esc(u.where)} · ${esc(u.when)}</div>
-          <p>${esc(u.summary)}</p>
+    document.getElementById('reportsHeading').textContent = 'Verified updates';
+    document.getElementById('reportsIntro').textContent = 'No formal PDF reports have been published yet. Rather than showing placeholder report cards, we publish verified activity updates below until our first cohort report is complete.';
+    const updates = data.workUpdates || [];
+    rGrid.innerHTML = updates.map(u => `
+      <article class="report-card">
+        <div>
+          <div class="report-date">${esc(u.status)} &middot; ${esc(u.date)} &middot; ${esc(u.location)}</div>
+          <h3>${esc(u.title)}</h3>
+          <p style="font-size:15px;color:var(--body);">${esc(u.summary)}</p>
         </div>
-      </div>
-    `).join('') + `</div>`;
+        <div class="report-actions">
+          <a href="our-work.html" class="text-link" style="font-size:14px;">See full details on Our Work &rarr;</a>
+        </div>
+      </article>`).join('');
   }
 });
 </script>

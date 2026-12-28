@@ -1,95 +1,71 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Team — Development Venture</title>
-<meta name="description" content="Meet Development Venture co-founders Beverly Goll-Yekeson and Samuel Osei-Amponsah and our practitioner mentor network.">
-<meta property="og:title" content="Team — Development Venture">
-<meta property="og:description" content="Approved bios distinguishing Development Venture work from individual prior experience.">
-<meta property="og:image" content="assets/images/og-image.png">
-<meta property="og:type" content="website">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team &amp; Mentors — Development Venture</title>
+  <meta name="description" content="Meet the founders and practitioner mentors of Development Venture across Ghana and Liberia." />
+  <meta property="og:title" content="Team &amp; Mentors — Development Venture" />
+  <meta property="og:description" content="Approved profiles separating Development Venture leadership from prior and independent experience." />
+  <meta property="og:image" content="https://samueloseii.github.io/development-venture/assets/images/og-image.png" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="assets/css/site.css" />
 </head>
-<body>
+<body class="page-light">
 <a href="#main" class="skip-link">Skip to main content</a>
 
 <header class="site-header">
-  <div class="nav-inner">
-    <a href="index.html" class="brand">
-      <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
-        <rect width="120" height="120" rx="22" fill="#132F20"/>
-        <rect x="7" y="7" width="106" height="106" rx="16" stroke="#F6CE50" stroke-opacity="0.4" stroke-width="1.5"/>
-        <path d="M27 33H43C58 33 67 44.5 67 60C67 75.5 58 87 43 87H27V33Z" stroke="#F8F8F3" stroke-width="7.5" stroke-linejoin="round"/>
-        <path d="M55 34L74 86L93 34" stroke="#F6CE50" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span>
-        <span class="brand-name">Development Venture</span>
-        <span class="brand-sub">Ghana · Liberia</span>
-      </span>
+  <div class="header-inner">
+    <a href="index.html" class="brand" aria-label="Development Venture Home">
+      <span class="brand-mark">DV</span>
+      <span class="brand-name">Development Venture</span>
     </a>
-
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="our-work.html">Our Work</a>
-      <a href="impact.html">Impact</a>
-      <a href="team.html" class="active">Team</a>
-      <a href="partners.html">Partners</a>
-      <a href="book.html" class="btn-nav">Book a Call</a>
+    <nav aria-label="Primary navigation">
+      <ul class="nav-links">
+        <li><a href="our-work.html">Our Work</a></li>
+        <li><a href="impact.html">Impact</a></li>
+        <li><a href="team.html" aria-current="page">Team</a></li>
+        <li><a href="partners.html">Partners</a></li>
+        <li><a href="book.html" class="nav-cta">Book a Call</a></li>
+      </ul>
     </nav>
-
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <line x1="3" y1="6" x2="21" y2="6"></line>
-        <line x1="3" y1="12" x2="21" y2="12"></line>
-        <line x1="3" y1="18" x2="21" y2="18"></line>
-      </svg>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
     </button>
   </div>
 </header>
 
-<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-  <a href="index.html">Home</a>
+<nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
   <a href="our-work.html">Our Work</a>
   <a href="impact.html">Impact</a>
   <a href="team.html">Team</a>
   <a href="partners.html">Partners</a>
-  <a href="book.html" class="mobile-cta">Book a Call</a>
-</div>
+  <a href="book.html" class="btn-primary">Book a Call</a>
+</nav>
 
 <main id="main">
-  <section class="page-hero">
-    <div class="container">
-      <span class="kicker">Team &amp; Mentors</span>
+  <section class="page-masthead">
+    <div class="wrap">
+      <p class="page-kicker">Team &amp; Mentors</p>
       <h1>Practitioners rooted in Ghana and Liberia.</h1>
-      <p class="lead">Every profile below clearly separates a team member's role at Development Venture from their prior or independent experience elsewhere. Real headshots appear once approved files are added to <code>assets/images/</code>.</p>
+      <p class="lead">Every profile below clearly separates a team member's role at Development Venture from their prior or independent experience elsewhere. Real headshots display automatically once added to <code>assets/images/</code>.</p>
     </div>
   </section>
 
-  <section class="bg-white">
-    <div class="container">
-      <span class="kicker">Founding Team</span>
-      <div class="grid-2" id="foundersList" style="margin-top:1.5rem;"></div>
-    </div>
-  </section>
+  <section class="section section-white">
+    <div class="wrap">
+      <p class="sec-kicker">Founding team</p>
+      <div class="grid-2" id="foundersGrid" style="margin-top:20px;"></div>
 
-  <section class="bg-paper" id="mentorsSection" style="display:none;">
-    <div class="container">
-      <span class="kicker">Practitioner Mentors &amp; Advisors</span>
-      <div class="grid-2" id="mentorsList" style="margin-top:1.5rem;"></div>
-    </div>
-  </section>
+      <div id="mentorsBlock" style="display:none;margin-top:76px;">
+        <p class="sec-kicker">Practitioner mentors &amp; advisors</p>
+        <div class="grid-2" id="mentorsGrid" style="margin-top:20px;"></div>
+      </div>
 
-  <section class="bg-paper">
-    <div class="container">
-      <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:2rem; flex-wrap:wrap;">
-        <div style="max-width:640px;">
-          <span class="kicker">Mentor With Us</span>
-          <h2 style="font-size:1.75rem;">Share your career experience with young people in Ghana and Liberia.</h2>
-          <p style="font-size:0.95rem; color:var(--body);">We welcome engineers, solar operators, environmental planners, and project managers who can mentor students exploring green careers and testing practical projects.</p>
+      <div style="margin-top:72px;padding:40px;background:var(--canvas);border-radius:16px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;">
+        <div style="max-width:600px;">
+          <h2 style="font-size:26px;font-weight:800;letter-spacing:-0.025em;margin-bottom:8px;">Mentor a student or project team</h2>
+          <p style="font-size:15.5px;color:var(--body);">We welcome experienced practitioners in clean energy, waste recovery, water, agriculture, and engineering who can commit structured mentoring hours to youth in Ghana or Liberia.</p>
         </div>
         <a href="book.html" class="btn-primary">Request an intro call</a>
       </div>
@@ -97,58 +73,71 @@
   </section>
 </main>
 
-<footer>
-  <div class="footer-inner">
-    <div>© 2026 Development Venture · Ghana &amp; Liberia</div>
-    <div class="footer-links">
-      <a href="our-work.html">Our Work</a>
-      <a href="impact.html">Impact</a>
-      <a href="team.html">Team</a>
-      <a href="partners.html">Partners</a>
-      <a href="book.html">Book a Call</a>
-      <a href="admin.html">Admin</a>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Development Venture</div>
+        <p style="font-size:14.5px;line-height:1.7;max-width:340px;">Mentoring young people in green careers and developing practical community projects in Ghana and Liberia.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="our-work.html">Our Work</a></li>
+          <li><a href="impact.html">Impact</a></li>
+          <li><a href="team.html">Team</a></li>
+          <li><a href="partners.html">Partners</a></li>
+          <li><a href="book.html">Book a Call</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="mailto:hello@developmentventure.org">hello@developmentventure.org</a></li>
+          <li><a href="book.html">Request a call</a></li>
+          <li><a href="admin.html">Team Portal</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Development Venture. Ghana &amp; Liberia.</span>
+      <span>Active mentoring &amp; planning in Ghana and Liberia</span>
     </div>
   </div>
 </footer>
 
 <script src="assets/js/site.js"></script>
 <script>
-window.DV.loadData().then(data => {
-  const { esc } = window.DV;
+document.addEventListener('DOMContentLoaded', async () => {
+  const data = await window.DV.loadData();
+  const esc = window.DV.esc;
   const people = data.people || [];
 
-  const renderPerson = p => {
-    const initials = p.initials || (p.name || '').split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
-    const imgTag = p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" onerror="this.remove()">` : '';
-    const tags = (p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('');
-    return `
-      <article class="card">
-        <div style="display:flex; gap:1.25rem; align-items:center; margin-bottom:1.25rem;">
-          <div class="avatar">${esc(initials)}${imgTag}</div>
-          <div>
-            <h2 style="font-size:1.55rem; margin-bottom:0.15rem;">${esc(p.name)}</h2>
-            <div style="font-size:0.88rem; font-weight:600; color:var(--emerald);">${esc(p.role)}</div>
-            <div class="photo-meta" style="margin-top:0.2rem;">${esc(p.location || '')}</div>
-          </div>
-        </div>
-        <div style="border-top:1px solid var(--rule); padding-top:1rem; margin-bottom:1rem;">
-          <div class="photo-meta" style="color:var(--forest);">At Development Venture</div>
-          <p style="font-size:0.94rem; color:var(--ink);">${esc(p.dvWork || p.summary || '')}</p>
+  const renderPerson = (p) => `
+    <article class="team-card">
+      <div class="team-head">
+        <div class="team-avatar">
+          ${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" onerror="const box=this.parentNode;this.remove();if(box)box.textContent='${esc(p.initials || '')}';" />` : esc(p.initials || '')}
         </div>
         <div>
-          <div class="photo-meta">Prior &amp; Independent Experience</div>
-          <p style="font-size:0.9rem; color:var(--body);">${esc(p.priorExperience || p.bio || '')}</p>
+          <h3>${esc(p.name)}</h3>
+          <div class="team-role">${esc(p.role)}</div>
+          <div class="team-loc">${esc(p.location || '')}</div>
         </div>
-        ${tags ? `<div class="tags">${tags}</div>` : ''}
-      </article>
-    `;
-  };
+      </div>
+      <hr class="team-divider" />
+      <div class="team-sublabel">At Development Venture</div>
+      <p class="team-bio">${esc(p.dvWork || '')}</p>
+      <div class="team-sublabel" style="margin-top:18px;">Prior &amp; Independent Experience</div>
+      <p class="team-bio">${esc(p.priorExperience || '')}</p>
+    </article>`;
 
-  document.getElementById('foundersList').innerHTML = people.filter(p => p.category === 'founder').map(renderPerson).join('');
+  const founders = people.filter(p => p.category === 'founder');
   const mentors = people.filter(p => p.category !== 'founder');
+  document.getElementById('foundersGrid').innerHTML = founders.map(renderPerson).join('');
   if (mentors.length > 0) {
-    document.getElementById('mentorsSection').style.display = 'block';
-    document.getElementById('mentorsList').innerHTML = mentors.map(renderPerson).join('');
+    document.getElementById('mentorsBlock').style.display = 'block';
+    document.getElementById('mentorsGrid').innerHTML = mentors.map(renderPerson).join('');
   }
 });
 </script>
