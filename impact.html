@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Impact &amp; Reports — Development Venture</title>
+<meta name="description" content="Transparent record of what Development Venture has done, what we are working toward with separated youth and venture targets, and verified updates and reports.">
+<meta property="og:title" content="Impact &amp; Reports — Development Venture">
+<meta property="og:description" content="Clear separation of completed work, planned youth and business targets, and published updates.">
+<meta property="og:image" content="assets/images/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <rect width="120" height="120" rx="22" fill="#132F20"/>
+        <rect x="7" y="7" width="106" height="106" rx="16" stroke="#F6CE50" stroke-opacity="0.4" stroke-width="1.5"/>
+        <path d="M27 33H43C58 33 67 44.5 67 60C67 75.5 58 87 43 87H27V33Z" stroke="#F8F8F3" stroke-width="7.5" stroke-linejoin="round"/>
+        <path d="M55 34L74 86L93 34" stroke="#F6CE50" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>
+        <span class="brand-name">Development Venture</span>
+        <span class="brand-sub">Ghana · Liberia</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="our-work.html">Our Work</a>
+      <a href="impact.html" class="active">Impact</a>
+      <a href="team.html">Team</a>
+      <a href="partners.html">Partners</a>
+      <a href="book.html" class="btn-nav">Book a Call</a>
+    </nav>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <a href="index.html">Home</a>
+  <a href="our-work.html">Our Work</a>
+  <a href="impact.html">Impact</a>
+  <a href="team.html">Team</a>
+  <a href="partners.html">Partners</a>
+  <a href="book.html" class="mobile-cta">Book a Call</a>
+</div>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="kicker">Impact &amp; Reporting</span>
+      <h1>Honest accounting of our work—never mixing targets with completed results.</h1>
+      <p class="lead">This permanent page is structured so our team can update verified milestones, approved targets, and downloadable reports directly through our data file without redesigning the site.</p>
+    </div>
+  </section>
+
+  <!-- WHAT WE'VE DONE -->
+  <section class="bg-white">
+    <div class="container">
+      <span class="status-badge status-active" style="margin-bottom:0.85rem;">Verified to date</span>
+      <h2>What we've done</h2>
+      <p class="lead" style="margin-bottom:2rem;">Only completed, verified activities appear here. Figures that have not been formally verified or approved by the team are omitted.</p>
+
+      <div class="ledger" id="doneList"></div>
+    </div>
+  </section>
+
+  <!-- WHAT WE'RE WORKING TOWARD -->
+  <section class="bg-paper">
+    <div class="container">
+      <span class="status-badge status-planned" style="margin-bottom:0.85rem;">Planned targets</span>
+      <h2>What we're working toward</h2>
+      <p class="lead" style="margin-bottom:2.5rem;">Every target carries a number (published only once approved), a timeframe, and a plain definition. We deliberately separate <strong>Youth Reached</strong> from <strong>Program Completions</strong>, and <strong>Prototypes Tested</strong> from <strong>Businesses Launched</strong>.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="kicker">Youth Targets</span>
+          <div id="youthTargetsList"></div>
+        </div>
+        <div class="card">
+          <span class="kicker">Prototype &amp; Business Targets</span>
+          <div id="ventureTargetsList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPORT LIBRARY OR VERIFIED UPDATES -->
+  <section class="bg-white">
+    <div class="container">
+      <span class="kicker">Report Library &amp; Verified Updates</span>
+      <h2 id="reportsHeading">Verified updates</h2>
+      <p class="lead" id="reportsSub" style="margin-bottom:2rem;"></p>
+
+      <div id="reportsContainer"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>© 2026 Development Venture · Ghana &amp; Liberia</div>
+    <div class="footer-links">
+      <a href="our-work.html">Our Work</a>
+      <a href="impact.html">Impact</a>
+      <a href="team.html">Team</a>
+      <a href="partners.html">Partners</a>
+      <a href="book.html">Book a Call</a>
+      <a href="admin.html">Admin</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+<script>
+window.DV.loadData().then(data => {
+  const { esc } = window.DV;
+  const imp = data.impact || {};
+
+  document.getElementById('doneList').innerHTML = (imp.done || []).map((item, idx) => `
+    <div class="ledger-row">
+      <div class="ledger-num">${esc(item.date || ('0' + (idx + 1)))}</div>
+      <div class="ledger-title">${esc(item.label)}</div>
+      <div class="ledger-desc">${esc(item.detail)}</div>
+    </div>
+  `).join('');
+
+  const renderTarget = t => `
+    <div class="target-row">
+      <div class="target-metric">${esc(t.metric)}</div>
+      <div class="target-val">Target: ${esc(t.target)}</div>
+      <div class="target-time">Timeframe: ${esc(t.timeframe)}</div>
+      <p class="target-def"><strong>Definition:</strong> ${esc(t.definition)}</p>
+    </div>
+  `;
+  document.getElementById('youthTargetsList').innerHTML = (imp.youthTargets || []).map(renderTarget).join('');
+  document.getElementById('ventureTargetsList').innerHTML = (imp.ventureTargets || []).map(renderTarget).join('');
+
+  const reports = (imp.reports || []).filter(r => r.title && (r.readUrl || r.pdfUrl));
+  const heading = document.getElementById('reportsHeading');
+  const sub = document.getElementById('reportsSub');
+  const container = document.getElementById('reportsContainer');
+
+  if (reports.length > 0) {
+    heading.textContent = 'Published reports';
+    sub.textContent = 'Download or read formal program reports published by Development Venture.';
+    container.innerHTML = `<div class="ledger">` + reports.map(r => `
+      <div class="ledger-row">
+        <div class="ledger-num">${esc(r.date || '')}</div>
+        <div class="ledger-title">${esc(r.title)}</div>
+        <div class="ledger-desc">
+          <p style="margin-bottom:0.85rem;">${esc(r.summary || '')}</p>
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+            ${r.readUrl ? `<a href="${esc(r.readUrl)}" target="_blank" rel="noopener" class="btn-outline" style="padding:0.5rem 0.95rem; font-size:0.82rem;">Read report</a>` : ''}
+            ${r.pdfUrl ? `<a href="${esc(r.pdfUrl)}" download class="btn-primary" style="padding:0.5rem 0.95rem; font-size:0.82rem;">Download PDF</a>` : ''}
+          </div>
+        </div>
+      </div>
+    `).join('') + `</div>`;
+  } else {
+    heading.textContent = 'Verified updates (No formal PDF reports published yet)';
+    sub.textContent = 'Rather than displaying placeholder report cards, we publish verified activity updates here until our first formal cohort report is released.';
+    container.innerHTML = `<div class="ledger">` + (data.workUpdates || []).map(u => `
+      <div class="ledger-row">
+        <div class="ledger-num"><span class="status-badge ${(u.status||'').toLowerCase()==='active' ? 'status-active' : 'status-planned'}">${esc(u.status)}</span></div>
+        <div class="ledger-title">${esc(u.title)}</div>
+        <div class="ledger-desc">
+          <div class="photo-meta" style="margin-bottom:0.35rem;">${esc(u.where)} · ${esc(u.when)}</div>
+          <p>${esc(u.summary)}</p>
+        </div>
+      </div>
+    `).join('') + `</div>`;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Call — Development Venture</title>
+<meta name="description" content="Schedule a conversation with Development Venture co-founders Beverly Goll-Yekeson and Samuel Osei-Amponsah.">
+<meta property="og:title" content="Book a Call — Development Venture">
+<meta property="og:description" content="Connect with Development Venture regarding mentoring, school projects, employer pilots, or funding.">
+<meta property="og:image" content="assets/images/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <rect width="120" height="120" rx="22" fill="#132F20"/>
+        <rect x="7" y="7" width="106" height="106" rx="16" stroke="#F6CE50" stroke-opacity="0.4" stroke-width="1.5"/>
+        <path d="M27 33H43C58 33 67 44.5 67 60C67 75.5 58 87 43 87H27V33Z" stroke="#F8F8F3" stroke-width="7.5" stroke-linejoin="round"/>
+        <path d="M55 34L74 86L93 34" stroke="#F6CE50" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>
+        <span class="brand-name">Development Venture</span>
+        <span class="brand-sub">Ghana · Liberia</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="our-work.html">Our Work</a>
+      <a href="impact.html">Impact</a>
+      <a href="team.html">Team</a>
+      <a href="partners.html">Partners</a>
+      <a href="book.html" class="btn-nav active">Book a Call</a>
+    </nav>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <a href="index.html">Home</a>
+  <a href="our-work.html">Our Work</a>
+  <a href="impact.html">Impact</a>
+  <a href="team.html">Team</a>
+  <a href="partners.html">Partners</a>
+  <a href="book.html" class="mobile-cta">Book a Call</a>
+</div>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="kicker">Contact &amp; Scheduling</span>
+      <h1 id="bookHeading">Request a call with our team.</h1>
+      <p class="lead" id="bookIntro">Tell us what you'd like to discuss—school or university projects, mentoring, employer pilots, or funding—and our co-founders will reply directly with confirmed meeting details.</p>
+    </div>
+  </section>
+
+  <section class="bg-white">
+    <div class="container grid-2">
+      <!-- LEFT: DIRECT DETAILS -->
+      <div>
+        <span class="kicker">Direct Contact</span>
+        <h2>Speak directly with the co-founders</h2>
+        <p style="font-size:0.96rem; color:var(--body); margin-bottom:1.5rem;">Every inquiry goes directly to Beverly Goll-Yekeson and Samuel Osei-Amponsah. We coordinate across Ghana (GMT), Liberia (GMT), and U.S. Eastern Time (EST/EDT).</p>
+
+        <div class="card" style="background:var(--paper); margin-bottom:1.5rem;">
+          <div class="photo-meta">Email</div>
+          <p style="font-size:1rem; font-weight:600; margin-bottom:0.85rem;"><a href="mailto:hello@developmentventure.org" id="directEmailLink" style="color:var(--emerald);">hello@developmentventure.org</a></p>
+          <div class="photo-meta">Locations</div>
+          <p id="directLocLine" style="font-size:0.9rem; color:var(--body);">Active mentoring &amp; planning in Ghana and Liberia · Coordinating from Durham, NC</p>
+        </div>
+
+        <p style="font-size:0.85rem; color:var(--muted);">Your local timezone detected: <strong id="visitorTz"></strong></p>
+      </div>
+
+      <!-- RIGHT: LIVE SCHEDULER (IF CONNECTED) OR VERIFIED REQUEST FORM -->
+      <div>
+        <!-- Live calendar container (shown automatically once Calendly / Cal.com URL is saved in Admin) -->
+        <div id="liveCalendarPanel" class="card" style="display:none;">
+          <span class="status-badge status-active" style="margin-bottom:0.85rem;">Live calendar connected</span>
+          <h3>Reserve a confirmed time slot</h3>
+          <p style="margin-bottom:1.25rem;">Time slots are shown in your local timezone. Booking reserves the slot and sends an automatic confirmation with rescheduling and cancellation links.</p>
+          <a href="#" id="liveBookingBtn" target="_blank" rel="noopener" class="btn-primary" style="width:100%;">Open live scheduling calendar →</a>
+        </div>
+
+        <!-- Honest Request a Call form (shown when no live calendar is connected yet) -->
+        <div id="requestCallPanel" class="card">
+          <span class="status-badge status-planned" style="margin-bottom:0.85rem;">Direct email confirmation</span>
+          <h3>Request a call</h3>
+          <p style="margin-bottom:1.25rem;">Submitting this request sends your preferred windows to our team. A call is confirmed only once you receive our reply with a calendar invitation.</p>
+
+          <form id="requestForm" name="request-a-call" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="request-a-call">
+            <input type="hidden" name="bot-field">
+
+            <div class="field">
+              <label for="reqTopic">Topic</label>
+              <select id="reqTopic" name="topic">
+                <option value="School or university project partnership">School or university project partnership</option>
+                <option value="Employer pilot or local hiring">Employer pilot or local hiring</option>
+                <option value="Funder or grantmaker briefing">Funder or grantmaker briefing</option>
+                <option value="Joining as a mentor">Joining as a mentor</option>
+                <option value="General inquiry">General inquiry</option>
+              </select>
+            </div>
+
+            <div class="fgrid">
+              <div class="field">
+                <label for="reqName">Full Name</label>
+                <input type="text" id="reqName" name="name" required placeholder="Your name">
+              </div>
+              <div class="field">
+                <label for="reqOrg">Organization / School</label>
+                <input type="text" id="reqOrg" name="organization" placeholder="Optional">
+              </div>
+            </div>
+
+            <div class="fgrid">
+              <div class="field">
+                <label for="reqEmail">Email Address</label>
+                <input type="email" id="reqEmail" name="email" required placeholder="you@organization.org">
+              </div>
+              <div class="field">
+                <label for="reqTz">Your Timezone</label>
+                <input type="text" id="reqTz" name="timezone" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="reqTimes">Two or three preferred days &amp; times</label>
+              <input type="text" id="reqTimes" name="preferred_times" required placeholder="e.g. Tuesday 10:00–12:00 or Thursday afternoon">
+            </div>
+
+            <div class="field">
+              <label for="reqNotes">Short note (Optional)</label>
+              <textarea id="reqNotes" name="notes" placeholder="Share a sentence or two on what you'd like to discuss..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width:100%;">Send call request</button>
+          </form>
+
+          <div id="requestSuccess" style="display:none; background:var(--paper); border:1px solid var(--rule); border-left:3px solid var(--emerald); padding:1.25rem; border-radius:6px; margin-top:1rem;" aria-live="polite">
+            <h4 style="font-family:var(--serif); font-size:1.3rem; color:var(--forest); margin-bottom:0.4rem;">Request prepared</h4>
+            <p id="requestSuccessMsg" style="font-size:0.9rem; color:var(--body); margin-bottom:1rem;"></p>
+            <a href="#" id="mailtoFallbackBtn" class="btn-primary" style="width:100%;">Open pre-filled email to send directly</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>© 2026 Development Venture · Ghana &amp; Liberia</div>
+    <div class="footer-links">
+      <a href="our-work.html">Our Work</a>
+      <a href="impact.html">Impact</a>
+      <a href="team.html">Team</a>
+      <a href="partners.html">Partners</a>
+      <a href="book.html">Book a Call</a>
+      <a href="admin.html">Admin</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+<script>
+const detectedTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'GMT';
+document.getElementById('visitorTz').textContent = detectedTz;
+document.getElementById('reqTz').value = detectedTz;
+
+let CONTACT_EMAIL = 'hello@developmentventure.org';
+
+window.DV.loadData().then(data => {
+  CONTACT_EMAIL = data.settings?.contactEmail || CONTACT_EMAIL;
+  const emailLink = document.getElementById('directEmailLink');
+  emailLink.textContent = CONTACT_EMAIL;
+  emailLink.href = `mailto:${CONTACT_EMAIL}`;
+  if (data.settings?.locationLine) document.getElementById('directLocLine').textContent = data.settings.locationLine;
+
+  const bookingUrl = (data.settings?.bookingUrl || '').trim();
+  if (bookingUrl) {
+    document.getElementById('bookHeading').textContent = 'Book a call with our team.';
+    document.getElementById('liveCalendarPanel').style.display = 'block';
+    document.getElementById('liveBookingBtn').href = bookingUrl;
+    document.getElementById('requestCallPanel').style.marginTop = '1.5rem';
+  }
+});
+
+const reqForm = document.getElementById('requestForm');
+reqForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const fd = new FormData(reqForm);
+  const name = fd.get('name');
+  const org = fd.get('organization') || 'Independent';
+  const email = fd.get('email');
+  const topic = fd.get('topic');
+  const tz = fd.get('timezone');
+  const times = fd.get('preferred_times');
+  const notes = fd.get('notes') || '';
+
+  fetch('/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams(fd).toString()
+  }).catch(() => {});
+
+  const subject = `Call Request: ${topic} — ${name}`;
+  const body = `Hi Beverly & Samuel,\n\nI'd like to request a call regarding: ${topic}.\n\nName: ${name}\nOrganization: ${org}\nEmail: ${email}\nTimezone: ${tz}\nPreferred times: ${times}\n\nNotes:\n${notes}`;
+
+  document.getElementById('requestSuccessMsg').textContent =
+    `Thank you, ${name}. Click below to send your request directly to ${CONTACT_EMAIL} so we can reply with a confirmed calendar invitation.`;
+  document.getElementById('mailtoFallbackBtn').href =
+    `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+  reqForm.style.display = 'none';
+  document.getElementById('requestSuccess').style.display = 'block';
+});
+</script>
+</body>
+</html>

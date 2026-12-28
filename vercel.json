@@ -1,6 +1,16 @@
 {
   "cleanUrls": true,
+  "trailingSlash": false,
   "rewrites": [
-    { "source": "/admin", "destination": "/admin.html" }
+    { "source": "/our-work", "destination": "/our-work.html" },
+    { "source": "/impact",   "destination": "/impact.html" },
+    { "source": "/team",     "destination": "/team.html" },
+    { "source": "/partners", "destination": "/partners.html" },
+    { "source": "/book",     "destination": "/book.html" },
+    { "source": "/admin",    "destination": "/admin.html" }
+  ],
+  "redirects": [
+    { "source": "/work",    "destination": "/our-work", "permanent": true },
+    { "source": "/contact", "destination": "/book",     "permanent": true }
   ]
 }

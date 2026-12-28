@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Partners — Development Venture</title>
+<meta name="description" content="How Development Venture partners with schools, universities, employers, and funders—and how we distinguish formal partners from mentors and prospective collaborators.">
+<meta property="og:title" content="Partners — Development Venture">
+<meta property="og:description" content="Transparent partnership directory distinguishing formal partners from mentors and exploratory contacts.">
+<meta property="og:image" content="assets/images/og-image.png">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <rect width="120" height="120" rx="22" fill="#132F20"/>
+        <rect x="7" y="7" width="106" height="106" rx="16" stroke="#F6CE50" stroke-opacity="0.4" stroke-width="1.5"/>
+        <path d="M27 33H43C58 33 67 44.5 67 60C67 75.5 58 87 43 87H27V33Z" stroke="#F8F8F3" stroke-width="7.5" stroke-linejoin="round"/>
+        <path d="M55 34L74 86L93 34" stroke="#F6CE50" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>
+        <span class="brand-name">Development Venture</span>
+        <span class="brand-sub">Ghana · Liberia</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="our-work.html">Our Work</a>
+      <a href="impact.html">Impact</a>
+      <a href="team.html">Team</a>
+      <a href="partners.html" class="active">Partners</a>
+      <a href="book.html" class="btn-nav">Book a Call</a>
+    </nav>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <a href="index.html">Home</a>
+  <a href="our-work.html">Our Work</a>
+  <a href="impact.html">Impact</a>
+  <a href="team.html">Team</a>
+  <a href="partners.html">Partners</a>
+  <a href="book.html" class="mobile-cta">Book a Call</a>
+</div>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="kicker">Partners &amp; Collaborators</span>
+      <h1>Built with schools, universities, employers, and funders—with clear boundaries on every relationship.</h1>
+      <p class="lead">We publish partner logos and descriptions only after a formal agreement and logo approval are in place. We never display multilateral or university logos simply because they appear in research or founder biographies.</p>
+    </div>
+  </section>
+
+  <!-- FORMAL PARTNERS DIRECTORY -->
+  <section class="bg-white">
+    <div class="container">
+      <span class="kicker">Formal Partners</span>
+      <h2>Active partner directory</h2>
+      <div id="formalPartnersWrap" style="margin-top:1.75rem;"></div>
+    </div>
+  </section>
+
+  <!-- HOW WE DISTINGUISH RELATIONSHIPS -->
+  <section class="bg-paper">
+    <div class="container">
+      <span class="kicker">Transparency Standard</span>
+      <h2>How we label every relationship</h2>
+      <div class="grid-3" id="distinctionsGrid" style="margin-top:2rem;"></div>
+    </div>
+  </section>
+
+  <!-- PARTNER CTA -->
+  <section class="bg-forest">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; gap:2rem; flex-wrap:wrap;">
+      <div style="max-width:640px;">
+        <span class="kicker">Collaborate With Us</span>
+        <h2>Host a student green-project cohort or co-design an employer pilot.</h2>
+        <p class="lead" style="font-size:1rem;">We are actively welcoming partner conversations with schools, universities, road and solar contractors, and grantmakers in Ghana and Liberia.</p>
+      </div>
+      <a href="book.html" class="btn-gold">Book a partner call</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>© 2026 Development Venture · Ghana &amp; Liberia</div>
+    <div class="footer-links">
+      <a href="our-work.html">Our Work</a>
+      <a href="impact.html">Impact</a>
+      <a href="team.html">Team</a>
+      <a href="partners.html">Partners</a>
+      <a href="book.html">Book a Call</a>
+      <a href="admin.html">Admin</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+<script>
+window.DV.loadData().then(data => {
+  const { esc } = window.DV;
+  const formal = (data.partners?.formalPartners || []).filter(p => p.approved);
+  const wrap = document.getElementById('formalPartnersWrap');
+
+  if (formal.length > 0) {
+    wrap.innerHTML = `<div class="grid-2">` + formal.map(p => `
+      <article class="card">
+        ${p.logo ? `<img src="${esc(p.logo)}" alt="${esc(p.name)} logo" style="height:40px; width:auto; margin-bottom:1rem;">` : ''}
+        <h3>${esc(p.name)}</h3>
+        <div class="photo-meta" style="margin-bottom:0.5rem;">${esc(p.role || 'Formal Partner')}</div>
+        <p>${esc(p.description || '')}</p>
+      </article>
+    `).join('') + `</div>`;
+  } else {
+    wrap.innerHTML = `
+      <div class="card" style="background:var(--paper);">
+        <span class="status-badge status-planned" style="margin-bottom:0.75rem;">First formal agreements in progress</span>
+        <h3>Formal partner profiles will appear here once signed and cleared.</h3>
+        <p>Development Venture is currently in exploratory discussions with schools, universities, and green-sector employers in Ghana and Liberia. Each formal partner will be listed here—with a plain description of what we actually do together—once agreements and logo permissions are approved.</p>
+      </div>
+    `;
+  }
+
+  document.getElementById('distinctionsGrid').innerHTML = (data.partners?.distinctions || []).map(d => `
+    <div class="card">
+      <h3>${esc(d.type)}</h3>
+      <p>${esc(d.description)}</p>
+    </div>
+  `).join('');
+});
+</script>
+</body>
+</html>

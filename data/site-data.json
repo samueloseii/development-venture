@@ -2,38 +2,102 @@
   "settings": {
     "contactEmail": "hello@developmentventure.org",
     "bookingUrl": "",
-    "locationLine": "Ghana (Lead Market) · Liberia (Growth Market) · United States"
+    "locationLine": "Active mentoring & planning in Ghana and Liberia · Coordinating from Durham, NC"
   },
   "narrative": {
-    "mission": "To turn energy and infrastructure investments in Ghana and Liberia into verified, paid employment for young people by aligning employer hiring needs with practical technical training and structured practitioner mentorship.",
-    "vision": "By 2035, a West African clean energy and infrastructure economy built, maintained, and led by mentored local youth—where every major development project leaves behind durable local careers."
+    "mission": "We help young people explore green careers and build practical solutions to problems in their communities.",
+    "vision": "Young people can find paid work and build businesses that improve how their communities use energy, materials, and resources."
   },
-  "gallery": [
+  "mentoringExample": {
+    "status": "Active mentoring",
+    "title": "One-on-One Green Career & Project Mentoring",
+    "location": "Ghana & Liberia (remote and in-person)",
+    "date": "Ongoing, 2025–2026",
+    "caption": "Founders Beverly Goll-Yekeson and Samuel Osei-Amponsah mentor university students and early-career graduates in Ghana and Liberia—helping them map environmental and clean-energy careers, scope practical community projects, and prepare for technical roles.",
+    "nextStepTitle": "Next Step: School & University Problem-Solving Projects",
+    "nextStepText": "Students work alongside practitioners on concrete local problems—such as recycling systems, distributed clean energy, or campus resource efficiency—that they can investigate, prototype, and test with real users.",
+    "image": "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1400&q=85",
+    "imageAlt": "Solar array representing clean-energy infrastructure and green career pathways in West Africa",
+    "photoNote": "Illustrative clean-energy site photograph. Replace with an approved mentoring photo via the Admin Portal once participant permissions are confirmed."
+  },
+  "workUpdates": [
     {
-      "id": "solar-field-training",
-      "title": "Clean Energy & Solar Technician Readiness",
-      "location": "Ghana & Liberia",
-      "tag": "Clean Energy",
-      "caption": "Hands-on training in distributed solar installation, system diagnostics, and preventative maintenance aligned with Regional DARES and Mission 300 operator requirements.",
-      "image": "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1000&q=80"
+      "id": "update-mentoring-2026",
+      "status": "Active",
+      "category": "Mentoring",
+      "title": "Green Career Mentoring for Students & Recent Graduates",
+      "where": "Ghana & Liberia",
+      "when": "Ongoing · 2025–2026",
+      "summary": "Structured career guidance, project scoping, and application feedback connecting young professionals with practitioners in clean energy, environmental management, and materials engineering.",
+      "image": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80",
+      "imageAlt": "Young professionals collaborating during a mentoring and project planning session"
     },
     {
-      "id": "civil-materials-testing",
-      "title": "Infrastructure & Materials Testing Skills",
-      "location": "Kumasi & Accra, Ghana",
-      "tag": "Infrastructure",
-      "caption": "Preparing technical graduates and trainees for contractor-backed civil works maintenance, quality control, and materials testing roles on rural road corridors.",
-      "image": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=80"
+      "id": "update-ghana-pilot",
+      "status": "Planned",
+      "category": "School & University Projects",
+      "title": "Ghana Contractor- & University-Linked Green Project Pilot",
+      "where": "Kumasi & Accra, Ghana",
+      "when": "Planned · 2026",
+      "summary": "Scoping a first formal cohort where students work with mentors on recycling, materials testing, or clean-energy challenges tied to real local employer needs—tracking paid starts and 90-day retention.",
+      "image": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=80",
+      "imageAlt": "Technical laboratory and engineering testing environment"
     },
     {
-      "id": "youth-mentorship-cohort",
-      "title": "Young Professionals Mentorship & Career Labs",
-      "location": "Monrovia, Liberia & Accra, Ghana",
-      "tag": "Mentorship",
-      "caption": "Structured mentorship sessions connecting emerging graduates with experienced engineers, planners, and environmental practitioners for workplace readiness and retention.",
-      "image": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80"
+      "id": "update-liberia-solar",
+      "status": "Planned",
+      "category": "Clean Energy",
+      "title": "Liberia Distributed Solar & Resource Pathways",
+      "where": "Monrovia & regional corridors, Liberia",
+      "when": "Planned · Phase 2",
+      "summary": "Exploring partnerships with solar operators and technical institutions to align youth mentoring and hands-on training with installation, maintenance, and productive-use energy roles.",
+      "image": "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1000&q=80",
+      "imageAlt": "Distributed solar panels deployed for clean electricity generation"
     }
   ],
+  "impact": {
+    "done": [
+      {
+        "label": "Active Mentoring",
+        "detail": "Direct career and project mentoring underway with students and early-career youth in Ghana and Liberia, led by co-founders Beverly Goll-Yekeson and Samuel Osei-Amponsah.",
+        "date": "2025–2026"
+      },
+      {
+        "label": "Program Design & Employer Scoping",
+        "detail": "Defined Development Venture's four-step pathway (meet a mentor → work on a real problem → test an idea → explore a job or business pathway) and initiated scoping with schools, universities, and green-sector employers in Ghana and Liberia.",
+        "date": "2026"
+      }
+    ],
+    "youthTargets": [
+      {
+        "metric": "Youth Reached",
+        "target": "Pending founder sign-off",
+        "timeframe": "12-month pilot window (Ghana)",
+        "definition": "Unique students and young adults who attend at least one structured mentoring session, career workshop, or project scoping lab."
+      },
+      {
+        "metric": "Youth Completing a Program",
+        "target": "Pending founder sign-off",
+        "timeframe": "12-month pilot window (Ghana)",
+        "definition": "Participants who complete all required mentoring sessions, deliver a reviewed project or technical assessment, and receive a documented next-step referral (counted separately from Youth Reached)."
+      }
+    ],
+    "ventureTargets": [
+      {
+        "metric": "Prototypes Tested",
+        "target": "Pending founder sign-off",
+        "timeframe": "12-month pilot window",
+        "definition": "Student or youth team solutions in recycling, clean energy, or resource efficiency built and tested with at least one real community, school, or employer user—regardless of whether the team forms a business."
+      },
+      {
+        "metric": "Businesses Launched",
+        "target": "Pending founder sign-off",
+        "timeframe": "18–24 months post-pilot",
+        "definition": "A team formally registered or delivering a paid product or service for at least 90 consecutive days (counted separately from Prototypes Tested; not every project is expected to become a business)."
+      }
+    ],
+    "reports": []
+  },
   "people": [
     {
       "id": "beverly-goll-yekeson",
@@ -43,9 +107,9 @@
       "location": "Liberia & United States",
       "photo": "assets/images/beverly.jpg",
       "initials": "BG",
-      "summary": "Environmental strategist, urban planner, and youth leadership mentor bridging policy, clean energy, and inclusive workforce programs across Liberia and West Africa.",
-      "bio": "Born and raised in Liberia and educated at KNUST in Ghana, Beverly holds a Master of Environmental Management (MEM) from Duke University, a Master of City & Regional Planning (MCRP) from Morgan State University, and a BSc from KNUST. Co-founder of Recover to Restore (R2R) Sustainable Development Solutions, she launched the Liberia Young Professionals Leadership Training program and has been recognized by the White House Council on Women & Girls, the U.S. EPA, and the Maryland Department of the Environment.",
-      "tags": ["Duke University (MEM)", "Morgan State (MCRP)", "KNUST", "Liberia Youth Mentorship", "Environmental Policy"]
+      "dvWork": "Co-leads Development Venture's mentoring model, Liberia partnerships, and youth leadership curriculum.",
+      "priorExperience": "Prior to and alongside Development Venture, Beverly co-founded Recover to Restore (R2R) Sustainable Development Solutions and launched the Liberia Young Professionals Leadership Training program. Born and raised in Liberia and educated at KNUST in Ghana, she holds a Master of Environmental Management (MEM) from Duke University and a Master of City & Regional Planning (MCRP) from Morgan State University, and has been recognized by the White House Council on Women & Girls, the U.S. EPA, and the Maryland Department of the Environment.",
+      "tags": ["Mentoring & Curriculum", "Liberia Partnerships", "Environmental Policy", "Urban Planning"]
     },
     {
       "id": "samuel-osei-amponsah",
@@ -55,9 +119,26 @@
       "location": "Ghana & United States",
       "photo": "assets/images/samuel.jpg",
       "initials": "SO",
-      "summary": "Climate and sustainability engineer building rural clean-energy monitoring systems, youth green entrepreneurship, and employer-backed workforce pipelines.",
-      "bio": "Samuel is a Master of Engineering candidate in Climate & Sustainability (with Innovation & Entrepreneurship) at Duke University and a Materials Engineering graduate of KNUST in Kumasi, Ghana. Founder of Ecoclime Africa and an SDSN Youth Local Pathways Fellow, his work spans rural mini-grid monitoring with Green Empowerment, international infrastructure supervision with Duke Engineers for International Development, and climate systems research at Duke.",
-      "tags": ["Duke University (MEng + I&E)", "KNUST (BEng)", "Ecoclime Africa", "Clean Energy & Mini-Grids", "Workforce Systems"]
+      "dvWork": "Co-leads Development Venture's Ghana pilot scoping, technical project mentoring, and clean-energy employer outreach.",
+      "priorExperience": "Prior to and alongside Development Venture, Samuel founded Ecoclime Africa, served as an SDSN Youth Local Pathways Fellow, and worked on rural mini-grid monitoring with Green Empowerment and international infrastructure projects with Duke Engineers for International Development. He holds a BEng in Materials Engineering from KNUST (Kumasi, Ghana) and is a Master of Engineering candidate in Climate & Sustainability (with Innovation & Entrepreneurship) at Duke University.",
+      "tags": ["Ghana Pilot Scoping", "Clean Energy Systems", "Materials Engineering", "Technical Mentoring"]
     }
-  ]
+  ],
+  "partners": {
+    "formalPartners": [],
+    "distinctions": [
+      {
+        "type": "Formal Partners",
+        "description": "Schools, universities, employers, or funders with a written agreement or active co-delivered program with Development Venture. Only formal partners with approved logo files appear in the partner strip."
+      },
+      {
+        "type": "Practitioner Mentors",
+        "description": "Individual engineers, planners, environmental specialists, and business operators who volunteer time to guide students and cohorts."
+      },
+      {
+        "type": "Prospective Collaborators & Contacts",
+        "description": "Institutions, contractors, and operators currently in exploratory discussions with Development Venture. They are never displayed as formal partners or logo endorsements."
+      }
+    ]
+  }
 }

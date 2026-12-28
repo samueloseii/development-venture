@@ -3,923 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Development Venture — Youth Workforce Delivery in Ghana &amp; Liberia</title>
-<meta name="description" content="Development Venture helps energy and infrastructure projects in Ghana and Liberia turn local hiring needs into paid work for young people through employer-backed training and structured mentorship.">
+<title>Development Venture — Green Career Mentoring &amp; Practical Youth Projects</title>
+<meta name="description" content="Development Venture mentors young people in green careers and develops practical community projects with schools and universities in Ghana and Liberia.">
+<meta property="og:title" content="Development Venture — Green Career Mentoring &amp; Practical Youth Projects">
+<meta property="og:description" content="We help young people explore green careers and build practical solutions to problems in their communities.">
+<meta property="og:image" content="assets/images/og-image.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
-<style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-:root {
-  --forest:     #132f20;
-  --forest-mid: #1c422e;
-  --emerald:    #00843d;
-  --gold:       #f6ce50;
-  --paper:      #f8f8f3;
-  --paper-alt:  #f0f0e8;
-  --white:      #ffffff;
-  --ink:        #1f2421;
-  --body:       #3b3b33;
-  --muted:      #676b62;
-  --rule:       rgba(31, 36, 33, 0.12);
-  --rule-light: rgba(248, 248, 243, 0.16);
-  --serif:      'Newsreader', Georgia, serif;
-  --sans:       'Inter', system-ui, -apple-system, sans-serif;
-  --mono:       'IBM Plex Mono', ui-monospace, monospace;
-  --max-w:      1280px;
-}
-
-html { scroll-behavior: smooth; font-size: 16px; }
-body {
-  font-family: var(--sans);
-  background: var(--paper);
-  color: var(--ink);
-  line-height: 1.65;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-img { max-width: 100%; display: block; }
-button, input, select, textarea { font-family: inherit; }
-a { color: inherit; }
-
-/* ── HEADER ─────────────────────────────────────────────── */
-.site-header {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 200;
-  padding: 1.15rem 2rem;
-  transition: background 0.25s ease, border-color 0.25s ease, padding 0.25s ease;
-  border-bottom: 1px solid transparent;
-}
-.site-header.scrolled {
-  background: rgba(248, 248, 243, 0.96);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom-color: var(--rule);
-  padding: 0.85rem 2rem;
-}
-.nav-inner {
-  max-width: var(--max-w);
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-}
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  text-decoration: none;
-  color: var(--paper);
-  transition: color 0.25s;
-}
-.site-header.scrolled .brand { color: var(--forest); }
-.brand svg { width: 34px; height: 34px; flex-shrink: 0; }
-.brand-name { font-weight: 700; font-size: 0.98rem; letter-spacing: -0.015em; display: block; line-height: 1.15; }
-.brand-sub  { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.78; display: block; margin-top: 2px; }
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-}
-.nav-links a {
-  text-decoration: none;
-  font-size: 0.86rem;
-  font-weight: 500;
-  color: rgba(248, 248, 243, 0.9);
-  transition: color 0.2s, opacity 0.2s;
-}
-.nav-links a:hover { color: var(--gold); }
-.site-header.scrolled .nav-links a { color: var(--body); }
-.site-header.scrolled .nav-links a:hover { color: var(--emerald); }
-
-.btn-nav {
-  background: var(--gold) !important;
-  color: var(--ink) !important;
-  padding: 0.6rem 1.25rem;
-  border-radius: 6px;
-  font-weight: 600 !important;
-  transition: background 0.2s, transform 0.2s !important;
-}
-.btn-nav:hover { background: var(--white) !important; color: var(--forest) !important; }
-.site-header.scrolled .btn-nav {
-  background: var(--forest) !important;
-  color: var(--paper) !important;
-}
-.site-header.scrolled .btn-nav:hover {
-  background: var(--gold) !important;
-  color: var(--ink) !important;
-}
-
-.menu-btn {
-  display: none;
-  background: rgba(248, 248, 243, 0.14);
-  border: 1px solid rgba(248, 248, 243, 0.28);
-  color: var(--paper);
-  width: 42px; height: 42px;
-  border-radius: 6px;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-.site-header.scrolled .menu-btn {
-  background: var(--white);
-  border-color: var(--rule);
-  color: var(--ink);
-}
-
-.mobile-menu {
-  position: fixed;
-  inset: 0;
-  z-index: 190;
-  background: var(--forest);
-  color: var(--paper);
-  padding: 6rem 1.75rem 2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(-8px);
-  transition: opacity 0.25s, transform 0.25s;
-}
-.mobile-menu.open { opacity: 1; pointer-events: all; transform: translateY(0); }
-.mobile-menu a {
-  text-decoration: none;
-  font-family: var(--serif);
-  font-size: 1.75rem;
-  color: var(--paper);
-  padding: 0.85rem 0;
-  border-bottom: 1px solid var(--rule-light);
-}
-.mobile-menu .mobile-cta {
-  margin-top: 1.5rem;
-  background: var(--gold);
-  color: var(--ink);
-  font-family: var(--sans);
-  font-size: 0.95rem;
-  font-weight: 700;
-  text-align: center;
-  border-radius: 6px;
-  border: none;
-  padding: 1rem;
-}
-
-/* ── CINEMATIC FULL-BLEED HERO ──────────────────────────── */
-.hero {
-  position: relative;
-  min-height: 92vh;
-  display: flex;
-  align-items: flex-end;
-  padding: 8rem 2rem 4.5rem;
-  background: var(--forest);
-  color: var(--paper);
-  overflow: hidden;
-}
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgba(19, 47, 32, 0.56) 0%, rgba(19, 47, 32, 0.42) 45%, rgba(19, 47, 32, 0.9) 100%),
-    url('https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=2000&q=85') center/cover no-repeat;
-  transform: scale(1.01);
-}
-.hero-inner {
-  position: relative;
-  z-index: 2;
-  max-width: var(--max-w);
-  width: 100%;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1.35fr 0.65fr;
-  gap: 3rem;
-  align-items: flex-end;
-}
-.mono-kicker {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 1.25rem;
-  display: inline-block;
-}
-.hero h1 {
-  font-family: var(--serif);
-  font-size: clamp(2.65rem, 5.4vw, 4.45rem);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  color: var(--paper);
-  margin-bottom: 1.5rem;
-  max-width: 820px;
-}
-.hero h1 em { font-style: italic; color: var(--gold); }
-.hero-lead {
-  font-size: 1.12rem;
-  color: rgba(248, 248, 243, 0.88);
-  line-height: 1.65;
-  max-width: 600px;
-  margin-bottom: 2.25rem;
-}
-.hero-actions {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-.btn-gold {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  background: var(--gold);
-  color: var(--ink);
-  padding: 0.95rem 1.75rem;
-  border-radius: 6px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-decoration: none;
-  border: 1px solid var(--gold);
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
-}
-.btn-gold:hover { background: var(--paper); border-color: var(--paper); color: var(--forest); }
-.btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  background: rgba(248, 248, 243, 0.08);
-  color: var(--paper);
-  border: 1px solid rgba(248, 248, 243, 0.34);
-  padding: 0.95rem 1.75rem;
-  border-radius: 6px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  text-decoration: none;
-  backdrop-filter: blur(8px);
-  transition: background 0.2s, color 0.2s;
-}
-.btn-ghost:hover { background: var(--paper); color: var(--forest); }
-
-.hero-chip {
-  justify-self: end;
-  background: rgba(19, 47, 32, 0.72);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--rule-light);
-  border-radius: 8px;
-  padding: 1.1rem 1.3rem;
-  max-width: 310px;
-}
-.hero-chip-label {
-  font-family: var(--mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 0.4rem;
-}
-.hero-chip p {
-  font-size: 0.84rem;
-  color: rgba(248, 248, 243, 0.86);
-  line-height: 1.5;
-}
-
-/* ── EDITORIAL SECTIONS ─────────────────────────────────── */
-section { padding: 6.5rem 2rem; scroll-margin-top: 68px; }
-.container { max-width: var(--max-w); margin: 0 auto; }
-.bg-paper { background: var(--paper); }
-.bg-white { background: var(--white); }
-.bg-forest { background: var(--forest); color: var(--paper); }
-
-.kicker {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--emerald);
-  margin-bottom: 1rem;
-  display: block;
-}
-.bg-forest .kicker { color: var(--gold); }
-
-.display-h2 {
-  font-family: var(--serif);
-  font-size: clamp(2rem, 3.8vw, 3.15rem);
-  font-weight: 400;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-  margin-bottom: 1.25rem;
-}
-.bg-forest .display-h2 { color: var(--paper); }
-
-/* ── ACT I · THE STORY & DATA STRIP ─────────────────────── */
-.story-grid {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 4.5rem;
-  align-items: start;
-  padding-bottom: 4.5rem;
-  border-bottom: 1px solid var(--rule);
-}
-.story-copy p {
-  font-size: 1.05rem;
-  color: var(--body);
-  line-height: 1.75;
-  margin-bottom: 1.25rem;
-}
-.story-copy p:last-child { margin-bottom: 0; }
-
-.data-strip {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 2.5rem;
-  padding-top: 3.5rem;
-}
-.data-item {
-  border-top: 2px solid var(--forest);
-  padding-top: 1.25rem;
-}
-.data-num {
-  font-family: var(--serif);
-  font-size: 2.85rem;
-  font-weight: 500;
-  line-height: 1;
-  color: var(--forest);
-  margin-bottom: 0.65rem;
-}
-.data-desc { font-size: 0.9rem; color: var(--body); line-height: 1.55; margin-bottom: 0.75rem; }
-.data-src  { font-family: var(--mono); font-size: 0.68rem; color: var(--muted); letter-spacing: 0.04em; }
-.disclosure {
-  margin-top: 2.5rem;
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  color: var(--muted);
-}
-
-/* ── ACT II · SPLIT MISSION & 2035 VISION ───────────────── */
-.split-feature {
-  padding: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  min-height: 620px;
-}
-.split-media {
-  position: relative;
-  min-height: 440px;
-  background: var(--forest);
-  overflow: hidden;
-}
-.split-media img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.media-chip {
-  position: absolute;
-  left: 1.5rem;
-  bottom: 1.5rem;
-  background: rgba(19, 47, 32, 0.76);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: var(--paper);
-  padding: 0.75rem 1rem;
-  border-radius: 6px;
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  line-height: 1.5;
-}
-.split-content {
-  background: var(--forest);
-  color: var(--paper);
-  padding: 5.5rem 4.5rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 3rem;
-}
-.mv-block {
-  border-left: 2px solid var(--gold);
-  padding-left: 1.5rem;
-}
-.mv-block .kicker { margin-bottom: 0.65rem; }
-.mv-block h3 {
-  font-family: var(--serif);
-  font-size: 1.75rem;
-  font-weight: 400;
-  line-height: 1.25;
-  color: var(--paper);
-  margin-bottom: 0.75rem;
-}
-.mv-block p {
-  font-size: 0.98rem;
-  color: rgba(248, 248, 243, 0.85);
-  line-height: 1.75;
-}
-
-/* ── ACT III · EDITORIAL LEDGER (HOW IT WORKS) ──────────── */
-.ledger-head {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-  align-items: end;
-  margin-bottom: 4rem;
-}
-.ledger-head p { font-size: 1.02rem; color: var(--body); line-height: 1.72; }
-
-.ledger {
-  border-top: 1px solid var(--rule);
-}
-.ledger-row {
-  display: grid;
-  grid-template-columns: 90px 1fr 1.2fr;
-  gap: 2rem;
-  padding: 2.25rem 0;
-  border-bottom: 1px solid var(--rule);
-  align-items: baseline;
-}
-.ledger-num {
-  font-family: var(--mono);
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--emerald);
-}
-.ledger-title {
-  font-family: var(--serif);
-  font-size: 1.65rem;
-  font-weight: 400;
-  color: var(--ink);
-  line-height: 1.2;
-}
-.ledger-desc {
-  font-size: 0.96rem;
-  color: var(--body);
-  line-height: 1.7;
-}
-
-.funder-bar {
-  margin-top: 3.5rem;
-  background: var(--paper-alt);
-  border-radius: 8px;
-  padding: 2rem 2.25rem;
-  display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
-  gap: 2rem;
-  align-items: center;
-}
-.funder-bar h3 {
-  font-family: var(--serif);
-  font-size: 1.45rem;
-  font-weight: 500;
-  color: var(--forest);
-  margin-bottom: 0.25rem;
-}
-.funder-bar p { font-size: 0.88rem; color: var(--muted); }
-.funder-checks {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem 1.5rem;
-}
-.funder-check {
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: var(--ink);
-  padding-left: 1.25rem;
-  position: relative;
-}
-.funder-check::before {
-  content: '—';
-  position: absolute;
-  left: 0;
-  color: var(--emerald);
-  font-weight: 700;
-}
-
-/* ── ACT IV · FIELD TRAINING PHOTO ESSAY ────────────────── */
-.essay-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 2rem;
-  margin-bottom: 3rem;
-  flex-wrap: wrap;
-}
-.essay-head p { max-width: 520px; font-size: 0.98rem; color: var(--body); }
-
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
-}
-.gcard {
-  display: flex;
-  flex-direction: column;
-}
-.gcard.featured { grid-column: span 2; }
-.gphoto {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  border-radius: 6px;
-  overflow: hidden;
-  background: var(--forest);
-  margin-bottom: 1.15rem;
-}
-.gcard.featured .gphoto { aspect-ratio: 16 / 9; }
-.gphoto img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-.gcard:hover .gphoto img { transform: scale(1.03); }
-.gchip {
-  position: absolute;
-  left: 0.85rem;
-  bottom: 0.85rem;
-  background: rgba(19, 47, 32, 0.78);
-  backdrop-filter: blur(6px);
-  color: var(--paper);
-  font-family: var(--mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 0.35rem 0.65rem;
-  border-radius: 4px;
-}
-.gmeta {
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--emerald);
-  margin-bottom: 0.4rem;
-}
-.gcard h3 {
-  font-family: var(--serif);
-  font-size: 1.45rem;
-  font-weight: 400;
-  color: var(--ink);
-  line-height: 1.25;
-  margin-bottom: 0.5rem;
-}
-.gcard p { font-size: 0.92rem; color: var(--body); line-height: 1.65; }
-
-/* ── ACT V · COUNTRY OPERATIONS ─────────────────────────── */
-.regions-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  margin-top: 3rem;
-}
-.region-col {
-  border-top: 2px solid var(--forest);
-  padding-top: 1.75rem;
-}
-.region-phase {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--emerald);
-  margin-bottom: 0.6rem;
-}
-.region-col h3 {
-  font-family: var(--serif);
-  font-size: 2.25rem;
-  font-weight: 400;
-  margin-bottom: 0.85rem;
-  color: var(--ink);
-}
-.region-col > p {
-  font-size: 0.98rem;
-  color: var(--body);
-  line-height: 1.72;
-  margin-bottom: 1.5rem;
-}
-.region-list {
-  list-style: none;
-  border-top: 1px solid var(--rule);
-  padding-top: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-.region-list li {
-  font-size: 0.92rem;
-  color: var(--body);
-  line-height: 1.65;
-  padding-left: 1.25rem;
-  position: relative;
-}
-.region-list li::before {
-  content: '';
-  position: absolute;
-  left: 0; top: 0.58rem;
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--emerald);
-}
-
-/* ── ACT VI · LEADERSHIP & MENTORS ──────────────────────── */
-.sub-kicker {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 1.5rem;
-}
-.founders-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2.5rem;
-  margin-bottom: 3.5rem;
-}
-.mentors-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
-  margin-bottom: 3rem;
-}
-.pcard {
-  background: var(--white);
-  border: 1px solid var(--rule);
-  border-radius: 8px;
-  padding: 2rem;
-  display: flex;
-  gap: 1.5rem;
-  align-items: flex-start;
-  cursor: pointer;
-  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
-}
-.pcard:hover {
-  border-color: var(--forest);
-  transform: translateY(-2px);
-  box-shadow: 0 16px 36px rgba(19, 47, 32, 0.07);
-}
-.avatar {
-  width: 82px; height: 82px;
-  border-radius: 50%;
-  background: var(--forest);
-  color: var(--gold);
-  font-family: var(--serif);
-  font-size: 1.55rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  position: relative;
-  overflow: hidden;
-}
-.avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.pname { font-family: var(--serif); font-size: 1.4rem; font-weight: 500; color: var(--ink); line-height: 1.2; margin-bottom: 0.2rem; }
-.prole { font-size: 0.84rem; font-weight: 600; color: var(--emerald); margin-bottom: 0.25rem; }
-.ploc  { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); margin-bottom: 0.75rem; }
-.pbio  { font-size: 0.9rem; color: var(--body); line-height: 1.62; margin-bottom: 0.85rem; }
-.tags  { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.tag   { font-family: var(--mono); font-size: 0.66rem; background: var(--paper); color: var(--body); padding: 0.24rem 0.55rem; border-radius: 4px; border: 1px solid var(--rule); }
-
-.mentor-strip {
-  border-top: 1px solid var(--rule);
-  padding-top: 2.25rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 2rem;
-  flex-wrap: wrap;
-}
-.mentor-strip h3 { font-family: var(--serif); font-size: 1.55rem; font-weight: 400; color: var(--ink); margin-bottom: 0.25rem; }
-.mentor-strip p  { font-size: 0.94rem; color: var(--body); max-width: 620px; }
-.btn-forest {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: var(--forest);
-  color: var(--paper);
-  padding: 0.9rem 1.65rem;
-  border-radius: 6px;
-  font-size: 0.88rem;
-  font-weight: 600;
-  text-decoration: none;
-  border: none;
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s;
-}
-.btn-forest:hover { background: var(--gold); color: var(--ink); }
-
-/* ── ACT VII · PARTNER & BOOK A CALL ────────────────────── */
-.contact-grid {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 4rem;
-  align-items: start;
-}
-.cleft p {
-  font-size: 1.02rem;
-  color: rgba(248, 248, 243, 0.84);
-  line-height: 1.72;
-  margin-bottom: 1.75rem;
-}
-.ptags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.5rem; }
-.ptag  { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em; border: 1px solid var(--rule-light); color: var(--paper); padding: 0.38rem 0.75rem; border-radius: 4px; }
-.cmeta { border-top: 1px solid var(--rule-light); padding-top: 1.5rem; font-size: 0.92rem; display: flex; flex-direction: column; gap: 0.5rem; color: rgba(248, 248, 243, 0.8); }
-.cmeta a { color: var(--gold); font-weight: 600; text-decoration: none; }
-.cmeta a:hover { text-decoration: underline; }
-
-.booking-card {
-  background: var(--white);
-  color: var(--ink);
-  border-radius: 10px;
-  padding: 2.5rem;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
-}
-.booking-card h3 { font-family: var(--serif); font-size: 1.75rem; font-weight: 400; margin-bottom: 0.3rem; }
-.booking-card .sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.5rem; }
-
-.ctypes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-bottom: 1.2rem; }
-.ctype {
-  border: 1px solid var(--rule);
-  background: var(--paper);
-  border-radius: 6px;
-  padding: 0.7rem 0.65rem;
-  text-align: left;
-  cursor: pointer;
-}
-.ctype.active { background: var(--forest); border-color: var(--forest); color: var(--paper); }
-.ctype small { display: block; font-family: var(--mono); font-size: 0.64rem; color: var(--emerald); margin-bottom: 0.15rem; text-transform: uppercase; }
-.ctype.active small { color: var(--gold); }
-.ctype span  { display: block; font-size: 0.8rem; font-weight: 600; line-height: 1.25; }
-
-.fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; margin-bottom: 0.85rem; }
-.field { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.85rem; }
-.fgrid .field { margin-bottom: 0; }
-.field label { font-size: 0.75rem; font-weight: 600; color: var(--body); }
-.field input, .field select, .field textarea {
-  width: 100%;
-  padding: 0.7rem 0.85rem;
-  border: 1px solid var(--rule);
-  border-radius: 6px;
-  font-size: 0.9rem;
-  color: var(--ink);
-  background: var(--white);
-}
-.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--forest); }
-.field textarea { min-height: 76px; resize: vertical; }
-
-.slots { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-.slot {
-  padding: 0.45rem 0.85rem;
-  border-radius: 6px;
-  border: 1px solid var(--rule);
-  background: var(--white);
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--body);
-  cursor: pointer;
-}
-.slot.active { background: var(--forest); border-color: var(--forest); color: var(--gold); }
-
-.submit-btn {
-  width: 100%;
-  padding: 0.95rem 1.25rem;
-  border-radius: 6px;
-  border: none;
-  background: var(--forest);
-  color: var(--paper);
-  font-size: 0.92rem;
-  font-weight: 600;
-  cursor: pointer;
-  margin-top: 0.4rem;
-  transition: background 0.2s, color 0.2s;
-}
-.submit-btn:hover { background: var(--gold); color: var(--ink); }
-.alt-line { margin-top: 0.85rem; font-size: 0.82rem; color: var(--muted); text-align: center; }
-.alt-line a { color: var(--emerald); font-weight: 600; }
-
-.confirm-box {
-  display: none;
-  background: var(--paper);
-  border: 1px solid var(--rule);
-  border-left: 3px solid var(--emerald);
-  border-radius: 8px;
-  padding: 1.5rem;
-}
-.confirm-box.show { display: block; }
-.confirm-box h4 { font-family: var(--serif); font-size: 1.35rem; color: var(--forest); margin-bottom: 0.45rem; }
-.confirm-box p  { font-size: 0.88rem; color: var(--body); margin-bottom: 1.15rem; }
-.confirm-btns   { display: flex; flex-wrap: wrap; gap: 0.55rem; }
-.cbtn {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.62rem 1rem;
-  border-radius: 6px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-  border: 1px solid var(--forest);
-  background: var(--forest);
-  color: var(--paper);
-}
-.cbtn.outline { background: var(--white); color: var(--forest); }
-
-/* ── FOOTER ─────────────────────────────────────────────── */
-footer {
-  background: #0d2116;
-  color: rgba(248, 248, 243, 0.72);
-  padding: 2.5rem 2rem;
-  border-top: 1px solid var(--rule-light);
-}
-.footer-inner {
-  max-width: var(--max-w);
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1.25rem;
-  flex-wrap: wrap;
-  font-size: 0.84rem;
-}
-.footer-links { display: flex; gap: 1.65rem; flex-wrap: wrap; }
-.footer-links a { text-decoration: none; color: rgba(248, 248, 243, 0.78); }
-.footer-links a:hover { color: var(--gold); }
-
-/* ── MODAL ──────────────────────────────────────────────── */
-.modal-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 400;
-  background: rgba(19, 47, 32, 0.78);
-  backdrop-filter: blur(6px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.25rem;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s;
-}
-.modal-bg.open { opacity: 1; pointer-events: all; }
-.modal-card {
-  background: var(--paper);
-  border-radius: 10px;
-  max-width: 600px;
-  width: 100%;
-  max-height: 90vh;
-  overflow-y: auto;
-  padding: 2.25rem;
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.38);
-}
-.modal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.35rem; }
-.modal-id  { display: flex; align-items: center; gap: 1.1rem; }
-.modal-close { border: 1px solid var(--rule); background: var(--white); width: 36px; height: 36px; border-radius: 6px; cursor: pointer; font-size: 1rem; color: var(--ink); flex-shrink: 0; }
-.modal-bio { font-size: 0.96rem; color: var(--body); line-height: 1.75; margin-bottom: 1.5rem; }
-
-/* ── RESPONSIVE ─────────────────────────────────────────── */
-@media (max-width: 1024px) {
-  .hero-inner, .story-grid, .split-feature, .ledger-head, .regions-grid, .founders-grid, .contact-grid, .funder-bar { grid-template-columns: 1fr; }
-  .hero-chip { justify-self: start; }
-  .data-strip { grid-template-columns: repeat(2, 1fr); }
-  .gallery-grid, .mentors-grid { grid-template-columns: repeat(2, 1fr); }
-  .gcard.featured { grid-column: span 2; }
-  .split-content { padding: 3.75rem 2rem; }
-}
-@media (max-width: 860px) {
-  .nav-links { display: none; }
-  .menu-btn  { display: inline-flex; }
-  .ledger-row { grid-template-columns: 1fr; gap: 0.5rem; }
-}
-@media (max-width: 640px) {
-  .site-header, .site-header.scrolled { padding: 0.85rem 1.15rem; }
-  .hero { min-height: 86vh; padding: 6.5rem 1.15rem 3rem; }
-  .hero-actions { flex-direction: column; }
-  .hero-actions a { width: 100%; justify-content: center; }
-  section { padding: 4.25rem 1.15rem; }
-  .data-strip, .gallery-grid, .mentors-grid, .funder-checks, .ctypes, .fgrid { grid-template-columns: 1fr; }
-  .gcard.featured { grid-column: span 1; }
-  .pcard { flex-direction: column; padding: 1.5rem; }
-  .booking-card { padding: 1.65rem 1.25rem; }
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
+<a href="#main" class="skip-link">Skip to main content</a>
 
-<!-- HEADER -->
-<header class="site-header" id="siteHeader">
+<header class="site-header">
   <div class="nav-inner">
-    <a href="#top" class="brand">
+    <a href="index.html" class="brand">
       <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
         <rect width="120" height="120" rx="22" fill="#132F20"/>
         <rect x="7" y="7" width="106" height="106" rx="16" stroke="#F6CE50" stroke-opacity="0.4" stroke-width="1.5"/>
@@ -933,12 +35,11 @@ footer {
     </a>
 
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="#story">Why We Exist</a>
-      <a href="#mission">Mission &amp; Vision</a>
-      <a href="#model">How It Works</a>
-      <a href="#training">Field Training</a>
-      <a href="#team">Leadership</a>
-      <a href="#contact" class="btn-nav">Book a Call</a>
+      <a href="our-work.html">Our Work</a>
+      <a href="impact.html">Impact</a>
+      <a href="team.html">Team</a>
+      <a href="partners.html">Partners</a>
+      <a href="book.html" class="btn-nav">Book a Call</a>
     </nav>
 
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
@@ -952,656 +53,208 @@ footer {
 </header>
 
 <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-  <a href="#story">Why We Exist</a>
-  <a href="#mission">Mission &amp; Vision</a>
-  <a href="#model">How It Works</a>
-  <a href="#training">Field Training</a>
-  <a href="#regions">Ghana &amp; Liberia</a>
-  <a href="#team">Leadership</a>
-  <a href="#contact" class="mobile-cta">Book a Call →</a>
+  <a href="index.html">Home</a>
+  <a href="our-work.html">Our Work</a>
+  <a href="impact.html">Impact</a>
+  <a href="team.html">Team</a>
+  <a href="partners.html">Partners</a>
+  <a href="book.html" class="mobile-cta">Book a Call</a>
 </div>
 
-<!-- HERO -->
-<section class="hero" id="top">
-  <div class="hero-bg" aria-hidden="true"></div>
-  <div class="hero-inner">
-    <div>
-      <span class="mono-kicker">Ghana &amp; Liberia · Youth Workforce Delivery</span>
-      <h1>Where West Africa's infrastructure boom becomes a generation of <em>paid careers.</em></h1>
-      <p class="hero-lead">We help energy and infrastructure projects in Ghana and Liberia turn local hiring needs into verified, paid work for young people—through employer-backed training and structured practitioner mentorship.</p>
-      <div class="hero-actions">
-        <a href="#contact" class="btn-gold">Partner With Us →</a>
-        <a href="#story" class="btn-ghost">Read Our Story</a>
+<main id="main">
+  <!-- HERO -->
+  <section class="bg-forest" style="padding: 5.25rem 1.5rem 5rem;">
+    <div class="container">
+      <span class="kicker">Development Venture · Ghana &amp; Liberia</span>
+      <h1 style="max-width: 820px;">Mentoring young people in green careers and building practical projects with schools and universities.</h1>
+      <p class="lead" id="homeMission">We help young people explore green careers and build practical solutions to problems in their communities.</p>
+      <div class="btn-row">
+        <a href="our-work.html" class="btn-gold">See our work</a>
+        <a href="book.html" class="btn-outline">Book a call</a>
       </div>
     </div>
+  </section>
 
-    <div class="hero-chip">
-      <div class="hero-chip-label">Accra · Monrovia · Verified Standard</div>
-      <p>Employers commit paid roles before recruitment begins. We measure paid starts and 90-day retention—never workshop headcount.</p>
-    </div>
-  </div>
-</section>
+  <!-- ONE REAL MENTORING EXAMPLE + NEXT STEP -->
+  <section class="bg-paper">
+    <div class="container">
+      <div class="grid-2" style="align-items: center;">
+        <div>
+          <span class="status-badge status-active" id="exStatus">Active mentoring</span>
+          <h2 id="exTitle" style="margin-top: 0.85rem;">One-on-One Green Career &amp; Project Mentoring</h2>
+          <p class="lead" id="exCaption" style="font-size: 1rem; margin-bottom: 1.5rem;"></p>
 
-<!-- ACT I · WHY WE EXIST & EVIDENCE -->
-<section id="story" class="bg-paper">
-  <div class="container">
-    <div class="story-grid">
-      <div>
-        <span class="kicker">01 · Why We Exist</span>
-        <h2 class="display-h2">Billions are financing roads, electricity, and skills across West Africa. Young people still struggle to get hired.</h2>
-      </div>
-      <div class="story-copy">
-        <p>Across Ghana and Liberia, multilateral institutions and national agencies are investing at historic scale in clean electricity, farm-to-market roads, and technical education. Yet most training programs still operate backwards—running classrooms first and hoping graduates find jobs later.</p>
-        <p>Development Venture flips that sequence. We work directly with road contractors, solar operators, and implementing firms to lock in real paid roles upfront, prepare young professionals for those exact job sites, and pair every cohort with experienced mentors so they stay and advance.</p>
-      </div>
-    </div>
-
-    <div class="data-strip">
-      <div class="data-item">
-        <div class="data-num">620M+</div>
-        <p class="data-desc">Projected growth in Sub-Saharan Africa's working-age population between 2025 and 2050.</p>
-        <div class="data-src">World Bank · Africa's Pulse</div>
-      </div>
-      <div class="data-item">
-        <div class="data-num">$9.8B</div>
-        <p class="data-desc">FY2026 World Bank IDA net commitments for Western &amp; Central Africa ($22.6B across SSA).</p>
-        <div class="data-src">World Bank Annual Report</div>
-      </div>
-      <div class="data-item">
-        <div class="data-num">$845M</div>
-        <p class="data-desc">Active 2026 World Bank commitments across Ghana roads ($500M), STARR-J skills ($300M), and Liberia solar ($45M).</p>
-        <div class="data-src">World Bank Project Approvals</div>
-      </div>
-      <div class="data-item">
-        <div class="data-num">90 Days</div>
-        <p class="data-desc">Our reporting bar: verified paid starts and 90-day job retention, not certificates handed out.</p>
-        <div class="data-src">Development Venture Standard</div>
-      </div>
-    </div>
-    <p class="disclosure">Note: World Bank IDA figures reflect institutional financing commitments to national and regional programs, not direct grants or open bids.</p>
-  </div>
-</section>
-
-<!-- ACT II · MISSION & 2035 VISION (FULL-BLEED SPLIT) -->
-<section id="mission" class="split-feature">
-  <div class="split-media">
-    <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1400&q=85" alt="Solar energy deployment and youth technical workforce in West Africa">
-    <div class="media-chip">CLEAN ENERGY &amp; INFRASTRUCTURE<br>GHANA (LEAD) · LIBERIA (GROWTH)</div>
-  </div>
-  <div class="split-content">
-    <div class="mv-block">
-      <span class="kicker">02 · Our Mission</span>
-      <h3>Employer-Backed Pathways Into Paid Work</h3>
-      <p id="missionText">To turn energy and infrastructure investments in Ghana and Liberia into verified, paid employment for young people by aligning employer hiring needs with practical technical training and structured practitioner mentorship.</p>
-    </div>
-    <div class="mv-block">
-      <span class="kicker">Our 2035 Vision</span>
-      <h3>A Generation Building &amp; Leading West Africa's Green Economy</h3>
-      <p id="visionText">By 2035, a West African clean energy and infrastructure economy built, maintained, and led by mentored local youth—where every major development project leaves behind durable local careers.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ACT III · HOW IT WORKS (EDITORIAL LEDGER) -->
-<section id="model" class="bg-white">
-  <div class="container">
-    <div class="ledger-head">
-      <div>
-        <span class="kicker">03 · How It Works</span>
-        <h2 class="display-h2">Mapped from first employer commitment to 90-day retention.</h2>
-      </div>
-      <p>Every step is sequenced so funders, contractors, and implementing agencies can verify that public and private capital translates into real local payroll.</p>
-    </div>
-
-    <div class="ledger">
-      <div class="ledger-row">
-        <div class="ledger-num">STEP 01</div>
-        <div class="ledger-title">Employer Demand Lock-In</div>
-        <div class="ledger-desc">Road contractors, solar operators, and project firms define exact roles, start dates, and paid slots before a single trainee is recruited.</div>
-      </div>
-      <div class="ledger-row">
-        <div class="ledger-num">STEP 02</div>
-        <div class="ledger-title">Job-Aligned Technical Training</div>
-        <div class="ledger-desc">Practical, site-ready preparation in civil works maintenance, materials testing, distributed solar installation, and productive-use equipment servicing.</div>
-      </div>
-      <div class="ledger-row">
-        <div class="ledger-num">STEP 03</div>
-        <div class="ledger-title">Structured Practitioner Mentorship</div>
-        <div class="ledger-desc">Each cohort is matched with practicing engineers, planners, and sector leaders across West Africa and the diaspora to bridge classroom knowledge and site performance.</div>
-      </div>
-      <div class="ledger-row">
-        <div class="ledger-num">STEP 04</div>
-        <div class="ledger-title">Paid Starts &amp; 90-Day Verification</div>
-        <div class="ledger-desc">We audit paid onboarding, track 90-day retention with employers, and guide workers into follow-on roles when initial project contracts conclude.</div>
-      </div>
-    </div>
-
-    <div class="funder-bar">
-      <div>
-        <h3>Built for Institutional Due Diligence</h3>
-        <p>Transparent reporting designed for DFIs, foundations, and implementing agencies.</p>
-      </div>
-      <div class="funder-checks">
-        <div class="funder-check">Pre-committed employer hiring slots</div>
-        <div class="funder-check">Verified paid-start payroll confirmation</div>
-        <div class="funder-check">90-day workplace retention audits</div>
-        <div class="funder-check">Gender &amp; youth disaggregated M&amp;E data</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ACT IV · FIELD TRAINING PHOTO ESSAY (ADMIN EDITABLE) -->
-<section id="training" class="bg-paper">
-  <div class="container">
-    <div class="essay-head">
-      <div>
-        <span class="kicker">04 · Training &amp; Field Programs</span>
-        <h2 class="display-h2">Young people preparing for real project sites.</h2>
-      </div>
-      <p>Clean-energy deployment, infrastructure testing, and mentorship labs across Ghana and Liberia. Managed directly by our team through the Admin Portal.</p>
-    </div>
-
-    <div class="gallery-grid" id="galleryGrid"></div>
-  </div>
-</section>
-
-<!-- ACT V · COUNTRY OPERATIONS -->
-<section id="regions" class="bg-white">
-  <div class="container">
-    <span class="kicker">05 · Where We Operate</span>
-    <h2 class="display-h2" style="max-width:740px;">Disciplined sequencing: prove the model in Ghana, scale clean-energy readiness in Liberia.</h2>
-
-    <div class="regions-grid">
-      <div class="region-col">
-        <div class="region-phase">Phase 1 · Lead Market</div>
-        <h3>Ghana</h3>
-        <p>Anchored by established ties with <strong>KNUST (Kwame Nkrumah University of Science &amp; Technology)</strong> and local engineering networks, Ghana launches our first contractor-backed training-to-work pilot.</p>
-        <ul class="region-list">
-          <li><strong>Rural Roads &amp; Market Access ($500M World Bank, P513708):</strong> Partnering with road contractors on maintenance and materials-testing roles (~25,000 projected short-term direct jobs) and tracking transitions into follow-on work.</li>
-          <li><strong>Secondary Education &amp; Skills (STARR-J, $300M):</strong> Working with technical schools to align curricula with employer hiring needs and track post-graduation employment.</li>
-        </ul>
-      </div>
-
-      <div class="region-col">
-        <div class="region-phase">Phase 2 · Growth Market</div>
-        <h3>Liberia</h3>
-        <p>Extending proven Liberian youth leadership and mentorship networks directly into the emerging distributed solar and productive-use energy workforce.</p>
-        <ul class="region-list">
-          <li><strong>Distributed Renewable Energy (Regional DARES / Mission 300, P507938):</strong> Aligned with Liberia's $45M allocation within the $200M first phase expanding distributed renewable electricity.</li>
-          <li><strong>Operator-Led Technical Roles:</strong> Collaborating with solar operators and the businesses they serve to fill real installation, maintenance, and equipment-service roles.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ACT VI · LEADERSHIP & MENTORS -->
-<section id="team" class="bg-paper">
-  <div class="container">
-    <span class="kicker">06 · Leadership &amp; Mentors</span>
-    <h2 class="display-h2" style="max-width:720px; margin-bottom:2.75rem;">Rooted in Liberia and Ghana. United by KNUST and Duke University.</h2>
-
-    <div class="sub-kicker">Founding Leadership</div>
-    <div class="founders-grid" id="foundersGrid"></div>
-
-    <div id="mentorsWrap" style="display:none;">
-      <div class="sub-kicker">Mentors &amp; Advisors</div>
-      <div class="mentors-grid" id="mentorsGrid"></div>
-    </div>
-
-    <div class="mentor-strip">
-      <div>
-        <h3>Join Our Practitioner Mentor Network</h3>
-        <p>We welcome engineers, solar operators, urban planners, and development leaders who want to mentor emerging professionals in Ghana and Liberia.</p>
-      </div>
-      <a href="#contact" class="btn-forest">Become a Mentor →</a>
-    </div>
-  </div>
-</section>
-
-<!-- ACT VII · PARTNER & BOOK A CALL -->
-<section id="contact" class="bg-forest">
-  <div class="container">
-    <div class="contact-grid">
-      <div class="cleft">
-        <span class="kicker">07 · Partner With Us</span>
-        <h2 class="display-h2">Ready to turn local hiring needs into paid youth employment?</h2>
-        <p>Whether you are a development finance team, foundation, road contractor, solar operator, or technical institution, we'd love to walk you through our Ghana pilot and Liberia roadmap.</p>
-        <div class="ptags">
-          <span class="ptag">DFIs &amp; Foundations</span>
-          <span class="ptag">Road Contractors</span>
-          <span class="ptag">Solar Operators</span>
-          <span class="ptag">Technical Schools</span>
-          <span class="ptag">Mentors</span>
+          <div class="card" style="background: var(--white);">
+            <span class="status-badge status-planned" style="margin-bottom: 0.6rem;">Next planned step</span>
+            <h3 id="exNextTitle">Next Step: School &amp; University Problem-Solving Projects</h3>
+            <p id="exNextText"></p>
+          </div>
         </div>
-        <div class="cmeta">
-          <div>Email: <a href="mailto:hello@developmentventure.org" id="contactEmailLink">hello@developmentventure.org</a></div>
-          <div id="contactLocLine">Ghana (Lead Market) · Liberia (Growth Market) · United States</div>
-        </div>
+
+        <figure class="photo-frame">
+          <img id="exImg" src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1400&q=85" alt="Solar array representing clean-energy pathways in West Africa">
+          <figcaption class="photo-caption">
+            <div class="photo-meta" id="exMeta">Ghana &amp; Liberia · Ongoing, 2025–2026</div>
+            <span id="exPhotoNote"></span>
+          </figcaption>
+        </figure>
       </div>
+    </div>
+  </section>
 
-      <div class="booking-card">
-        <h3>Book a Consultation</h3>
-        <p class="sub">Choose a topic and time to generate an instant calendar invite.</p>
-
-        <form id="bookingForm" name="call-booking" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-          <input type="hidden" name="form-name" value="call-booking">
-          <input type="hidden" name="bot-field">
-          <input type="hidden" name="call_type" id="callTypeInput" value="Funder & Partner Briefing (30 min)">
-          <input type="hidden" name="time_slot" id="timeSlotInput" value="10:00 AM">
-
-          <div class="ctypes">
-            <button type="button" class="ctype active" data-type="Funder & Partner Briefing (30 min)" data-mins="30">
-              <small>30 Min</small>
-              <span>Funder Briefing</span>
-            </button>
-            <button type="button" class="ctype" data-type="Employer Pilot Scoping (45 min)" data-mins="45">
-              <small>45 Min</small>
-              <span>Pilot Scoping</span>
-            </button>
-            <button type="button" class="ctype" data-type="Mentor Partnership (30 min)" data-mins="30">
-              <small>30 Min</small>
-              <span>Mentor Inquiry</span>
-            </button>
-          </div>
-
-          <div class="fgrid">
-            <div class="field">
-              <label for="bookDate">Preferred Date</label>
-              <input type="date" id="bookDate" name="preferred_date" required>
-            </div>
-            <div class="field">
-              <label for="bookTz">Timezone</label>
-              <select id="bookTz" name="timezone">
-                <option value="GMT (Accra / Monrovia)">GMT (Accra / Monrovia)</option>
-                <option value="EST (US East)">EST (US East)</option>
-                <option value="UTC">UTC</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="field">
-            <label>Preferred Time</label>
-            <div class="slots">
-              <button type="button" class="slot active" data-slot="10:00 AM">10:00 AM</button>
-              <button type="button" class="slot" data-slot="11:30 AM">11:30 AM</button>
-              <button type="button" class="slot" data-slot="2:00 PM">2:00 PM</button>
-              <button type="button" class="slot" data-slot="4:00 PM">4:00 PM</button>
-            </div>
-          </div>
-
-          <div class="fgrid">
-            <div class="field">
-              <label for="bookName">Full Name</label>
-              <input type="text" id="bookName" name="name" placeholder="Your full name" required>
-            </div>
-            <div class="field">
-              <label for="bookOrg">Organization</label>
-              <input type="text" id="bookOrg" name="organization" placeholder="Institution, firm, or agency">
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="bookEmail">Work Email</label>
-            <input type="email" id="bookEmail" name="email" placeholder="you@organization.org" required>
-          </div>
-
-          <div class="field">
-            <label for="bookNotes">Agenda (Optional)</label>
-            <textarea id="bookNotes" name="notes" placeholder="Share your program, local hiring scope, or funding focus..."></textarea>
-          </div>
-
-          <button type="submit" class="submit-btn">Request Call &amp; Generate Calendar Invite →</button>
-          <p class="alt-line" id="altLine">Or write directly to <a href="mailto:hello@developmentventure.org">hello@developmentventure.org</a></p>
-        </form>
-
-        <div class="confirm-box" id="confirmBox" aria-live="polite">
-          <h4>Call Request Prepared</h4>
-          <p id="confirmText"></p>
-          <div class="confirm-btns">
-            <button type="button" class="cbtn" id="icsBtn">Download .ics Invite</button>
-            <a href="#" target="_blank" rel="noopener" class="cbtn outline" id="gcalBtn">Google Calendar</a>
-            <a href="#" class="cbtn outline" id="mailBtn">Send Confirmation Email</a>
-          </div>
-          <p style="margin-top:0.85rem; font-size:0.8rem;"><a href="#contact" id="resetBtn" style="color:var(--emerald); font-weight:600;">Book another time</a></p>
+  <!-- WHERE WORK IS HAPPENING VS PLANNED -->
+  <section class="bg-white">
+    <div class="container">
+      <span class="kicker">Where We Work</span>
+      <h2>Clear about what is active today and what is planned next.</h2>
+      <div class="grid-2" style="margin-top: 2rem;">
+        <div class="card">
+          <span class="status-badge status-active" style="margin-bottom: 0.75rem;">Happening now</span>
+          <h3>Ghana &amp; Liberia Mentoring</h3>
+          <p>Co-founders Beverly Goll-Yekeson and Samuel Osei-Amponsah are actively mentoring university students and early-career graduates in Ghana and Liberia on green-career navigation, environmental and engineering pathways, and practical project scoping.</p>
+        </div>
+        <div class="card">
+          <span class="status-badge status-planned" style="margin-bottom: 0.75rem;">Planned next</span>
+          <h3>School, University &amp; Employer Pilots</h3>
+          <p>We are scoping our first formal school and university project cohorts in <strong>Ghana (lead market)</strong>—focused on recycling, materials testing, and clean energy—followed by distributed solar workforce pathways in <strong>Liberia (Phase 2)</strong>. Formal cohorts will launch once partner agreements are signed.</p>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- FOOTER -->
+  <!-- FOUR-STEP PATHWAY -->
+  <section class="bg-paper">
+    <div class="container">
+      <span class="kicker">How It Works</span>
+      <h2>Four practical steps from curiosity to paid work or a tested solution.</h2>
+      <p class="lead">Not every project needs to become a business. Some participants move into paid technical roles; others test a community solution or launch a venture when the evidence supports it.</p>
+
+      <div class="ledger">
+        <div class="ledger-row">
+          <div class="ledger-num">01</div>
+          <div class="ledger-title">Meet a mentor</div>
+          <div class="ledger-desc">Students and early-career youth connect with practicing engineers, environmental planners, and clean-energy professionals who know what employers actually look for.</div>
+        </div>
+        <div class="ledger-row">
+          <div class="ledger-num">02</div>
+          <div class="ledger-title">Work on a real problem</div>
+          <div class="ledger-desc">Participants investigate a concrete local challenge—recycling, clean energy access, materials quality, or campus resource efficiency—rather than abstract classroom exercises.</div>
+        </div>
+        <div class="ledger-row">
+          <div class="ledger-num">03</div>
+          <div class="ledger-title">Test an idea</div>
+          <div class="ledger-desc">With mentor feedback, teams build a working prototype or technical study and test it with real community, school, or employer users to see what holds up.</div>
+        </div>
+        <div class="ledger-row">
+          <div class="ledger-num">04</div>
+          <div class="ledger-title">Explore a job or business pathway</div>
+          <div class="ledger-desc">Graduates use their verified project work to pursue paid employment, internships, or—only where demand is validated—an independent green business.</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <a href="our-work.html" class="btn-primary">Read our vision &amp; full work plan</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEPARATED TARGETS PREVIEW -->
+  <section class="bg-white">
+    <div class="container">
+      <span class="kicker">Accountability &amp; Targets</span>
+      <h2>Separating what we've done from what we're working toward.</h2>
+      <p class="lead">We count youth reached separately from program completions, and prototypes tested separately from businesses launched—so partners never mistake ambition for completed results.</p>
+
+      <div class="grid-2" style="margin-top: 2.25rem;">
+        <div>
+          <span class="kicker">Youth Targets (Planned)</span>
+          <div id="homeYouthTargets"></div>
+        </div>
+        <div>
+          <span class="kicker">Prototype &amp; Business Targets (Planned)</span>
+          <div id="homeVentureTargets"></div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <a href="impact.html" class="btn-outline">View full Impact page &amp; updates</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOWING PARTNER STRIP (AUTO-HIDDEN UNTIL FORMAL PARTNER LOGOS ARE APPROVED) -->
+  <section class="partner-strip-sec" id="homePartnerStrip" style="display:none;" aria-label="Formal Partners">
+    <div class="strip-top">
+      <span class="kicker" style="margin:0;">Formal Partners</span>
+      <button type="button" class="btn-outline" data-pause-marquee style="padding:0.4rem 0.85rem; font-size:0.78rem;">Pause logo strip</button>
+    </div>
+    <div class="marquee-wrap">
+      <div class="marquee-track"></div>
+    </div>
+  </section>
+
+  <!-- BOTTOM CTA -->
+  <section class="bg-forest">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; gap:2rem; flex-wrap:wrap;">
+      <div style="max-width:640px;">
+        <span class="kicker">Start a Conversation</span>
+        <h2>Interested in mentoring, hosting a student project, or funding a pilot?</h2>
+        <p class="lead" style="font-size:1rem;">Talk directly with co-founders Beverly Goll-Yekeson and Samuel Osei-Amponsah.</p>
+      </div>
+      <div class="btn-row" style="margin:0;">
+        <a href="book.html" class="btn-gold">Book a call</a>
+        <a href="team.html" class="btn-outline">Meet the team</a>
+      </div>
+    </div>
+  </section>
+</main>
+
 <footer>
   <div class="footer-inner">
     <div>© 2026 Development Venture · Ghana &amp; Liberia</div>
     <div class="footer-links">
-      <a href="#story">Why We Exist</a>
-      <a href="#mission">Mission &amp; Vision</a>
-      <a href="#model">How It Works</a>
-      <a href="#training">Field Training</a>
-      <a href="#team">Leadership</a>
-      <a href="#contact">Book a Call</a>
+      <a href="our-work.html">Our Work</a>
+      <a href="impact.html">Impact</a>
+      <a href="team.html">Team</a>
+      <a href="partners.html">Partners</a>
+      <a href="book.html">Book a Call</a>
       <a href="admin.html">Admin</a>
     </div>
   </div>
 </footer>
 
-<!-- BIO MODAL -->
-<div class="modal-bg" id="bioModal" role="dialog" aria-modal="true" aria-labelledby="modalName">
-  <div class="modal-card">
-    <div class="modal-top">
-      <div class="modal-id">
-        <div class="avatar" id="modalAvatar"></div>
-        <div>
-          <h3 id="modalName" style="font-family:var(--serif); font-size:1.55rem; font-weight:500;"></h3>
-          <div id="modalRole" style="font-size:0.86rem; font-weight:600; color:var(--emerald);"></div>
-          <div id="modalLoc" style="font-family:var(--mono); font-size:0.72rem; color:var(--muted);"></div>
-        </div>
-      </div>
-      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
-    </div>
-    <p class="modal-bio" id="modalBio"></p>
-    <div class="tags" id="modalTags" style="margin-bottom:1.5rem;"></div>
-    <a href="#contact" class="btn-forest" id="modalBookBtn" style="width:100%; justify-content:center;">Schedule a Call →</a>
-  </div>
-</div>
-
+<script src="assets/js/site.js"></script>
 <script>
-const FALLBACK_DATA = {
-  settings: {
-    contactEmail: "hello@developmentventure.org",
-    bookingUrl: "",
-    locationLine: "Ghana (Lead Market) · Liberia (Growth Market) · United States"
-  },
-  narrative: {
-    mission: "To turn energy and infrastructure investments in Ghana and Liberia into verified, paid employment for young people by aligning employer hiring needs with practical technical training and structured practitioner mentorship.",
-    vision: "By 2035, a West African clean energy and infrastructure economy built, maintained, and led by mentored local youth—where every major development project leaves behind durable local careers."
-  },
-  gallery: [
-    {
-      id: "solar-field-training",
-      title: "Clean Energy & Solar Technician Readiness",
-      location: "Ghana & Liberia",
-      tag: "Clean Energy",
-      caption: "Hands-on training in distributed solar installation, system diagnostics, and preventative maintenance aligned with Regional DARES and Mission 300 operator requirements.",
-      image: "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1200&q=80"
-    },
-    {
-      id: "civil-materials-testing",
-      title: "Infrastructure & Materials Testing Skills",
-      location: "Kumasi & Accra, Ghana",
-      tag: "Infrastructure",
-      caption: "Preparing technical graduates and trainees for contractor-backed civil works maintenance, quality control, and materials testing roles on rural road corridors.",
-      image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=80"
-    },
-    {
-      id: "youth-mentorship-cohort",
-      title: "Young Professionals Mentorship & Career Labs",
-      location: "Monrovia, Liberia & Accra, Ghana",
-      tag: "Mentorship",
-      caption: "Structured mentorship sessions connecting emerging graduates with experienced engineers, planners, and environmental practitioners for workplace readiness and retention.",
-      image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80"
-    }
-  ],
-  people: [
-    {
-      id: "beverly-goll-yekeson",
-      category: "founder",
-      name: "Beverly Goll-Yekeson",
-      role: "Co-Founder & Principal Advisor",
-      location: "Liberia & United States",
-      photo: "assets/images/beverly.jpg",
-      initials: "BG",
-      summary: "Environmental strategist, urban planner, and youth leadership mentor bridging policy, clean energy, and inclusive workforce programs across Liberia and West Africa.",
-      bio: "Born and raised in Liberia and educated at KNUST in Ghana, Beverly holds a Master of Environmental Management (MEM) from Duke University, a Master of City & Regional Planning (MCRP) from Morgan State University, and a BSc from KNUST. Co-founder of Recover to Restore (R2R) Sustainable Development Solutions, she launched the Liberia Young Professionals Leadership Training program and has been recognized by the White House Council on Women & Girls, the U.S. EPA, and the Maryland Department of the Environment.",
-      tags: ["Duke University (MEM)", "Morgan State (MCRP)", "KNUST", "Liberia Youth Mentorship", "Environmental Policy"]
-    },
-    {
-      id: "samuel-osei-amponsah",
-      category: "founder",
-      name: "Samuel Osei-Amponsah",
-      role: "Co-Founder & Director, Clean Energy & Workforce Systems",
-      location: "Ghana & United States",
-      photo: "assets/images/samuel.jpg",
-      initials: "SO",
-      summary: "Climate and sustainability engineer building rural clean-energy monitoring systems, youth green entrepreneurship, and employer-backed workforce pipelines.",
-      bio: "Samuel is a Master of Engineering candidate in Climate & Sustainability (with Innovation & Entrepreneurship) at Duke University and a Materials Engineering graduate of KNUST in Kumasi, Ghana. Founder of Ecoclime Africa and an SDSN Youth Local Pathways Fellow, his work spans rural mini-grid monitoring with Green Empowerment, international infrastructure supervision with Duke Engineers for International Development, and climate systems research at Duke.",
-      tags: ["Duke University (MEng + I&E)", "KNUST (BEng)", "Ecoclime Africa", "Clean Energy & Mini-Grids", "Workforce Systems"]
-    }
-  ]
-};
+window.DV.loadData().then(data => {
+  const { esc } = window.DV;
+  if (data.narrative?.mission) document.getElementById('homeMission').textContent = data.narrative.mission;
 
-let SITE_DATA = FALLBACK_DATA;
+  const ex = data.mentoringExample || {};
+  if (ex.status) document.getElementById('exStatus').textContent = ex.status;
+  if (ex.title) document.getElementById('exTitle').textContent = ex.title;
+  if (ex.caption) document.getElementById('exCaption').textContent = ex.caption;
+  if (ex.nextStepTitle) document.getElementById('exNextTitle').textContent = ex.nextStepTitle;
+  if (ex.nextStepText) document.getElementById('exNextText').textContent = ex.nextStepText;
+  if (ex.image) {
+    const img = document.getElementById('exImg');
+    img.src = ex.image;
+    img.alt = ex.imageAlt || ex.title || '';
+  }
+  document.getElementById('exMeta').textContent = `${ex.location || 'Ghana & Liberia'} · ${ex.date || ''}`;
+  document.getElementById('exPhotoNote').textContent = ex.photoNote || '';
 
-// Header scroll transition
-const siteHeader = document.getElementById('siteHeader');
-window.addEventListener('scroll', () => {
-  siteHeader.classList.toggle('scrolled', window.scrollY > 40);
-}, { passive: true });
-
-// Mobile menu
-const menuBtn = document.getElementById('menuBtn');
-const mobileMenu = document.getElementById('mobileMenu');
-function setMenu(open) {
-  mobileMenu.classList.toggle('open', open);
-  mobileMenu.setAttribute('aria-hidden', String(!open));
-  menuBtn.setAttribute('aria-expanded', String(open));
-  document.body.style.overflow = open ? 'hidden' : '';
-}
-menuBtn.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('open')));
-mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-
-function createPersonCard(person) {
-  const card = document.createElement('article');
-  card.className = 'pcard';
-  card.tabIndex = 0;
-  card.setAttribute('role', 'button');
-  const initials = person.initials || person.name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
-  const imgTag = person.photo ? `<img src="${person.photo}" alt="${person.name}" onerror="this.remove()">` : '';
-  const tagsHtml = (person.tags || []).slice(0, 4).map(t => `<span class="tag">${t}</span>`).join('');
-  card.innerHTML = `
-    <div class="avatar">${initials}${imgTag}</div>
-    <div>
-      <div class="pname">${person.name}</div>
-      <div class="prole">${person.role}</div>
-      <div class="ploc">${person.location || ''}</div>
-      <p class="pbio">${person.summary || ''}</p>
-      <div class="tags">${tagsHtml}</div>
+  const renderTarget = t => `
+    <div class="target-row">
+      <div class="target-metric">${esc(t.metric)}</div>
+      <div class="target-val">${esc(t.target)}</div>
+      <div class="target-time">${esc(t.timeframe)}</div>
+      <p class="target-def">${esc(t.definition)}</p>
     </div>
   `;
-  const open = () => openBioModal(person, initials);
-  card.addEventListener('click', open);
-  card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
-  return card;
-}
+  document.getElementById('homeYouthTargets').innerHTML = (data.impact?.youthTargets || []).map(renderTarget).join('');
+  document.getElementById('homeVentureTargets').innerHTML = (data.impact?.ventureTargets || []).map(renderTarget).join('');
 
-function renderSite(data) {
-  SITE_DATA = data;
-  const email = data.settings?.contactEmail || 'hello@developmentventure.org';
-  const emailEl = document.getElementById('contactEmailLink');
-  emailEl.textContent = email;
-  emailEl.href = `mailto:${email}`;
-  if (data.settings?.locationLine) document.getElementById('contactLocLine').textContent = data.settings.locationLine;
-  const altLine = document.getElementById('altLine');
-  altLine.innerHTML = data.settings?.bookingUrl
-    ? `Or book directly on our <a href="${data.settings.bookingUrl}" target="_blank" rel="noopener">live calendar →</a>`
-    : `Or write directly to <a href="mailto:${email}">${email}</a>`;
-
-  if (data.narrative?.mission) document.getElementById('missionText').textContent = data.narrative.mission;
-  if (data.narrative?.vision)  document.getElementById('visionText').textContent  = data.narrative.vision;
-
-  // Render asymmetric editorial gallery
-  const galleryGrid = document.getElementById('galleryGrid');
-  galleryGrid.innerHTML = '';
-  const items = data.gallery || FALLBACK_DATA.gallery;
-  items.forEach((item, idx) => {
-    const el = document.createElement('article');
-    el.className = 'gcard' + (idx === 0 && items.length % 3 !== 0 ? '' : '');
-    el.innerHTML = `
-      <div class="gphoto">
-        <img src="${item.image}" alt="${item.title}">
-        ${item.location ? `<span class="gchip">${item.location}</span>` : ''}
-      </div>
-      <div class="gmeta">${item.tag || 'Field Program'}</div>
-      <h3>${item.title}</h3>
-      <p>${item.caption || ''}</p>
-    `;
-    galleryGrid.appendChild(el);
-  });
-
-  // Render Leadership & Mentors
-  const foundersGrid = document.getElementById('foundersGrid');
-  const mentorsGrid  = document.getElementById('mentorsGrid');
-  const mentorsWrap  = document.getElementById('mentorsWrap');
-  foundersGrid.innerHTML = '';
-  mentorsGrid.innerHTML = '';
-
-  const people = data.people || FALLBACK_DATA.people;
-  people.filter(p => p.category === 'founder').forEach(p => foundersGrid.appendChild(createPersonCard(p)));
-  const mentors = people.filter(p => p.category !== 'founder');
-  if (mentors.length > 0) {
-    mentorsWrap.style.display = 'block';
-    mentors.forEach(p => mentorsGrid.appendChild(createPersonCard(p)));
-  } else {
-    mentorsWrap.style.display = 'none';
-  }
-}
-
-async function loadSiteData() {
-  const localDraft = localStorage.getItem('dv_site_data');
-  if (localDraft) {
-    try { renderSite(JSON.parse(localDraft)); return; } catch (_) {}
-  }
-  try {
-    const res = await fetch('data/site-data.json', { cache: 'no-store' });
-    if (res.ok) { renderSite(await res.json()); return; }
-  } catch (_) {}
-  renderSite(FALLBACK_DATA);
-}
-loadSiteData();
-
-// Bio modal
-const bioModal = document.getElementById('bioModal');
-function openBioModal(person, initials) {
-  const av = document.getElementById('modalAvatar');
-  const imgTag = person.photo ? `<img src="${person.photo}" alt="${person.name}" onerror="this.remove()">` : '';
-  av.innerHTML = `${initials}${imgTag}`;
-  document.getElementById('modalName').textContent = person.name;
-  document.getElementById('modalRole').textContent = person.role;
-  document.getElementById('modalLoc').textContent  = person.location || '';
-  document.getElementById('modalBio').textContent  = person.bio || person.summary || '';
-  document.getElementById('modalTags').innerHTML   = (person.tags || []).map(t => `<span class="tag">${t}</span>`).join('');
-  bioModal.classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-function closeBioModal() {
-  bioModal.classList.remove('open');
-  document.body.style.overflow = '';
-}
-document.getElementById('modalClose').addEventListener('click', closeBioModal);
-document.getElementById('modalBookBtn').addEventListener('click', closeBioModal);
-bioModal.addEventListener('click', e => { if (e.target === bioModal) closeBioModal(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeBioModal(); setMenu(false); } });
-
-// Call booking widget
-const bookDate = document.getElementById('bookDate');
-const nextDay = new Date();
-nextDay.setDate(nextDay.getDate() + 1);
-if (nextDay.getDay() === 0) nextDay.setDate(nextDay.getDate() + 1);
-if (nextDay.getDay() === 6) nextDay.setDate(nextDay.getDate() + 2);
-bookDate.min = nextDay.toISOString().split('T')[0];
-bookDate.value = bookDate.min;
-
-let callMins = 30;
-document.querySelectorAll('.ctype').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.ctype').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById('callTypeInput').value = btn.dataset.type;
-    callMins = Number(btn.dataset.mins || 30);
-  });
-});
-document.querySelectorAll('.slot').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.slot').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById('timeSlotInput').value = btn.dataset.slot;
-  });
-});
-
-function toDateObj(dStr, sStr) {
-  const [t, ap] = sStr.split(' ');
-  let [h, m] = t.split(':').map(Number);
-  if (ap === 'PM' && h !== 12) h += 12;
-  if (ap === 'AM' && h === 12) h = 0;
-  const [y, mo, d] = dStr.split('-').map(Number);
-  return new Date(y, mo - 1, d, h, m, 0);
-}
-function fmtIcs(dt) {
-  const p = n => String(n).padStart(2, '0');
-  return `${dt.getFullYear()}${p(dt.getMonth()+1)}${p(dt.getDate())}T${p(dt.getHours())}${p(dt.getMinutes())}00`;
-}
-
-let icsData = '';
-const form = document.getElementById('bookingForm');
-const confirmBox = document.getElementById('confirmBox');
-
-form.addEventListener('submit', e => {
-  e.preventDefault();
-  const fd = new FormData(form);
-  const name = fd.get('name');
-  const org = fd.get('organization') || 'Independent';
-  const email = fd.get('email');
-  const ctype = fd.get('call_type');
-  const dateStr = fd.get('preferred_date');
-  const slotStr = fd.get('time_slot');
-  const tz = fd.get('timezone');
-  const notes = fd.get('notes') || 'General discussion';
-  const targetEmail = SITE_DATA.settings?.contactEmail || 'hello@developmentventure.org';
-
-  fetch('/', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams(fd).toString()
-  }).catch(() => {});
-
-  const start = toDateObj(dateStr, slotStr);
-  const end = new Date(start.getTime() + callMins * 60000);
-  const title = `Development Venture — ${ctype}`;
-  const desc = `Attendee: ${name} (${org}, ${email})\nTimezone: ${tz}\nNotes: ${notes}`;
-
-  icsData = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Development Venture//Booking//EN',
-    'BEGIN:VEVENT', `DTSTART:${fmtIcs(start)}`, `DTEND:${fmtIcs(end)}`,
-    `SUMMARY:${title}`, `DESCRIPTION:${desc.replace(/\n/g, '\\n')}`,
-    `ORGANIZER;CN=Development Venture:mailto:${targetEmail}`,
-    'END:VEVENT', 'END:VCALENDAR'
-  ].join('\r\n');
-
-  document.getElementById('confirmText').innerHTML =
-    `Thank you, <strong>${name}</strong>. Your <strong>${ctype}</strong> request for <strong>${dateStr} at ${slotStr} (${tz})</strong> is ready.`;
-  document.getElementById('gcalBtn').href =
-    `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${fmtIcs(start)}/${fmtIcs(end)}&details=${encodeURIComponent(desc)}&add=${encodeURIComponent(targetEmail)}`;
-  document.getElementById('mailBtn').href =
-    `mailto:${targetEmail}?subject=${encodeURIComponent(`Call Request: ${ctype} — ${name}`)}&body=${encodeURIComponent(`Hi Beverly & Samuel,\n\nI would like to schedule a ${ctype} on ${dateStr} at ${slotStr} (${tz}).\n\nName: ${name}\nOrganization: ${org}\nEmail: ${email}\nNotes: ${notes}`)}`;
-
-  form.style.display = 'none';
-  confirmBox.classList.add('show');
-});
-
-document.getElementById('icsBtn').addEventListener('click', () => {
-  const blob = new Blob([icsData], { type: 'text/calendar;charset=utf-8' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'development-venture-call.ics';
-  a.click();
-  URL.revokeObjectURL(a.href);
-});
-document.getElementById('resetBtn').addEventListener('click', e => {
-  e.preventDefault();
-  confirmBox.classList.remove('show');
-  form.style.display = 'block';
+  window.DV.renderPartnerStrip(data, 'homePartnerStrip');
 });
 </script>
 </body>
