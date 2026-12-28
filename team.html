@@ -6,7 +6,7 @@
   <title>Team &amp; Mentors — Development Venture</title>
   <meta name="description" content="Meet the founders and practitioner mentors of Development Venture across Ghana and Liberia." />
   <meta property="og:title" content="Team &amp; Mentors — Development Venture" />
-  <meta property="og:description" content="Approved profiles separating Development Venture leadership from prior and independent experience." />
+  <meta property="og:description" content="Click any team member to view their portrait, Development Venture role, and full background." />
   <meta property="og:image" content="https://samueloseii.github.io/development-venture/assets/images/og-image.png" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="assets/css/site.css" />
@@ -25,7 +25,6 @@
         <li><a href="our-work.html">Our Work</a></li>
         <li><a href="impact.html">Impact</a></li>
         <li><a href="team.html" aria-current="page">Team</a></li>
-        <li><a href="partners.html">Partners</a></li>
         <li><a href="book.html" class="nav-cta">Book a Call</a></li>
       </ul>
     </nav>
@@ -39,46 +38,67 @@
   <a href="our-work.html">Our Work</a>
   <a href="impact.html">Impact</a>
   <a href="team.html">Team</a>
-  <a href="partners.html">Partners</a>
   <a href="book.html" class="btn-primary">Book a Call</a>
 </nav>
 
 <main id="main">
   <section class="page-masthead">
     <div class="wrap">
-      <p class="page-kicker">Team &amp; Mentors</p>
-      <h1>Practitioners rooted in Ghana and Liberia.</h1>
-      <p class="lead">Every profile below clearly separates a team member's role at Development Venture from their prior or independent experience elsewhere. Real headshots display automatically once added to <code>assets/images/</code>.</p>
+      <p class="page-kicker">The People</p>
+      <h1>Meet the Team</h1>
+      <p class="lead">Practitioners rooted in Ghana and Liberia. Click any team member below to read their full profile, Development Venture role, and prior experience.</p>
     </div>
   </section>
 
   <section class="section section-white">
     <div class="wrap">
-      <p class="sec-kicker">Founding team</p>
-      <div class="grid-2" id="foundersGrid" style="margin-top:20px;"></div>
+      <p class="sec-kicker">Founding leadership</p>
+      <div class="team-grid" id="foundersGrid" style="margin-top:20px;"></div>
 
       <div id="mentorsBlock" style="display:none;margin-top:76px;">
         <p class="sec-kicker">Practitioner mentors &amp; advisors</p>
-        <div class="grid-2" id="mentorsGrid" style="margin-top:20px;"></div>
+        <div class="team-grid" id="mentorsGrid" style="margin-top:20px;"></div>
       </div>
 
       <div style="margin-top:72px;padding:40px;background:var(--canvas);border-radius:16px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;">
         <div style="max-width:600px;">
-          <h2 style="font-size:26px;font-weight:800;letter-spacing:-0.025em;margin-bottom:8px;">Mentor a student or project team</h2>
-          <p style="font-size:15.5px;color:var(--body);">We welcome experienced practitioners in clean energy, waste recovery, water, agriculture, and engineering who can commit structured mentoring hours to youth in Ghana or Liberia.</p>
+          <h2 style="font-size:26px;font-weight:800;letter-spacing:-0.025em;margin-bottom:8px;">Mentor a student or venture team</h2>
+          <p style="font-size:15.5px;color:var(--body);">We welcome experienced practitioners in clean energy, sustainability, engineering, and venture building who want to mentor students in Ghana or Liberia.</p>
         </div>
-        <a href="book.html" class="btn-primary">Request an intro call</a>
+        <a href="book.html" class="btn-primary">Book an intro call</a>
       </div>
     </div>
   </section>
 </main>
+
+<!-- FULL PROFILE MODAL -->
+<div class="profile-modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+  <div class="profile-modal">
+    <button type="button" class="modal-close" id="modalClose" aria-label="Close profile">&times;</button>
+    <div class="modal-top">
+      <div class="modal-portrait" id="modalPortrait"></div>
+      <div>
+        <h2 id="modalName" style="font-size:28px;font-weight:800;letter-spacing:-0.025em;line-height:1.15;"></h2>
+        <div id="modalRole" style="font-size:15.5px;font-weight:600;color:var(--accent);margin-top:6px;"></div>
+        <div id="modalLoc" class="tloc" style="margin-top:10px;"></div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div style="font-size:12px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink);margin-bottom:8px;">At Development Venture</div>
+      <p id="modalDvWork" style="font-size:15.5px;line-height:1.72;color:var(--body);margin-bottom:22px;"></p>
+      <div style="font-size:12px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink);margin-bottom:8px;">Background &amp; Prior Experience</div>
+      <p id="modalPrior" style="font-size:15.5px;line-height:1.72;color:var(--body);"></p>
+      <div class="modal-tags" id="modalTags"></div>
+    </div>
+  </div>
+</div>
 
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
       <div>
         <div class="footer-brand">Development Venture</div>
-        <p style="font-size:14.5px;line-height:1.7;max-width:340px;">Mentoring young people in green careers and developing practical community projects in Ghana and Liberia.</p>
+        <p style="font-size:14.5px;line-height:1.7;max-width:340px;">Mentoring young people for green jobs, energy-transition careers, and student-led ventures in Ghana and Liberia.</p>
       </div>
       <div>
         <div class="footer-col-title">Navigation</div>
@@ -86,7 +106,6 @@
           <li><a href="our-work.html">Our Work</a></li>
           <li><a href="impact.html">Impact</a></li>
           <li><a href="team.html">Team</a></li>
-          <li><a href="partners.html">Partners</a></li>
           <li><a href="book.html">Book a Call</a></li>
         </ul>
       </div>
@@ -94,14 +113,14 @@
         <div class="footer-col-title">Contact</div>
         <ul class="footer-links">
           <li><a href="mailto:hello@developmentventure.org">hello@developmentventure.org</a></li>
-          <li><a href="book.html">Request a call</a></li>
-          <li><a href="admin.html">Team Portal</a></li>
+          <li><a href="book.html">Schedule via Calendly / Request a call</a></li>
+          <li><a href="admin.html">Team Portal (Admin)</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Development Venture. Ghana &amp; Liberia.</span>
-      <span>Active mentoring &amp; planning in Ghana and Liberia</span>
+      <span>Active mentoring &amp; university planning in Ghana and Liberia</span>
     </div>
   </div>
 </footer>
@@ -113,32 +132,56 @@ document.addEventListener('DOMContentLoaded', async () => {
   const esc = window.DV.esc;
   const people = data.people || [];
 
-  const renderPerson = (p) => `
-    <article class="team-card">
-      <div class="team-head">
-        <div class="team-avatar">
-          ${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" onerror="const box=this.parentNode;this.remove();if(box)box.textContent='${esc(p.initials || '')}';" />` : esc(p.initials || '')}
-        </div>
-        <div>
-          <h3>${esc(p.name)}</h3>
-          <div class="team-role">${esc(p.role)}</div>
-          <div class="team-loc">${esc(p.location || '')}</div>
-        </div>
+  const renderCard = (p, idx) => `
+    <button type="button" class="tcard" data-person-idx="${idx}">
+      <div class="tphoto-wrap">
+        ${p.photo
+          ? `<img class="tphoto" src="${esc(p.photo)}" alt="${esc(p.name)}" onerror="const w=this.parentNode;this.remove();w.innerHTML='<div class=&quot;tphoto-monogram&quot;><div class=&quot;tphoto-monogram-circle&quot;>${esc(p.initials || '')}</div><span>Add headshot in Admin Portal</span></div>';" />`
+          : `<div class="tphoto-monogram"><div class="tphoto-monogram-circle">${esc(p.initials || '')}</div><span>Add headshot in Admin Portal</span></div>`}
       </div>
-      <hr class="team-divider" />
-      <div class="team-sublabel">At Development Venture</div>
-      <p class="team-bio">${esc(p.dvWork || '')}</p>
-      <div class="team-sublabel" style="margin-top:18px;">Prior &amp; Independent Experience</div>
-      <p class="team-bio">${esc(p.priorExperience || '')}</p>
-    </article>`;
+      <div class="tinfo">
+        <div class="tname">${esc(p.name)}</div>
+        <div class="trole">${esc(p.role)}</div>
+        <div class="tloc"><span class="tloc-dot"></span>${esc(p.location || '')}</div>
+        <p class="tsnip">${esc(p.snippet || p.dvWork || '')}</p>
+      </div>
+      <div class="tbar"><span>View Full Profile</span><span>&rarr;</span></div>
+    </button>`;
 
-  const founders = people.filter(p => p.category === 'founder');
-  const mentors = people.filter(p => p.category !== 'founder');
-  document.getElementById('foundersGrid').innerHTML = founders.map(renderPerson).join('');
+  const founders = people.map((p, i) => ({ p, i })).filter(x => x.p.category === 'founder');
+  const mentors = people.map((p, i) => ({ p, i })).filter(x => x.p.category !== 'founder');
+
+  document.getElementById('foundersGrid').innerHTML = founders.map(x => renderCard(x.p, x.i)).join('');
   if (mentors.length > 0) {
     document.getElementById('mentorsBlock').style.display = 'block';
-    document.getElementById('mentorsGrid').innerHTML = mentors.map(renderPerson).join('');
+    document.getElementById('mentorsGrid').innerHTML = mentors.map(x => renderCard(x.p, x.i)).join('');
   }
+
+  const modal = document.getElementById('profileModal');
+  const openModal = (p) => {
+    const port = document.getElementById('modalPortrait');
+    port.innerHTML = p.photo
+      ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" onerror="const b=this.parentNode;this.remove();b.textContent='${esc(p.initials || '')}';" />`
+      : esc(p.initials || '');
+    document.getElementById('modalName').textContent = p.name || '';
+    document.getElementById('modalRole').textContent = p.role || '';
+    document.getElementById('modalLoc').innerHTML = `<span class="tloc-dot"></span>${esc(p.location || '')}`;
+    document.getElementById('modalDvWork').textContent = p.dvWork || '';
+    document.getElementById('modalPrior').textContent = p.priorExperience || '';
+    document.getElementById('modalTags').innerHTML = (p.tags || []).map(t => `<span class="modal-tag">${esc(t)}</span>`).join('');
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  };
+  const closeModal = () => {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  };
+  document.querySelectorAll('.tcard').forEach(btn => {
+    btn.addEventListener('click', () => openModal(people[Number(btn.dataset.personIdx)]));
+  });
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
 });
 </script>
 </body>

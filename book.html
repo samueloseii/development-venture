@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Book a Call — Development Venture</title>
-  <meta name="description" content="Request or schedule a call with Development Venture's co-founders in your local timezone." />
+  <meta name="description" content="Schedule a call via Calendly or send a call request directly to Development Venture's co-founders." />
   <meta property="og:title" content="Book a Call — Development Venture" />
-  <meta property="og:description" content="Connect directly with Beverly Goll-Yekeson and Samuel Osei-Amponsah regarding mentoring, school projects, employer pilots, or funding." />
+  <meta property="og:description" content="Connect directly with Beverly Goll-Yekeson and Samuel Osei-Amponsah regarding university partnerships, green-jobs mentoring, corporate pilots, or funding." />
   <meta property="og:image" content="https://samueloseii.github.io/development-venture/assets/images/og-image.png" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="assets/css/site.css" />
@@ -25,7 +25,6 @@
         <li><a href="our-work.html">Our Work</a></li>
         <li><a href="impact.html">Impact</a></li>
         <li><a href="team.html">Team</a></li>
-        <li><a href="partners.html">Partners</a></li>
         <li><a href="book.html" class="nav-cta" aria-current="page">Book a Call</a></li>
       </ul>
     </nav>
@@ -39,16 +38,29 @@
   <a href="our-work.html">Our Work</a>
   <a href="impact.html">Impact</a>
   <a href="team.html">Team</a>
-  <a href="partners.html">Partners</a>
   <a href="book.html" class="btn-primary">Book a Call</a>
 </nav>
 
 <main id="main">
   <section class="page-masthead">
     <div class="wrap">
-      <p class="page-kicker">Contact &amp; Scheduling</p>
-      <h1 id="bookHeading">Request a call with our team.</h1>
-      <p class="lead" id="bookSub">Tell us what you'd like to discuss—school or university projects, mentoring, employer pilots, or funding—and our co-founders will reply directly with confirmed meeting details.</p>
+      <p class="page-kicker">Book a Call</p>
+      <h1 id="bookHeading">Connect with our team.</h1>
+      <p class="lead" id="bookSub">Partner with us on university entrepreneurship labs, green-jobs mentoring, corporate collaborations, or startup funding in Ghana and Liberia.</p>
+    </div>
+  </section>
+
+  <!-- LIVE CALENDLY INLINE EMBED (AUTOMATICALLY APPEARS AS SOON AS CALENDLY URL IS SET IN ADMIN) -->
+  <section class="section section-white" id="calendlySection" style="display:none;padding-bottom:24px;">
+    <div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px;">
+        <div>
+          <p class="sec-kicker">Live Calendly Scheduling</p>
+          <h2 style="font-size:28px;font-weight:800;letter-spacing:-0.025em;">Pick a confirmed time in your local timezone</h2>
+        </div>
+        <a id="liveBookingBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline-dark">Open Calendly in new tab &rarr;</a>
+      </div>
+      <iframe id="calendlyIframe" class="calendly-frame" title="Schedule a call with Development Venture"></iframe>
     </div>
   </section>
 
@@ -65,74 +77,65 @@
             <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:6px;">Email</div>
             <p style="margin-bottom:18px;"><a href="mailto:hello@developmentventure.org" id="directEmail" style="font-size:17px;font-weight:700;color:var(--accent);text-decoration:none;">hello@developmentventure.org</a></p>
             <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:6px;">Locations</div>
-            <p style="font-size:15px;color:var(--body);margin-bottom:18px;" id="directLoc">Active mentoring &amp; planning in Ghana and Liberia &middot; Coordinating from Durham, NC</p>
+            <p style="font-size:15px;color:var(--body);margin-bottom:18px;" id="directLoc">Active mentoring &amp; university planning in Ghana and Liberia &middot; Coordinating from Durham, NC</p>
             <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:6px;">Your detected timezone</div>
             <p style="font-size:15px;font-weight:700;color:var(--ink);" id="visitorTz">Detecting...</p>
           </div>
 
-          <p style="font-size:13.5px;color:var(--muted);line-height:1.6;">
-            <strong>Scheduling transparency:</strong> Until our team's live Calendly/Cal.com calendar is connected, we use this Request a Call form rather than generating an unconfirmed calendar invite. Once you submit, we confirm the time and send a real calendar invitation with a meeting link.
+          <p id="calendlyHint" style="font-size:13.5px;color:var(--muted);line-height:1.6;">
+            <strong>Calendly ready:</strong> Paste your Calendly link in the <a href="admin.html" style="color:var(--accent);font-weight:600;">Admin Portal</a> at any time to embed live slot booking right on this page. Until then, requests below go straight to our team for confirmed calendar invites.
           </p>
         </div>
 
-        <!-- RIGHT: LIVE CALENDAR (IF CONNECTED) OR VERIFIED REQUEST A CALL FORM -->
-        <div>
-          <div id="liveCalendarPanel" style="display:none;" class="clean-panel">
-            <p class="sec-kicker">Live calendar connected</p>
-            <h3 style="font-size:26px;font-weight:800;margin-bottom:10px;">Book a confirmed time slot</h3>
-            <p style="margin-bottom:22px;">Pick an open slot in your local timezone. Booking reserves the slot automatically, sends confirmation with meeting details, and includes reschedule and cancellation links.</p>
-            <a id="liveBookingBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" style="width:100%;">Open live scheduling calendar &rarr;</a>
-          </div>
+        <!-- RIGHT: VERIFIED REQUEST A CALL FORM -->
+        <div class="clean-panel">
+          <p class="sec-kicker">Direct request</p>
+          <h3 style="font-size:24px;font-weight:800;margin-bottom:8px;">Request a call</h3>
+          <p style="font-size:14.5px;color:var(--body);margin-bottom:24px;">Share your preferred times in your local timezone. A call is confirmed once our team replies with a calendar invitation and meeting link.</p>
 
-          <div id="requestCallPanel" class="clean-panel">
-            <p class="sec-kicker">Direct email confirmation</p>
-            <h3 style="font-size:24px;font-weight:800;margin-bottom:8px;">Request a call</h3>
-            <p style="font-size:14.5px;color:var(--body);margin-bottom:24px;">Submitting this request sends your preferred windows to our team. A call is confirmed only once you receive our reply with a calendar invitation.</p>
-
-            <form id="callRequestForm" name="call-request" method="POST" data-netlify="true">
-              <input type="hidden" name="form-name" value="call-request" />
+          <form id="callRequestForm" name="call-request" method="POST" data-netlify="true">
+            <input type="hidden" name="form-name" value="call-request" />
+            <div class="form-group">
+              <label for="reqTopic">Topic</label>
+              <select id="reqTopic" name="topic" required>
+                <option value="University entrepreneurship &amp; energy-transition partnership">University entrepreneurship &amp; energy-transition partnership</option>
+                <option value="Corporate or private-sector partnership">Corporate or private-sector partnership</option>
+                <option value="Green career mentoring (student or mentor)">Green career mentoring (student or mentor)</option>
+                <option value="Startup support or institutional funding">Startup support or institutional funding</option>
+              </select>
+            </div>
+            <div class="form-row">
               <div class="form-group">
-                <label for="reqTopic">Topic</label>
-                <select id="reqTopic" name="topic" required>
-                  <option value="School or university project partnership">School or university project partnership</option>
-                  <option value="Green career mentoring (student or mentor)">Green career mentoring (student or mentor)</option>
-                  <option value="Employer pilot or technical hiring">Employer pilot or technical hiring</option>
-                  <option value="Funding or institutional inquiry">Funding or institutional inquiry</option>
-                </select>
-              </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="reqName">Full Name</label>
-                  <input type="text" id="reqName" name="name" required placeholder="Your name" />
-                </div>
-                <div class="form-group">
-                  <label for="reqOrg">Organization / School</label>
-                  <input type="text" id="reqOrg" name="organization" placeholder="Optional" />
-                </div>
-              </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="reqEmail">Email Address</label>
-                  <input type="email" id="reqEmail" name="email" required placeholder="you@organization.org" />
-                </div>
-                <div class="form-group">
-                  <label for="reqTz">Your Timezone</label>
-                  <input type="text" id="reqTz" name="timezone" required />
-                </div>
+                <label for="reqName">Full Name</label>
+                <input type="text" id="reqName" name="name" required placeholder="Your name" />
               </div>
               <div class="form-group">
-                <label for="reqTimes">Preferred Days &amp; Times (in your local time)</label>
-                <input type="text" id="reqTimes" name="preferredTimes" required placeholder="e.g., Tue or Thu between 10:00 and 14:00" />
+                <label for="reqOrg">Organization / University</label>
+                <input type="text" id="reqOrg" name="organization" placeholder="Optional" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="reqEmail">Email Address</label>
+                <input type="email" id="reqEmail" name="email" required placeholder="you@organization.org" />
               </div>
               <div class="form-group">
-                <label for="reqNotes">Short Note</label>
-                <textarea id="reqNotes" name="notes" rows="3" placeholder="Briefly share what you'd like to discuss..."></textarea>
+                <label for="reqTz">Your Timezone</label>
+                <input type="text" id="reqTz" name="timezone" required />
               </div>
-              <button type="submit" class="btn-primary" style="width:100%;">Send Call Request</button>
-            </form>
+            </div>
+            <div class="form-group">
+              <label for="reqTimes">Preferred Days &amp; Times (in your local time)</label>
+              <input type="text" id="reqTimes" name="preferredTimes" required placeholder="e.g., Tue or Thu between 10:00 and 14:00" />
+            </div>
+            <div class="form-group">
+              <label for="reqNotes">Short Note</label>
+              <textarea id="reqNotes" name="notes" rows="3" placeholder="Briefly share what you'd like to discuss..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%;">Send Call Request</button>
+          </form>
 
-            <div id="reqSuccess" class="notice-box" style="display:none;margin-top:20px;" role="status" aria-live="polite"></div>
-          </div>
+          <div id="reqSuccess" class="notice-box" style="display:none;margin-top:20px;" role="status" aria-live="polite"></div>
         </div>
       </div>
     </div>
@@ -144,7 +147,7 @@
     <div class="footer-grid">
       <div>
         <div class="footer-brand">Development Venture</div>
-        <p style="font-size:14.5px;line-height:1.7;max-width:340px;">Mentoring young people in green careers and developing practical community projects in Ghana and Liberia.</p>
+        <p style="font-size:14.5px;line-height:1.7;max-width:340px;">Mentoring young people for green jobs, energy-transition careers, and student-led ventures in Ghana and Liberia.</p>
       </div>
       <div>
         <div class="footer-col-title">Navigation</div>
@@ -152,7 +155,6 @@
           <li><a href="our-work.html">Our Work</a></li>
           <li><a href="impact.html">Impact</a></li>
           <li><a href="team.html">Team</a></li>
-          <li><a href="partners.html">Partners</a></li>
           <li><a href="book.html">Book a Call</a></li>
         </ul>
       </div>
@@ -160,14 +162,14 @@
         <div class="footer-col-title">Contact</div>
         <ul class="footer-links">
           <li><a href="mailto:hello@developmentventure.org">hello@developmentventure.org</a></li>
-          <li><a href="book.html">Request a call</a></li>
-          <li><a href="admin.html">Team Portal</a></li>
+          <li><a href="book.html">Schedule via Calendly / Request a call</a></li>
+          <li><a href="admin.html">Team Portal (Admin)</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Development Venture. Ghana &amp; Liberia.</span>
-      <span>Active mentoring &amp; planning in Ghana and Liberia</span>
+      <span>Active mentoring &amp; university planning in Ghana and Liberia</span>
     </div>
   </div>
 </footer>
@@ -192,10 +194,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   if (bookingUrl) {
     document.getElementById('bookHeading').textContent = 'Book a call with our team.';
-    document.getElementById('bookSub').textContent = 'Choose a live time slot in your local timezone. You will receive an immediate calendar confirmation with meeting details and reschedule/cancel links.';
-    document.getElementById('liveCalendarPanel').style.display = 'block';
+    document.getElementById('bookSub').textContent = 'Select a live slot below in your local timezone—booking reserves your time immediately and sends calendar confirmation with reschedule and cancel links.';
+    document.getElementById('calendlySection').style.display = 'block';
     document.getElementById('liveBookingBtn').href = bookingUrl;
-    document.getElementById('requestCallPanel').style.marginTop = '24px';
+    const sep = bookingUrl.includes('?') ? '&' : '?';
+    document.getElementById('calendlyIframe').src = bookingUrl + sep + 'hide_gdpr_banner=1';
+    document.getElementById('calendlyHint').style.display = 'none';
   }
 
   document.getElementById('callRequestForm').addEventListener('submit', (e) => {
