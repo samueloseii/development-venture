@@ -83,7 +83,7 @@
           </div>
 
           <p id="calendlyHint" style="font-size:13.5px;color:var(--muted);line-height:1.6;">
-            <strong>Calendly ready:</strong> Paste your Calendly link in the <a href="admin.html" style="color:var(--accent);font-weight:600;">Admin Portal</a> at any time to embed live slot booking right on this page. Until then, requests below go straight to our team for confirmed calendar invites.
+            <strong>Direct scheduling:</strong> Submit your preferred windows in your local timezone and our co-founders will reply with a confirmed calendar invitation and video link.
           </p>
         </div>
 
@@ -191,6 +191,18 @@ document.addEventListener('DOMContentLoaded', async () => {
   const detectedTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'GMT';
   document.getElementById('visitorTz').textContent = detectedTz;
   document.getElementById('reqTz').value = detectedTz;
+
+  // Pre-select topic when arriving from Partner & Capital Pathways
+  const topicParam = new URLSearchParams(window.location.search).get('topic');
+  const topicMap = {
+    university: 'University entrepreneurship & energy-transition partnership',
+    employer: 'Corporate or private-sector partnership',
+    mentor: 'Green career mentoring (student or mentor)',
+    funder: 'Startup support or institutional funding'
+  };
+  if (topicParam && topicMap[topicParam]) {
+    document.getElementById('reqTopic').value = topicMap[topicParam];
+  }
 
   if (bookingUrl) {
     document.getElementById('bookHeading').textContent = 'Book a call with our team.';

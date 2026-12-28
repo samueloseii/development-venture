@@ -136,8 +136,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     <button type="button" class="tcard" data-person-idx="${idx}">
       <div class="tphoto-wrap">
         ${p.photo
-          ? `<img class="tphoto" src="${esc(p.photo)}" alt="${esc(p.name)}" onerror="const w=this.parentNode;this.remove();w.innerHTML='<div class=&quot;tphoto-monogram&quot;><div class=&quot;tphoto-monogram-circle&quot;>${esc(p.initials || '')}</div><span>Add headshot in Admin Portal</span></div>';" />`
-          : `<div class="tphoto-monogram"><div class="tphoto-monogram-circle">${esc(p.initials || '')}</div><span>Add headshot in Admin Portal</span></div>`}
+          ? `<img class="tphoto" src="${esc(p.photo)}" alt="${esc(p.name)}" onerror="const w=this.parentNode;this.remove();w.innerHTML='<div class=&quot;tphoto-monogram&quot;><div class=&quot;tphoto-monogram-circle&quot;>${esc(p.initials || '')}</div></div>';" />`
+          : `<div class="tphoto-monogram"><div class="tphoto-monogram-circle">${esc(p.initials || '')}</div></div>`}
       </div>
       <div class="tinfo">
         <div class="tname">${esc(p.name)}</div>
