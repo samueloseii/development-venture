@@ -104,14 +104,5 @@
   ],
   "partners": {
     "formalPartners": []
-  },
-  "videos": [
-    {
-      "id": "wb-jobs-2030",
-      "source": "World Bank · Independent Context",
-      "title": "Creating Jobs for Young People",
-      "purpose": "World Bank President Ajay Banga on the 1.2 billion young people reaching working age in developing economies and why private-sector job creation is urgent.",
-      "youtubeUrl": "https://www.youtube.com/live/6xH1HkdAay0"
-    }
-  ]
+  }
 }

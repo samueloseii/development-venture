@@ -75,17 +75,7 @@
     </div>
   </section>
 
-  <!-- 4. GLOBAL CONTEXT VIDEOS (EMBEDDED WORLD BANK / ILO & ORIGINAL DV CLIPS) -->
-  <section class="section section-canvas" id="videos" style="padding:80px 0;display:none;">
-    <div class="wrap">
-      <p class="sec-kicker">Why This Matters</p>
-      <h2 class="sec-title">Global Context &amp; Briefings</h2>
-      <p class="sec-intro" style="margin-bottom:32px;">Independent briefings from global development institutions alongside Development Venture updates.</p>
-      <div class="grid-2" id="videosGrid" style="gap:28px;"></div>
-    </div>
-  </section>
-
-  <!-- 5. MISSION & 2035 VISION -->
+  <!-- 4. MISSION & 2035 VISION -->
   <section class="section section-deep" style="padding:84px 0;">
     <div class="wrap">
       <div class="grid-2" style="gap:48px;">
@@ -197,32 +187,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         </div>
         <a href="book.html" class="btn-outline-dark" style="padding:11px 20px;font-size:14px;">Request a briefing &rarr;</a>
       </div>`;
-  }
-
-  const toEmbedUrl = (raw) => {
-    if (!raw) return '';
-    const m = raw.match(/(?:youtube\.com\/(?:watch\?v=|live\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
-    return m ? `https://www.youtube.com/embed/${m[1]}` : raw;
-  };
-  const videos = data.videos || [];
-  if (videos.length > 0) {
-    document.getElementById('videos').style.display = 'block';
-    const vg = document.getElementById('videosGrid');
-    if (videos.length === 1) vg.style.gridTemplateColumns = 'minmax(0, 820px)';
-    vg.innerHTML = videos.map(v => `
-      <article class="work-card">
-        <div style="position:relative;width:100%;aspect-ratio:16/9;background:#142d22;">
-          <iframe src="${esc(toEmbedUrl(v.youtubeUrl))}" title="${esc(v.title)}" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-        </div>
-        <div class="work-card-body">
-          <div class="work-card-meta">
-            <span class="status-dot"></span>
-            <span class="status-text">${esc(v.source || 'Video')}</span>
-          </div>
-          <h3>${esc(v.title)}</h3>
-          ${v.purpose ? `<p>${esc(v.purpose)}</p>` : ''}
-        </div>
-      </article>`).join('');
   }
 });
 </script>

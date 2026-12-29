@@ -149,25 +149,6 @@ button, input, select, textarea { font-family: inherit; }
           <div class="list" id="workList"></div>
         </section>
       </div>
-
-      <div class="grid-2">
-        <section class="panel">
-          <h2>Add Video (YouTube Embed)</h2>
-          <p class="sub">Paste any YouTube link (World Bank, ILO, or original Development Venture clips) to embed on Our Work.</p>
-          <form id="videoForm">
-            <div class="field"><label for="vTitle">Video Title</label><input type="text" id="vTitle" placeholder="e.g., What Is a Green Job?" required></div>
-            <div class="field"><label for="vSource">Source / Label</label><input type="text" id="vSource" placeholder="e.g., World Bank · Independent Context" required></div>
-            <div class="field"><label for="vUrl">YouTube URL</label><input type="url" id="vUrl" placeholder="https://www.youtube.com/watch?v=..." required></div>
-            <div class="field"><label for="vPurpose">One-sentence description</label><textarea id="vPurpose"></textarea></div>
-            <button type="submit" class="btn primary">Add Video</button>
-          </form>
-        </section>
-
-        <section class="panel">
-          <h2>Embedded Videos (<span id="vCount">0</span>)</h2>
-          <div class="list" id="videosList"></div>
-        </section>
-      </div>
     </div>
 
     <!-- TAB 2: IMPACT METRICS & PDF REPORTS -->
@@ -366,20 +347,6 @@ function syncUI() {
     DATA.workUpdates.splice(Number(b.dataset.delWork), 1); saveLocal(); syncUI(); showToast('Project removed');
   }));
 
-  // Videos
-  const vList = document.getElementById('videosList');
-  const vids = DATA.videos || [];
-  document.getElementById('vCount').textContent = vids.length;
-  vList.innerHTML = vids.map((v, i) => `
-    <div class="item">
-      <div><div class="item-title">${v.title}</div><div class="item-meta">${v.source || ''}</div></div>
-      <button type="button" class="btn danger" data-del-vid="${i}">Delete</button>
-    </div>
-  `).join('');
-  vList.querySelectorAll('[data-del-vid]').forEach(b => b.addEventListener('click', () => {
-    DATA.videos.splice(Number(b.dataset.delVid), 1); saveLocal(); syncUI(); showToast('Video removed');
-  }));
-
   // Impact Metrics
   const mList = document.getElementById('metricsList');
   const metrics = DATA.impact?.metrics || [];
@@ -457,19 +424,6 @@ document.getElementById('workForm').addEventListener('submit', e => {
     summary: document.getElementById('wSummary').value.trim()
   });
   saveLocal(); syncUI(); e.target.reset(); showToast('Project added');
-});
-
-document.getElementById('videoForm').addEventListener('submit', e => {
-  e.preventDefault();
-  DATA.videos = DATA.videos || [];
-  DATA.videos.push({
-    id: 'vid-' + Date.now(),
-    title: document.getElementById('vTitle').value.trim(),
-    source: document.getElementById('vSource').value.trim(),
-    youtubeUrl: document.getElementById('vUrl').value.trim(),
-    purpose: document.getElementById('vPurpose').value.trim()
-  });
-  saveLocal(); syncUI(); e.target.reset(); showToast('Video added');
 });
 
 document.getElementById('metricForm').addEventListener('submit', e => {
