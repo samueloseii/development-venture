@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Team &amp; Mentors — Development Venture</title>
-  <meta name="description" content="Meet the founders and practitioner mentors of Development Venture across Ghana and Liberia." />
-  <meta property="og:title" content="Team &amp; Mentors — Development Venture" />
+  <title>Team | Development Venture</title>
+  <meta name="description" content="Meet the leadership, advisors, and practitioner mentors of Development Venture across Ghana and Liberia." />
+  <meta property="og:title" content="Team | Development Venture" />
   <meta property="og:description" content="Click any team member to view their portrait, Development Venture role, and full background." />
   <meta property="og:image" content="https://samueloseii.github.io/development-venture/assets/images/og-image.png" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -23,7 +23,6 @@
     <nav aria-label="Primary navigation">
       <ul class="nav-links">
         <li><a href="our-work.html">Our Work</a></li>
-        <li><a href="impact.html">Impact</a></li>
         <li><a href="team.html" aria-current="page">Team</a></li>
         <li><a href="book.html" class="nav-cta">Book a Call</a></li>
       </ul>
@@ -36,7 +35,6 @@
 
 <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
   <a href="our-work.html">Our Work</a>
-  <a href="impact.html">Impact</a>
   <a href="team.html">Team</a>
   <a href="book.html" class="btn-primary">Book a Call</a>
 </nav>
@@ -52,11 +50,11 @@
 
   <section class="section section-white">
     <div class="wrap">
-      <p class="sec-kicker">Founding leadership</p>
+      <p class="sec-kicker">Leadership &amp; Advisors</p>
       <div class="team-grid" id="foundersGrid" style="margin-top:20px;"></div>
 
       <div id="mentorsBlock" style="display:none;margin-top:76px;">
-        <p class="sec-kicker">Practitioner mentors &amp; advisors</p>
+        <p class="sec-kicker">Practitioner Mentors</p>
         <div class="team-grid" id="mentorsGrid" style="margin-top:20px;"></div>
       </div>
 
@@ -107,7 +105,7 @@
         <div class="footer-col-title">Navigation</div>
         <ul class="footer-links">
           <li><a href="our-work.html">Our Work</a></li>
-          <li><a href="impact.html">Impact</a></li>
+          <li><a href="our-work.html#reports">Impact Reports</a></li>
           <li><a href="team.html">Team</a></li>
           <li><a href="book.html">Book a Call</a></li>
         </ul>
@@ -122,7 +120,7 @@
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Development Venture. Ghana &amp; Liberia.</span>
-      <span>Active mentoring &amp; university planning in Ghana and Liberia</span>
+      <span>Ghana &amp; Liberia</span>
     </div>
   </div>
 </footer>
@@ -150,8 +148,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       <div class="tbar"><span>View Full Profile</span><span>&rarr;</span></div>
     </button>`;
 
-  const founders = people.map((p, i) => ({ p, i })).filter(x => x.p.category === 'founder');
-  const mentors = people.map((p, i) => ({ p, i })).filter(x => x.p.category !== 'founder');
+  const founders = people.map((p, i) => ({ p, i })).filter(x => x.p.category === 'founder' || x.p.category === 'advisor');
+  const mentors = people.map((p, i) => ({ p, i })).filter(x => x.p.category !== 'founder' && x.p.category !== 'advisor');
 
   document.getElementById('foundersGrid').innerHTML = founders.map(x => renderCard(x.p, x.i)).join('');
   if (mentors.length > 0) {

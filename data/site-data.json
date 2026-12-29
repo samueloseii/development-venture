@@ -5,184 +5,104 @@
     "locationLine": "Ghana and Liberia · Coordinating from Durham, NC"
   },
   "narrative": {
-    "mission": "We partner with universities, clean-energy practitioners, and employers in Ghana and Liberia to prepare young people for green careers and back student-led climate ventures.",
-    "vision": "A West African green economy led by its own graduates by 2035, where local engineers and founders build clean-energy infrastructure and attract global capital.",
-    "thesis": "Billions are moving into Africa's energy transition, and 60% of the 3.3 million new green jobs projected by 2030 require university or specialized credentials. We bridge the gap between campus education and real clean-energy execution."
+    "mission": "Equipping young people in Ghana and Liberia for green jobs and climate ventures.",
+    "vision": "A youth-led West African green economy backed by global partners by 2035."
   },
   "mentoringExample": {
     "status": "Projects",
     "title": "Green Career & Venture Mentoring",
     "location": "Ghana & Liberia",
-    "date": "2025–2026",
-    "caption": "Our co-founders work directly with university students and recent graduates in Ghana and Liberia, guiding them from academic theory into practical careers across clean energy, environmental management, and climate entrepreneurship.",
-    "nextStepTitle": "Campus Energy Labs & Venture Studio",
-    "nextStepText": "Alongside direct mentoring, we are co-designing university project labs where student teams build real solutions in solar energy, mini-grid monitoring, waste recovery, and resource efficiency, advancing strong teams toward employers and early-stage funding.",
+    "date": "2025-2026",
+    "caption": "Direct practitioner mentoring guiding university students and recent graduates in Ghana and Liberia into clean-energy careers and local climate ventures.",
     "image": "assets/images/campus-mentoring.jpg",
-    "imageAlt": "Practitioner mentoring session with university students",
-    "photoNote": ""
+    "imageAlt": "Practitioner mentoring session with university students"
   },
   "workUpdates": [
     {
       "id": "work-1",
-      "status": "Active",
+      "status": "Project",
       "title": "Green Career & Venture Mentoring",
       "location": "Ghana & Liberia",
-      "date": "2025–2026",
-      "summary": "Direct one-on-one mentoring for university students and early-career graduates moving into clean energy, environmental management, and green entrepreneurship.",
+      "date": "2025-2026",
+      "summary": "One-on-one mentoring for university students and early-career graduates moving into clean energy, environmental management, and climate entrepreneurship.",
       "caption": "Ghana & Liberia",
       "image": "assets/images/campus-mentoring.jpg"
     },
     {
       "id": "work-2",
-      "status": "Active",
+      "status": "Project",
       "title": "University Energy-Transition Labs",
       "location": "Ghana & Liberia",
       "date": "2026",
-      "summary": "Co-designing hands-on campus project labs with engineering and environmental faculties so students work on real solar, recycling, and infrastructure challenges.",
-      "caption": "Campus partnerships in development",
+      "summary": "Hands-on campus project labs with engineering and environmental faculties focused on solar energy, waste recovery, and local infrastructure.",
+      "caption": "Ghana & Liberia",
       "image": "assets/images/solar-field.jpg"
     },
     {
       "id": "work-3",
-      "status": "Active",
+      "status": "Project",
       "title": "DV Venture Studio & Employer Pipelines",
       "location": "Ghana & Liberia",
       "date": "2026",
-      "summary": "Supporting top student teams from prototype validation to early-stage venture readiness while connecting job-ready graduates with clean-energy employers.",
-      "caption": "Clean-energy employer & venture ecosystem",
+      "summary": "Backing student teams from prototype validation to early-stage venture readiness while connecting job-ready graduates with clean-energy employers.",
+      "caption": "Ghana & Liberia",
       "image": "assets/images/engineer-poster.jpg"
     }
   ],
   "impact": {
-    "done": [
+    "metrics": [
       {
-        "title": "Direct Student & Graduate Mentoring",
-        "detail": "Ongoing career and venture mentoring with university students and early-career professionals across Ghana and Liberia, led by co-founders Beverly Goll-Yekeson and Samuel Osei-Amponsah.",
-        "date": "2025–2026"
+        "value": "0",
+        "label": "Youth Supported",
+        "note": "Students & graduates mentored across Ghana and Liberia"
       },
       {
-        "title": "University & Industry Scoping",
-        "detail": "Partnership design underway with university leaders, clean-energy practitioners, and private-sector employers across Ghana and Liberia ahead of our inaugural campus cohort.",
-        "date": "2026"
-      }
-    ],
-    "youthTargets": [
-      {
-        "label": "Students & Graduates Reached",
-        "target": "Cohort 1 Baseline",
-        "timeframe": "Tracked per campus cohort",
-        "definition": "Young people participating in structured mentoring, energy-transition workshops, or university project labs."
+        "value": "0",
+        "label": "Ventures Supported",
+        "note": "Student climate prototypes & early-stage startups"
       },
       {
-        "label": "Program Completion & Placement",
-        "target": "90-Day Verification",
-        "timeframe": "Audited at graduation and 90 days",
-        "definition": "Graduates who complete required lab milestones and step into a verified paid role, apprenticeship, or venture track."
-      }
-    ],
-    "ventureTargets": [
-      {
-        "label": "Field-Tested Student Prototypes",
-        "target": "Per Lab Cycle",
-        "timeframe": "Evaluated with local users & employers",
-        "definition": "Practical clean-energy, circular-waste, or resource solutions built by student teams and tested in real community settings."
+        "value": "2",
+        "label": "Launch Countries",
+        "note": "Ghana and Liberia"
       },
       {
-        "label": "Operating Climate Ventures",
-        "target": "90-Day & 12-Month Tracking",
-        "timeframe": "Post-studio follow-up",
-        "definition": "Student or alumni ventures formally registered or delivering a paid product or service for at least 90 consecutive days."
+        "value": "3",
+        "label": "Core Programs",
+        "note": "Mentoring, Campus Labs & Venture Studio"
       }
     ],
     "reports": []
   },
-  "insights": [
-    {
-      "id": "brief-green-skills-gap",
-      "category": "Workforce Research",
-      "date": "2026",
-      "readTime": "4 min read",
-      "title": "The Green Skills Bottleneck in West Africa's Energy Transition",
-      "summary": "60% of Africa's projected 3.3 million new direct green jobs by 2030 require university or specialized credentials, yet campus curricula remain disconnected from clean-energy employers.",
-      "sources": "FSD Africa, Shortlist & BCG (2024); World Bank Education Blog (2024); AfDB & IFC",
-      "paragraphs": [
-        "Across Africa, capital for clean energy and climate resilience is accelerating, yet human capital remains the most underfunded bottleneck in the transition. A 2024 study by FSD Africa, Shortlist, and Boston Consulting Group (Forecasting Green Jobs in Africa) projects up to 3.3 million new direct green jobs across the continent by 2030, led by renewable energy and solar deployment.",
-        "Crucially, 60% of these roles are skilled or white-collar: 10% require university degrees, 30% require specialized technical certification, and 20% are operations and management roles. Globally, the World Bank Education Blog (June 2024) estimates that the green transition could create 8.4 million jobs for young people by 2030, emphasizing that classroom theory must be paired with mentoring, apprenticeships, and placement.",
-        "At the same time, the African Development Bank reports that up to 12 million young Africans enter the workforce each year while only 3 million formal jobs are created, and the IFC notes that SMEs generate up to 80% of employment. Development Venture addresses both sides: aligning university talent with active clean-energy employers (DV Talent) while backing entrepreneurial teams to build local climate ventures (DV Venture Studio)."
-      ]
-    },
-    {
-      "id": "brief-ghana-liberia-corridor",
-      "category": "Regional Strategy",
-      "date": "2026",
-      "readTime": "4 min read",
-      "title": "Why Ghana and Liberia Are a High-Leverage Clean-Energy Corridor",
-      "summary": "From Ghana's $550B Energy Transition Plan to Liberia's $45M World Bank DARES solar rollout, multi-year public and private pipelines are creating real local technical demand.",
-      "sources": "Government of Ghana & SEforALL (ETIP); World Bank Regional DARES P507938 (2026); World Bank Ghana FY2026 approvals",
-      "paragraphs": [
-        "Development Venture begins in Ghana and Liberia because our founders hold deep institutional roots in both markets at a defining moment for West African energy infrastructure.",
-        "In Ghana, the Government of Ghana and Sustainable Energy for All (SEforALL) launched the Ghana Energy Transition and Investment Plan (ETIP), charting a path to Net Zero by 2060 representing a $550 billion capital investment opportunity and an estimated 400,000 net new jobs. In parallel, major 2026 World Bank financing commitments in Ghana, including $500M for rural roads and market access and $300M for secondary education and technical skills (STARR-J), signal sustained demand for practical engineering talent.",
-        "In Liberia, the World Bank approved Regional DARES (P507938) in June 2026, including a $45M Liberia allocation (within $200M Phase 1) to expand private-sector distributed renewable energy targeting 165,000 households, 16,500 businesses, and 4,440 productive-use connections under Mission 300. Delivering and maintaining those solar systems and mini-grids requires trained local engineers and service entrepreneurs. All public programs above are cited strictly as independent sector context."
-      ]
-    },
-    {
-      "id": "brief-climate-venture-gap",
-      "category": "Venture Building",
-      "date": "2026",
-      "readTime": "3 min read",
-      "title": "Closing Africa's Campus-to-Company Climate Venture Gap",
-      "summary": "African ClimateTech funding surpassed $1.5B in 2025, yet roughly 76% went to just three countries. University-embedded venture labs can unlock investable founders in Ghana and Liberia.",
-      "sources": "FSD Africa State of ClimateTech in Africa 2.0 (2026); Catalist SSA Climate Tech Report",
-      "paragraphs": [
-        "According to FSD Africa's State of ClimateTech in Africa 2.0 (July 2026), disclosed ClimateTech funding in Africa grew from $206 million across 28 companies in 2016 to more than $1.5 billion across 223 companies in 2025, accounting for nearly 40% of all disclosed venture capital on the continent.",
-        "Yet headline figures mask sharp geographic concentration: Kenya, Nigeria, and South Africa absorb roughly 76% of total funding volume. Outside those hubs, early-stage builders in Ghana and Liberia face a steep prototype-to-pilot gap, needing practical mentorship, customer validation, and catalytic early support before institutional funds can invest.",
-        "By embedding DV Venture Studio alongside university engineering and environmental departments, Development Venture turns student prototypes in solar maintenance, cold-chain energy, waste recovery, and resource efficiency into customer-validated local businesses."
-      ]
-    }
-  ],
   "people": [
     {
       "id": "beverly",
       "category": "founder",
       "name": "Beverly Goll-Yekeson",
-      "role": "Co-Founder & Principal Advisor",
+      "role": "Founder & Principal Advisor",
       "location": "Liberia & United States",
       "initials": "BG",
       "photo": "assets/images/beverly.jpg",
       "snippet": "Leads Development Venture's mentoring model, Liberia university and institutional partnerships, and youth leadership strategy.",
-      "dvWork": "Co-leads Development Venture's mentoring model, Liberia partnerships, and youth leadership curriculum, connecting students with green-economy mentors and institutional opportunities.",
+      "dvWork": "Leads Development Venture's mentoring model, Liberia partnerships, and youth leadership curriculum, connecting students with green-economy mentors and institutional opportunities.",
       "priorExperience": "Prior to and alongside Development Venture, Beverly co-founded Recover to Restore (R2R) Sustainable Development Solutions and launched the Liberia Young Professionals Leadership Training program. Born and raised in Liberia and educated at KNUST in Ghana, she holds a Master of Environmental Management (MEM) from Duke University and brings over 15 years of experience in environmental sustainability and youth capacity building.",
       "tags": ["Environmental Management", "Liberia Partnerships", "Youth Leadership", "Duke MEM"]
     },
     {
       "id": "samuel",
-      "category": "founder",
+      "category": "advisor",
       "name": "Samuel Osei-Amponsah",
-      "role": "Co-Founder & Director, Clean Energy & Workforce Systems",
+      "role": "Advisor, Clean Energy & Workforce Systems",
       "location": "Ghana & United States",
       "initials": "SO",
-      "photo": "assets/images/samuel.jpg",
-      "snippet": "Leads Development Venture's Ghana university partnerships, energy-transition mentoring, and clean-energy employer outreach.",
-      "dvWork": "Co-leads Development Venture's Ghana university project scoping, technical mentoring, and clean-energy employer and venture-ecosystem outreach.",
-      "priorExperience": "Prior to and alongside Development Venture, Samuel founded Ecoclime Africa, served as an SDSN Youth Local Pathways Fellow, and worked on rural mini-grid monitoring with Green Empowerment and international infrastructure projects with Duke Engineers for International Development. He studies Electrical & Computer Engineering at Duke University.",
-      "tags": ["Clean Energy & Mini-Grids", "Ghana Partnerships", "Climate Ventures", "Duke ECE"]
+      "photo": "assets/images/samuel-osei-amponsah.jpg",
+      "snippet": "Advises on clean energy, workforce systems, Ghana university partnerships, and employer outreach.",
+      "dvWork": "Advises Development Venture on clean energy systems, workforce pipelines, Ghana university partnerships, and technical mentoring.",
+      "priorExperience": "Alongside Development Venture, Samuel founded Ecoclime Africa, served as an SDSN Youth Local Pathways Fellow, and worked on rural mini-grid monitoring with Green Empowerment and international infrastructure projects with Duke Engineers for International Development. He studies Electrical & Computer Engineering at Duke University.",
+      "tags": ["Clean Energy", "Workforce Systems", "Ghana Partnerships", "Duke ECE"]
     }
   ],
   "partners": {
-    "formalPartners": [],
-    "distinctions": [
-      {
-        "label": "Formal Partners",
-        "description": "Schools, universities, employers, or institutions with a signed agreement and written permission to display their logo."
-      },
-      {
-        "label": "Practitioner Mentors",
-        "description": "Individual engineers, environmental managers, and founders contributing mentoring hours in a personal capacity."
-      },
-      {
-        "label": "Prospective Collaborators",
-        "description": "Organizations currently in scoping conversations. Their logos are never displayed prior to formal sign-off."
-      }
-    ]
+    "formalPartners": []
   }
 }

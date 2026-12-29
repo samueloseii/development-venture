@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Portal — Development Venture</title>
+<title>Admin Portal | Development Venture</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -112,8 +112,8 @@ button, input, select, textarea { font-family: inherit; }
   </header>
 
   <div class="tabs-bar">
-    <button type="button" class="tab-btn active" data-tab="work">Work Updates</button>
-    <button type="button" class="tab-btn" data-tab="reports">Reports &amp; Targets</button>
+    <button type="button" class="tab-btn active" data-tab="work">Projects</button>
+    <button type="button" class="tab-btn" data-tab="reports">Impact Metrics &amp; PDF Reports</button>
     <button type="button" class="tab-btn" data-tab="team">Team &amp; Mentors</button>
     <button type="button" class="tab-btn" data-tab="partners">Formal Partners</button>
     <button type="button" class="tab-btn" data-tab="settings">Mission, Booking &amp; GitHub</button>
@@ -151,12 +151,26 @@ button, input, select, textarea { font-family: inherit; }
       </div>
     </div>
 
-    <!-- TAB 2: REPORTS & TARGETS -->
+    <!-- TAB 2: IMPACT METRICS & PDF REPORTS -->
     <div class="tab-pane" id="tab-reports">
+      <section class="panel">
+        <h2>Homepage &amp; Our Work Impact Metrics</h2>
+        <p class="sub">Edit live impact numbers (for example: 100 Youth Supported, 12 Ventures Supported). Updates both the Homepage and Our Work.</p>
+        <div class="list" id="metricsList" style="margin-bottom:1.15rem;"></div>
+        <form id="metricForm">
+          <div class="row-2">
+            <div class="field"><label for="mValue">Number / Value</label><input type="text" id="mValue" placeholder="e.g., 100+" required></div>
+            <div class="field"><label for="mLabel">Metric Label</label><input type="text" id="mLabel" placeholder="e.g., Youth Supported" required></div>
+          </div>
+          <div class="field"><label for="mNote">Short Note (Optional)</label><input type="text" id="mNote" placeholder="e.g., Students &amp; graduates mentored across Ghana and Liberia"></div>
+          <button type="submit" class="btn primary">Add Impact Metric</button>
+        </form>
+      </section>
+
       <div class="grid-2">
         <section class="panel">
-          <h2>Add Published Report</h2>
-          <p class="sub">Upload PDFs to <code>reports/</code> in GitHub, then add them here for Read report + Download PDF links.</p>
+          <h2>Add Published Report (PDF)</h2>
+          <p class="sub">Upload PDFs to <code>reports/</code> in GitHub (or paste a direct PDF link), then add them here for Read report + Download PDF links.</p>
           <form id="reportForm">
             <div class="field"><label for="rTitle">Report Title</label><input type="text" id="rTitle" required></div>
             <div class="field"><label for="rDate">Publication Date</label><input type="text" id="rDate" placeholder="October 2026" required></div>
@@ -171,7 +185,7 @@ button, input, select, textarea { font-family: inherit; }
 
         <section class="panel">
           <h2>Published Reports (<span id="rCount">0</span>)</h2>
-          <p class="sub">When empty, Impact automatically displays Verified Updates instead of placeholder report cards.</p>
+          <p class="sub">Published PDFs appear in the Impact Reports section of Our Work.</p>
           <div class="list" id="reportsList"></div>
         </section>
       </div>
@@ -245,7 +259,7 @@ button, input, select, textarea { font-family: inherit; }
             <div class="field"><label for="sMission">Mission (Homepage)</label><textarea id="sMission" required></textarea></div>
             <div class="field"><label for="sVision">Vision (Our Work Page)</label><textarea id="sVision" required></textarea></div>
             <div class="field"><label for="sEmail">Contact Email</label><input type="email" id="sEmail" required></div>
-            <div class="field"><label for="sBooking">Live Scheduling URL (Calendly / Cal.com — leave blank for Request a Call)</label><input type="url" id="sBooking" placeholder="https://cal.com/developmentventure/30min"></div>
+            <div class="field"><label for="sBooking">Live Scheduling URL (Calendly or Cal.com; leave blank for Request a Call)</label><input type="url" id="sBooking" placeholder="https://calendly.com/developmentventure/30min"></div>
             <button type="submit" class="btn primary">Save Settings</button>
           </form>
         </section>
@@ -325,12 +339,32 @@ function syncUI() {
   document.getElementById('wCount').textContent = updates.length;
   wList.innerHTML = updates.map((u, i) => `
     <div class="item">
-      <div><div class="item-title">${u.title}</div><div class="item-meta">${u.status} · ${u.where} · ${u.when}</div></div>
+      <div><div class="item-title">${u.title}</div><div class="item-meta">${u.location || u.where || ''} · ${u.date || u.when || ''}</div></div>
       <button type="button" class="btn danger" data-del-work="${i}">Delete</button>
     </div>
   `).join('');
   wList.querySelectorAll('[data-del-work]').forEach(b => b.addEventListener('click', () => {
-    DATA.workUpdates.splice(Number(b.dataset.delWork), 1); saveLocal(); syncUI(); showToast('Work update removed');
+    DATA.workUpdates.splice(Number(b.dataset.delWork), 1); saveLocal(); syncUI(); showToast('Project removed');
+  }));
+
+  // Impact Metrics
+  const mList = document.getElementById('metricsList');
+  const metrics = DATA.impact?.metrics || [];
+  mList.innerHTML = metrics.map((mt, i) => `
+    <div class="item" style="flex-wrap:wrap;">
+      <div style="display:flex;gap:0.6rem;flex:1;flex-wrap:wrap;">
+        <input type="text" value="${mt.value || ''}" data-m-val="${i}" style="width:110px;padding:0.45rem 0.6rem;border:1px solid var(--border);border-radius:6px;font-weight:700;" aria-label="Metric value">
+        <input type="text" value="${mt.label || ''}" data-m-lbl="${i}" style="flex:1;min-width:160px;padding:0.45rem 0.6rem;border:1px solid var(--border);border-radius:6px;" aria-label="Metric label">
+        <input type="text" value="${mt.note || ''}" data-m-note="${i}" style="flex:1.4;min-width:200px;padding:0.45rem 0.6rem;border:1px solid var(--border);border-radius:6px;" aria-label="Metric note">
+      </div>
+      <button type="button" class="btn danger" data-del-metric="${i}">Delete</button>
+    </div>
+  `).join('');
+  mList.querySelectorAll('[data-m-val]').forEach(inp => inp.addEventListener('input', () => { DATA.impact.metrics[Number(inp.dataset.mVal)].value = inp.value; saveLocal(); }));
+  mList.querySelectorAll('[data-m-lbl]').forEach(inp => inp.addEventListener('input', () => { DATA.impact.metrics[Number(inp.dataset.mLbl)].label = inp.value; saveLocal(); }));
+  mList.querySelectorAll('[data-m-note]').forEach(inp => inp.addEventListener('input', () => { DATA.impact.metrics[Number(inp.dataset.mNote)].note = inp.value; saveLocal(); }));
+  mList.querySelectorAll('[data-del-metric]').forEach(b => b.addEventListener('click', () => {
+    DATA.impact.metrics.splice(Number(b.dataset.delMetric), 1); saveLocal(); syncUI(); showToast('Metric removed');
   }));
 
   // Reports
@@ -384,12 +418,24 @@ document.getElementById('workForm').addEventListener('submit', e => {
     status: document.getElementById('wStatus').value,
     category: document.getElementById('wCat').value.trim(),
     title: document.getElementById('wTitle').value.trim(),
-    where: document.getElementById('wWhere').value.trim(),
-    when: document.getElementById('wWhen').value.trim(),
+    location: document.getElementById('wWhere').value.trim(),
+    date: document.getElementById('wWhen').value.trim(),
     image: document.getElementById('wImg').value.trim(),
     summary: document.getElementById('wSummary').value.trim()
   });
-  saveLocal(); syncUI(); e.target.reset(); showToast('Work update added');
+  saveLocal(); syncUI(); e.target.reset(); showToast('Project added');
+});
+
+document.getElementById('metricForm').addEventListener('submit', e => {
+  e.preventDefault();
+  DATA.impact = DATA.impact || {};
+  DATA.impact.metrics = DATA.impact.metrics || [];
+  DATA.impact.metrics.push({
+    value: document.getElementById('mValue').value.trim(),
+    label: document.getElementById('mLabel').value.trim(),
+    note: document.getElementById('mNote').value.trim()
+  });
+  saveLocal(); syncUI(); e.target.reset(); showToast('Impact metric added');
 });
 
 document.getElementById('reportForm').addEventListener('submit', e => {

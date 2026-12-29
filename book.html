@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Book a Call — Development Venture</title>
-  <meta name="description" content="Schedule a call via Calendly or send a call request directly to Development Venture's co-founders." />
-  <meta property="og:title" content="Book a Call — Development Venture" />
+  <title>Book a Call | Development Venture</title>
+  <meta name="description" content="Schedule a call via Calendly or send a call request directly to the Development Venture team." />
+  <meta property="og:title" content="Book a Call | Development Venture" />
   <meta property="og:description" content="Connect directly with Beverly Goll-Yekeson and Samuel Osei-Amponsah regarding university partnerships, green-jobs mentoring, corporate pilots, or funding." />
   <meta property="og:image" content="https://samueloseii.github.io/development-venture/assets/images/og-image.png" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -23,7 +23,6 @@
     <nav aria-label="Primary navigation">
       <ul class="nav-links">
         <li><a href="our-work.html">Our Work</a></li>
-        <li><a href="impact.html">Impact</a></li>
         <li><a href="team.html">Team</a></li>
         <li><a href="book.html" class="nav-cta" aria-current="page">Book a Call</a></li>
       </ul>
@@ -36,7 +35,6 @@
 
 <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
   <a href="our-work.html">Our Work</a>
-  <a href="impact.html">Impact</a>
   <a href="team.html">Team</a>
   <a href="book.html" class="btn-primary">Book a Call</a>
 </nav>
@@ -70,20 +68,20 @@
         <!-- LEFT: DIRECT CONTACT DETAILS -->
         <div>
           <p class="sec-kicker">Direct contact</p>
-          <h2 style="font-size:30px;font-weight:800;letter-spacing:-0.028em;line-height:1.15;margin-bottom:14px;">Speak directly with the co-founders</h2>
-          <p style="font-size:15.5px;color:var(--body);line-height:1.72;margin-bottom:26px;">Every inquiry goes directly to Beverly Goll-Yekeson and Samuel Osei-Amponsah. We coordinate across Ghana (GMT), Liberia (GMT), and U.S. Eastern Time (EST/EDT).</p>
+          <h2 style="font-size:30px;font-weight:800;letter-spacing:-0.028em;line-height:1.15;margin-bottom:14px;">Speak directly with our team</h2>
+          <p style="font-size:15.5px;color:var(--body);line-height:1.72;margin-bottom:26px;">Every inquiry goes directly to our team. We coordinate across Ghana (GMT), Liberia (GMT), and U.S. Eastern Time (EST/EDT).</p>
 
           <div class="clean-panel" style="background:var(--canvas);border:none;margin-bottom:22px;">
             <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:6px;">Email</div>
             <p style="margin-bottom:18px;"><a href="mailto:hello@developmentventure.org" id="directEmail" style="font-size:17px;font-weight:700;color:var(--accent);text-decoration:none;">hello@developmentventure.org</a></p>
             <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:6px;">Locations</div>
-            <p style="font-size:15px;color:var(--body);margin-bottom:18px;" id="directLoc">Active mentoring &amp; university planning in Ghana and Liberia &middot; Coordinating from Durham, NC</p>
+            <p style="font-size:15px;color:var(--body);margin-bottom:18px;" id="directLoc">Ghana and Liberia &middot; Coordinating from Durham, NC</p>
             <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:6px;">Your detected timezone</div>
             <p style="font-size:15px;font-weight:700;color:var(--ink);" id="visitorTz">Detecting...</p>
           </div>
 
           <p id="calendlyHint" style="font-size:13.5px;color:var(--muted);line-height:1.6;">
-            <strong>Direct scheduling:</strong> Submit your preferred windows in your local timezone and our co-founders will reply with a confirmed calendar invitation and video link.
+            <strong>Direct scheduling:</strong> Submit your preferred windows in your local timezone and our team will reply with a confirmed calendar invitation and video link.
           </p>
         </div>
 
@@ -156,7 +154,7 @@
         <div class="footer-col-title">Navigation</div>
         <ul class="footer-links">
           <li><a href="our-work.html">Our Work</a></li>
-          <li><a href="impact.html">Impact</a></li>
+          <li><a href="our-work.html#reports">Impact Reports</a></li>
           <li><a href="team.html">Team</a></li>
           <li><a href="book.html">Book a Call</a></li>
         </ul>
@@ -171,7 +169,7 @@
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Development Venture. Ghana &amp; Liberia.</span>
-      <span>Active mentoring &amp; university planning in Ghana and Liberia</span>
+      <span>Ghana &amp; Liberia</span>
     </div>
   </div>
 </footer>
@@ -208,7 +206,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   if (bookingUrl) {
     document.getElementById('bookHeading').textContent = 'Book a call with our team.';
-    document.getElementById('bookSub').textContent = 'Select a live slot below in your local timezone—booking reserves your time immediately and sends calendar confirmation with reschedule and cancel links.';
+    document.getElementById('bookSub').textContent = 'Select a live slot below in your local timezone. Booking reserves your time immediately and sends calendar confirmation with reschedule and cancel links.';
     document.getElementById('calendlySection').style.display = 'block';
     document.getElementById('liveBookingBtn').href = bookingUrl;
     const sep = bookingUrl.includes('?') ? '&' : '?';
@@ -226,7 +224,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const times = document.getElementById('reqTimes').value.trim();
     const notes = document.getElementById('reqNotes').value.trim();
 
-    const subject = encodeURIComponent(`[Development Venture] Call Request: ${topic} — ${name}`);
+    const subject = encodeURIComponent(`[Development Venture] Call Request: ${topic} (${name})`);
     const body = encodeURIComponent(
       `Name: ${name}\nOrganization: ${org || 'N/A'}\nEmail: ${fromEmail}\nTimezone: ${tz}\nTopic: ${topic}\nPreferred times: ${times}\n\nNotes:\n${notes || 'None'}`
     );
